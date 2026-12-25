@@ -96,6 +96,15 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
 #ksiega{width:auto;min-height:44px;padding:0 12px;margin-left:auto;background:var(--card);color:var(--ink);font-size:17px;white-space:nowrap}h1{flex:1}
 @media(max-width:600px){.kom canvas{aspect-ratio:3/2;object-fit:cover}.kom.jeden li{display:block}.kom.jeden div{border-right:0;border-bottom:3px solid #1c0712}.kom.jeden img{aspect-ratio:4/3}.kom.jeden span{font-size:16px}.kom.jeden p{font-size:17px}.kom .brak{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px}.kom .brak b{font-size:26px}}
 @media(max-height:520px) and (orientation:landscape){#opow h2{font-size:22px}#opp{margin-bottom:6px;font-size:14px}.akcje{margin-top:6px}.akcje button{min-height:38px}}
+#celeb{position:relative;width:48px;min-height:44px;padding:0;background:var(--card);font-size:22px}#celeb.nowe::after{content:"";position:absolute;right:-3px;top:-3px;width:15px;height:15px;border-radius:50%;background:#e0213c;border:3px solid var(--bg)}
+#kz em{display:block;font-style:normal;font-weight:600;color:#fff;font-size:clamp(13px,1.6vw,16px);text-wrap:balance}
+#cele{position:absolute;inset:0;background:#fff2f7;color:#4d0c2c;display:flex;flex-direction:column;gap:8px;padding:12px 16px}#cele button{width:auto;min-height:44px;font-size:16px}
+#celt{display:flex;gap:6px;padding:3px;flex:none}#celt button{background:#fff;color:#4d0c2c;padding:4px 14px}#celt [aria-pressed=true]{background:#d3165a;color:#fff}
+#cell{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-content:start}
+#cell section{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}#cell h3{margin:0;font-size:19px;line-height:1.2}#cell p{margin:0;font-size:14px;line-height:1.3}#cell section>button{margin-top:auto}#cele button:disabled{background:#eadbe2;color:#6b4757;cursor:default}
+.dni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.piec{grid-template-columns:repeat(5,minmax(0,1fr))}.dni span{background:#ffe6f0;border:3px solid transparent;border-radius:12px;text-align:center;font-size:13px;padding:4px 0}.dni b{display:block;font-size:18px;line-height:1.3}.dni .on{background:#cdeedb}.dni .teraz{border-color:#d3165a}
+.zad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:15px;line-height:1.25}.zad.ok{color:#1f6b45}.pas{grid-column:1/-1;height:10px;border-radius:9px;background:#ffe0ec;overflow:hidden}.pas i{display:block;height:100%;background:#2f8a5a;border-radius:9px}
+#cell .szer{grid-column:1/-1}.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.alb>div{background:#ffe6f0;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:space-between;line-height:1.2}.alb span{display:flex;gap:5px;justify-content:center}#cele .alb button{flex:1;padding:0;font-size:24px;background:#ffd23f;color:#4d0c2c}#cele .alb .puste{background:#fff;color:#8d5a70;font-size:18px}
 #sklepb{width:auto;min-height:44px;padding:0 12px;background:#ffd23f;color:#4d0c2c;font-size:17px;white-space:nowrap}
 .mon{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:#f5a800;color:#fff7d1;border:.11em solid #b56f00;font:700 .85em/1 Fredoka,sans-serif;vertical-align:-.16em;margin-right:.2em}
 #kz{font-size:clamp(15px,2vw,19px);line-height:1.25;color:#ffd23f}#kz small{display:block;color:#ffe9a8;font-size:clamp(12px,1.5vw,15px);text-wrap:balance}
@@ -108,12 +117,12 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
 #skli li{background:#fff;border:3px solid #fff;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:4px;text-align:center;line-height:1.2}#skli .on{border-color:#2f8a5a}#skli li>small{font-size:14px}#skli li>button:last-child{margin-top:auto;padding:4px 8px}
 #sklep .mierz{background:#ffdcea;padding:0;overflow:hidden;width:100%;border-radius:11px}.mierz canvas{position:static;width:100%;height:auto;touch-action:auto}#sklep .alt{color:#4d0c2c}#sklep button:disabled{background:#eadbe2;color:#6b4757;cursor:default}
 .brakuje{color:#a3123f;font-weight:600}.emo{font-size:40px;line-height:1.2}.poz{color:#d3165a;letter-spacing:3px;font-size:18px}
-@media(max-width:600px){claude-header{padding:8px 10px;gap:6px}h1{font-size:17px}#ksiega,#sklepb{padding:0 9px;font-size:15px}#glos{width:44px}#sklep{padding:8px 10px;gap:6px}.skc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,30%) minmax(0,1fr);gap:8px}.podg{flex-direction:row;align-items:center}.podg canvas{height:100%;width:50%;flex:none}#skn{flex:1;min-height:0}#skli{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}#skli.ulep{grid-template-columns:repeat(2,minmax(0,1fr))}#sklep #skli li>button:last-child{white-space:nowrap;font-size:15px;padding:4px 2px}#sktab button{padding:4px 11px;font-size:15px}}
-@media(max-height:520px) and (orientation:landscape){#sklep{padding:6px 12px;gap:4px}.skg h2{font-size:20px}.skc{grid-template-columns:150px minmax(0,1fr)}#skn{font-size:13px;min-height:0}#sklep button{min-height:38px}#kz small{display:none}body:has(#sklep:not([hidden])) :is(footer,#list){display:none}}
+@media(max-width:600px){claude-header{padding:8px 10px;gap:6px}h1{font-size:16px}#ksiega,#sklepb{padding:0 8px;font-size:15px}#ksiega span{display:none}#ksiega{width:44px;font-size:20px}#glos,#celeb{width:44px}#cele{padding:8px 10px}.alb{grid-template-columns:repeat(2,minmax(0,1fr))}#sklep{padding:8px 10px;gap:6px}.skc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,30%) minmax(0,1fr);gap:8px}.podg{flex-direction:row;align-items:center}.podg canvas{height:100%;width:50%;flex:none}#skn{flex:1;min-height:0}#skli{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}#skli.ulep{grid-template-columns:repeat(2,minmax(0,1fr))}#sklep #skli li>button:last-child{white-space:nowrap;font-size:15px;padding:4px 2px}#sktab button{padding:4px 11px;font-size:15px}}
+@media(max-height:520px) and (orientation:landscape){#sklep{padding:6px 12px;gap:4px}.skg h2{font-size:20px}.skc{grid-template-columns:150px minmax(0,1fr)}#skn{font-size:13px;min-height:0}#sklep button{min-height:38px}#kz small{display:none}#cele{padding:6px 12px;gap:4px}#cele button{min-height:38px}body:has(#cele:not([hidden])) :is(footer,#list){display:none}body:has(#sklep:not([hidden])) :is(footer,#list){display:none}}
 </style>
 </head>
 <body>
-<claude-header><h1>Chowany na półce Fluff</h1><button id="ksiega" type="button"></button><button id="sklepb" type="button"></button><button id="glos" type="button"></button></claude-header>
+<claude-header><h1>Chowany na półce Fluff</h1><button id="ksiega" type="button"></button><button id="celeb" type="button">🎯</button><button id="sklepb" type="button"></button><button id="glos" type="button"></button></claude-header>
 <ul id="list"></ul>
 <div id="wrap">
   <canvas id="cv"></canvas><div id="fear"></div>
@@ -128,13 +137,15 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
     <fieldset id="fl" aria-label="Smak mleczka"></fieldset>
     <input id="nm" maxlength="16" autocomplete="nickname" aria-label="Imię" placeholder="Twoje imię" required>
     <button>Graj</button>
+    <button type="button" id="celej" class="alt" hidden>🎁 Odbierz dzisiejszy prezent</button>
     <button type="button" id="sklepj" class="alt">Sklep i przebieralnia</button>
     <button type="button" id="patrz" class="alt">Tylko oglądaj</button>
-    <p>Wielkie Mleczko co noc kogoś szuka. Tylko dlaczego? Chowajcie się przed nim i razem zbierajcie złote okruchy wspomnień. Dobre uczynki 😇 poprawiają zakończenie rundy, a psoty 😈 dają supermoc, ale je psują. W prezentach czekają supermoce, a to, co spadnie z półki, robi hałas. Za każdą rundę dostajesz Fluffiążki do wydania w sklepie.</p>
+    <p>Wielkie Mleczko co noc kogoś szuka. Tylko dlaczego? Chowajcie się przed nim i razem zbierajcie złote okruchy wspomnień. Dobre uczynki 😇 poprawiają zakończenie rundy, a psoty 😈 dają supermoc, ale je psują. W prezentach czekają supermoce, a to, co spadnie z półki, robi hałas. Masz dwa serca. Za każdą rundę dostajesz Fluffiążki do wydania w sklepie.</p>
   </form></div>
   <div id="wst" hidden><div id="wste"></div><b id="wstt"></b></div>
   <div id="kino" hidden><div class="gora"><b id="kt"></b><small id="kw"></small><div id="kz" hidden></div></div><div class="dol"><p id="kd" role="status"></p><button id="kpom" type="button" class="alt" hidden></button></div></div>
   <div id="opow" hidden><div><h2 id="opt"></h2><p id="opp"></p><ol id="opl" class="kom"></ol><div class="akcje"><button id="opz" type="button">Zamknij</button><button id="odnowa" type="button" class="alt" hidden>Zacznij opowieść od nowa</button></div></div></div>
+  <div id="cele" hidden role="dialog" aria-labelledby="celh"><div class="skg"><h2 id="celh">Cele</h2><b class="saldo" id="celp"></b><button id="celz" type="button">Zamknij</button></div><div id="celt"></div><div id="cell"></div></div>
   <div id="sklep" hidden role="dialog" aria-labelledby="skt"><div class="skg"><h2 id="skt">Sklep</h2><b class="saldo"><i class="mon" aria-hidden="true">F</i><span id="sks"></span></b><button id="skz" type="button">Zamknij</button></div><p id="skr"></p>
     <div class="skc"><div class="podg"><canvas id="skp" width="420" height="500" aria-hidden="true"></canvas><p id="skn" role="status"></p></div><div class="skl"><div id="sktab"></div><ul id="skli"></ul></div></div></div>
 </div>
@@ -146,7 +157,7 @@ const $=i=>document.getElementById(i);
 if(!window.THREE){$('msg').textContent='Nie udało się wczytać grafiki 3D. Odśwież stronę.';$('join').hidden=true;throw new Error('brak three.js')}
 // ---- ustawienia ----
 const BRAND='fluff';
-let W=88,D=72,H=15;const HIDE=15000,DRAW1=17500,DRAW=23300,BAJKA=5000,LIMIT=120000,PAUSE=8000,PR=.55,BR=1.5,CATCH=2.9,SPEED=7;
+let W=88,D=72,H=15;const HIDE=15000,DRAW1=17500,DRAW=23300,BAJKA=5000,LIMIT=150000,PAUSE=8000,PR=.55,BR=1.5,CATCH=2.9,SPEED=7;
 const FL=[
  {id:'czekolada',c:'#a87454',box:'#b9622f'},{id:'wanilia',c:'#f1e8dc',box:'#f5cf86',logo:'#ff5fa8'},
  {id:'malina',c:'#f9a3b8',box:'#f7a8c0'},{id:'wiśnia',c:'#ee5c8b',box:'#d92b5e'},
@@ -211,7 +222,7 @@ const mapOf=seed=>(seed>>>0)%MAPS.length;
 const MODES=[
  {id:'klasyk',n:'Klasyczny',e:'🙈',o:'Schowaj się. Wygrywa ten, kogo Wielkie Mleczko znajdzie na końcu.'},
  {id:'zombie',n:'Zombie',e:'🧟',o:'Kogo dotknie potwór, ten staje się zombie i łapie innych. Wygrywa ostatni ocalały.'},
- {id:'lod',n:'Mrożony',e:'🧊',o:'Złapani zamarzają. Stań obok, żeby ich rozmrozić. Przetrwajcie 2 minuty!'},
+ {id:'lod',n:'Mrożony',e:'🧊',o:'Złapani zamarzają. Stań obok, żeby ich rozmrozić. Przetrwajcie 2 i pół minuty!'},
  {id:'ciemno',n:'Zgaszone światło',e:'🔦',o:'Jest ciemno i widać tylko kawałek dookoła. Wielkie Mleczko też widzi słabiej.'},
  {id:'serca',n:'Serduszka',e:'💗',o:'Zbieraj serduszka, po niektóre trzeba skoczyć. Wygrywa ten, kto ma najwięcej.'},
  {id:'turbo',n:'Turbo',e:'⚡',o:'Wszyscy biegają szybciej i skaczą wyżej. Wielkie Mleczko też przyspiesza!'}];
@@ -629,18 +640,36 @@ const DOD=[null,
  {n:'Pelerynka',c:150,ty:1,b:o=>{const g=G3('pel',()=>new THREE.CylinderGeometry(.53,.8,1.12,20,1,true,Math.PI*.6,Math.PI*.8));cz(o,g,shared('czpel',()=>mat('#7a2be0',{side:THREE.DoubleSide,roughness:.6})),0,.7,0,1,1,1);cz(o,gT(.1),'#ffd23f',0,1.24,0,.48,.48,.5,zloto).rotation.x=Math.PI/2}},
  {n:'Skrzydła',c:250,ty:1,b:o=>{for(const s of[-1,1])for(let i=0;i<4;i++){const m=cz(o,ball,'#ffffff',s*(.42+i*.09),1.12-i*.17,-.5,.42-i*.06,.13,.06,{emissive:'#ffd6ee',emissiveIntensity:.35});m.rotation.z=s*(.75-i*.3)}}}];
 const SLADY=[null,{n:'Serduszka',c:100,e:'💗'},{n:'Kwiatki',c:100,e:'🌸'},{n:'Śnieżynki',c:120,e:'❄️'},{n:'Gwiazdki',c:150,e:'⭐'},{n:'Tęcze',c:250,e:'🌈'}];
+// nagrody, których nie da się kupić
+SKINY.push({n:'Smocze łuski',za:'Nagroda za poziom 5',k:'#ffb52e',sw:.15,r:g=>{tlo(g,'#1f7a5c');for(let y=0;y<11;y++)for(let x=0;x<17;x++){const X=(x+(y%2)*.5)*64,Y=416-y*40;for(const q of[X,X-1024]){g.fillStyle=['#2fae7d','#46c98f','#259a6e'][(x+y)%3];g.strokeStyle='#125440';g.lineWidth=5;g.beginPath();g.arc(q,Y,36,Math.PI,0);g.lineTo(q,Y+34);g.closePath();g.fill();g.stroke()}}}},
+ {n:'Zorza',za:'Nagroda za poziom 16',k:'#d6fff4',sw:.7,r:g=>{tlo(g,'#10194a');['#3dffc0','#46b8ff','#b56bff','#ff6bd0'].forEach((c,i)=>{g.fillStyle=c+'66';g.beginPath();g.moveTo(0,416);for(let x=0;x<=1024;x+=16)g.lineTo(x,70+i*70+Math.sin(x/1024*Math.PI*2*(2+i%2)+i*2)*46);g.lineTo(1024,130+i*70);for(let x=1024;x>=0;x-=16)g.lineTo(x,150+i*70+Math.sin(x/1024*Math.PI*2*(2+i%2)+i*2)*46);g.fill()});plamy(g,60,71,(g,x,y,r)=>kolko(g,x,y,1.5+r*3,'#fff'))}});
+NAKR.push({n:'Antenki kosmity',za:'Nagroda za poziom 3',b:o=>{for(const s of[-1,1]){const m=cz(o,gW(),'#59d36b',s*.3,2.05,0,.035,.7,.035);m.rotation.z=-s*.35;cz(o,ball,'#b6ff5c',s*.43,2.42,0,.12,.12,.12,{emissive:'#7dff3c',emissiveIntensity:.6})}}},
+ {n:'Diamentowa korona',za:'Nagroda za poziom 20',b:o=>{const e={emissive:'#4fd8ff',emissiveIntensity:.35,roughness:.05};cz(o,gT(.16),'#7fdcff',0,1.75,0,.42,.42,.55,e).rotation.x=Math.PI/2;for(let i=0;i<8;i++){const a=i*.785,h=i%2?.14:.22,m=cz(o,G3('okt',()=>new THREE.OctahedronGeometry(1)),['#4fcbff','#ff8be4'][i%2],Math.sin(a)*.42,2.02+h*.4,Math.cos(a)*.42,.1,h,.1,e);m.rotation.y=a}}},
+ {n:'Muffinka',za:'Nagroda za 7 dziennych prezentów',b:o=>{cz(o,gW(),'#f3a0c4',0,1.72,0,.4,.2,.4);cz(o,ball,'#8a4f2d',0,1.95,0,.47,.24,.47);cz(o,ball,'#ffd9ec',0,2.12,0,.36,.2,.36);cz(o,ball,'#ffd9ec',0,2.28,0,.22,.16,.22);cz(o,ball,'#e0213c',0,2.46,0,.11,.11,.11)}});
+DOD.push({n:'Plecak rakietowy',za:'Nagroda za poziom 12',ty:1,b:o=>{for(const s of[-1,1]){cz(o,gW(),'#e9eef5',s*.2,.75,-.62,.16,.62,.16,{metalness:.2,roughness:.25});cz(o,gK(),'#ff3d5e',s*.2,1.2,-.62,.17,.3,.17);cz(o,gK(),'#ffb52e',s*.2,.3,-.62,.12,.34,.12,{emissive:'#ff7a1f',emissiveIntensity:.9}).rotation.x=Math.PI}}},
+ {n:'Złoty medal',za:'Nagroda za wszystkie 24 zakończenia',b:o=>{for(const s of[-1,1]){const m=cz(o,gB(),'#3c7be0',s*.13,1.06,.5,.08,.34,.03);m.rotation.z=s*.45}cz(o,gW(),'#ffc93c',0,.84,.54,.17,.05,.17,zloto).rotation.x=Math.PI/2;cz(o,ball,'#fff3b0',0,.84,.57,.07,.07,.03)}});
+SLADY.push({n:'Błyskawice',za:'Nagroda za poziom 8',e:'⚡'});
+const POZN={3:'1.10',5:'0.11',8:'3.6',12:'2.7',16:'0.12',20:'1.11'},rzecz=id=>{const[z,i]=id.split('.');return ZEST[z][i]};
+// ---- cele: dzienny prezent, zadania, wyprawa, poziomy i album zakończeń ----
+const DARY=[20,25,30,35,40,50,60],ZAD=[['Zagraj 3 rundy',3,'🎮'],['Przetrwaj łącznie 4 minuty',240,'⏱️'],['Zbierzcie razem 4 okruchy',4,'💛'],['Zobacz dobre zakończenie',1,'🥳'],['Zróbcie razem 2 dobre uczynki',2,'😇'],['Użyj supermocy 3 razy',3,'🚀'],['Skocz 40 razy',40,'🐸'],['Zagraj na 3 różnych planszach',3,'🗺️'],['Nie strać serca przez 60 sekund',60,'❤️']];
+const dzienT=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function zadDnia(d){const q=los1(d%999983+17),l=[];for(let i=0;i<5;i++)q();while(l.length<3){const i=q()*ZAD.length|0;if(!l.includes(i))l.push(i)}return l}
+const prog=l=>40+20*l; // tyle punktów z poziomu l na następny
+function poziom(x){let l=1;while(l<999&&x>=prog(l)){x-=prog(l);l++}return[l,x,prog(l)]}
+const lc=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0)),nowyDzien=d=>({d,p:[0,0,0],m:[]});
+const celeZ=v=>({x:lc(v.x,1e7),dn:lc(v.dn,1e5),dd:lc(v.dd,1e9),wr:lc(v.wr,4),wg:lc(v.wg,12),al:lc(v.al,16777215),dz:v.dz&&lc(v.dz.d,1e9)===dzienT()&&Array.isArray(v.dz.p)?{d:dzienT(),p:[0,1,2].map(i=>lc(v.dz.p[i],1e6)),m:Array.isArray(v.dz.m)?v.dz.m.map(q=>lc(q,99)).slice(0,30):[]}:nowyDzien(dzienT())});
 const ULEP=[{n:'Szybkie nóżki',e:'👟',o:'Biegasz o 3% szybciej za każdy poziom',c:[80,160,280]},{n:'Sprężynki',e:'🌀',o:'Skaczesz coraz wyżej',c:[60,120,220]},{n:'Magnes',e:'🧲',o:'Łapiesz prezenty, okruchy i serduszka z większej odległości',c:[80,160,280]},
  {n:'Długa supermoc',e:'🔋',o:'Supermoc działa o sekundę dłużej za każdy poziom',c:[80,160,280]},{n:'Skarbonka',e:'🐷',o:'10% więcej Fluffiążek za każdy poziom',c:[100,200,350]},{n:'Paczka na start',e:'🎁',o:'Każde szukanie zaczynasz z losową supermocą',c:[300]}];
 const DZIALY=[['Skiny',SKINY],['Na głowę',NAKR],['Dodatki',DOD],['Ślady',SLADY],['Ulepszenia',null]],ZEST=[SKINY,NAKR,DOD,SLADY];
 const okSt=v=>ZEST.map((z,i)=>Array.isArray(v)&&Number.isInteger(v[i])&&z[v[i]]?v[i]:0);
-let skl={m:50,k:[],n:[0,0,0,0],u:[0,0,0,0,0,0],o:0};
+let skl={m:50,k:[],n:[0,0,0,0],u:[0,0,0,0,0,0],o:0,...celeZ({})};
 function czytajSklep(){try{const v=JSON.parse(localStorage.getItem('chowany-sklep'));if(!v)return;const k=Array.isArray(v.k)?v.k.filter(q=>typeof q==='string').slice(0,99):[];
-  skl={m:Math.max(0,Math.min(1e6,Math.floor(+v.m)||0)),k,n:okSt(v.n).map((x,i)=>k.includes(i+'.'+x)?x:0),u:ULEP.map((q,i)=>Math.max(0,Math.min(q.c.length,Math.floor(+v.u?.[i])||0))),o:+v.o||0}}catch(e){}}
+  skl={m:Math.max(0,Math.min(1e6,Math.floor(+v.m)||0)),k,n:okSt(v.n).map((x,i)=>k.includes(i+'.'+x)?x:0),u:ULEP.map((q,i)=>Math.max(0,Math.min(q.c.length,Math.floor(+v.u?.[i])||0))),o:+v.o||0,...celeZ(v)}}catch(e){}}
 const zapiszSklep=()=>{try{localStorage.setItem('chowany-sklep',JSON.stringify(skl))}catch(e){}};czytajSklep();
 // ulepszenia, o których musi wiedzieć sędzia: magnes, długa moc, paczka
 const upM=()=>[skl.u[2],skl.u[3],skl.u[5]],ul=(p,j)=>p.bot?0:Math.max(0,Math.min(j===2?1:3,Math.floor(+(p.sameTab?upM():p.presence.up)?.[j])||0));
 const stOf=p=>p.sameTab?skl.n:okSt(p.presence.st);
-const botSt=(seed,i)=>{const q=los1((seed%99991)*13+i*7919+5);for(let j=0;j<4;j++)q();return[[SKINY,.45],[NAKR,.55],[DOD,.35],[SLADY,.2]].map(([z,s])=>q()<s?1+(q()*(z.length-1)|0):0)};
+const botSt=(seed,i)=>{const q=los1((seed%99991)*13+i*7919+5);for(let j=0;j<4;j++)q();return[[SKINY,.45],[NAKR,.55],[DOD,.35],[SLADY,.2]].map(([z,s])=>q()<s?1+(q()*z.filter(v=>v&&v.c).length|0):0)};
 function ubierz(o,st){if(NAKR[st[1]])NAKR[st[1]].b(o);if(DOD[st[2]])DOD[st[2]].b(o)}
 // ślady: krótko widoczne obrazki za biegnącym mleczkiem
 const slady=[];let sladN=0;
@@ -777,13 +806,13 @@ let room=null,joined=false,myPeer='me',G=null,best=null,seenAt=0,lastPub=0,lastG
 const me={wx:0,wz:0,tp:false,n:'',f:0,x:0,y:0,z:5,a:0,vy:0,gr:true,mv:false},look={y:Math.PI,p:.42},keys={},ava={};let drawing=false,rakieta=false,mojaMoc=-1,frozen=false,zomb=false,stick=null,drag=null,spec=false,obs=null,aliveNow=false,team=[],net='';
 const bossM=boss(),bossP={x:0,z:0,a:0},slup=plain(mesh(new THREE.CylinderGeometry(1.6,1.6,14,24,1,true),slupM('#ff5fa8'),0,7,0));slup.visible=false;
 const pub=o=>{if(room)room.presence(o).catch(()=>{})},r2=v=>Math.round(v*100)/100;
-const full=()=>({n:me.n,f:me.f,x:r2(me.x),y:r2(me.y),z:r2(me.z),a:r2(me.a),ws:moje,st:skl.n,up:upM(),jp:me.jp,v:document.hidden?0:1});
-const watch=()=>({w:1,n:null,g:null,f:null,x:null,y:null,m:null,z:null,a:null,v:null,st:null,up:null});
+const full=()=>({n:me.n,f:me.f,x:r2(me.x),y:r2(me.y),z:r2(me.z),a:r2(me.a),ws:moje,st:skl.n,up:upM(),lv:poziom(skl.x)[0],jp:me.jp,v:document.hidden?0:1});
+const watch=()=>({w:1,n:null,g:null,f:null,x:null,y:null,m:null,z:null,a:null,v:null,st:null,up:null,lv:null});
 function uzyj(){const g=G||best;if(!aliveNow||zomb||frozen||!g||g.ph!=='seek'||!MOCE[g.mo[myPeer]])return;useN++;pub({u:useN})}
 function next(d){const l=[null,...team.map(p=>p.peer)],i=Math.max(0,l.indexOf(obs));obs=l[(i+d+l.length)%l.length];lastUi=0}
 const nm=p=>String(p.presence.n).slice(0,16),fl=p=>FL[p.presence.f]?p.presence.f:0;
 function peers(){if(room){const ps=room.peers();if(ps.some(p=>p.sameTab))return ps}return[{peer:myPeer,sameTab:true,kind:'viewer',presence:joined?full():spec?{w:1}:{}}]}
-const okG=g=>g&&typeof g==='object'&&Number.isFinite(g.q)&&Array.isArray(g.c)&&Array.isArray(g.in)&&Array.isArray(g.z)&&Array.isArray(g.k)&&[g.pz,g.mo,g.fx,g.sz,g.dt].every(o=>o&&typeof o==='object')&&[g.sn,g.roz,g.cel,g.ok,g.tul,g.tt,g.al,g.kin].every(Number.isFinite)&&Array.isArray(g.sp)&&Array.isArray(g.dz)&&Array.isArray(g.bo)&&Array.isArray(g.bp)&&g.p&&typeof g.p==='object'&&g.th&&typeof g.th==='object'&&Array.isArray(g.b)&&g.b.every(Number.isFinite);
+const okG=g=>g&&typeof g==='object'&&Number.isFinite(g.q)&&Array.isArray(g.c)&&Array.isArray(g.in)&&Array.isArray(g.z)&&Array.isArray(g.k)&&[g.pz,g.mo,g.fx,g.sz,g.dt,g.zy].every(o=>o&&typeof o==='object')&&[g.sn,g.roz,g.cel,g.ok,g.tul,g.tt,g.al,g.kin].every(Number.isFinite)&&Array.isArray(g.sp)&&Array.isArray(g.dz)&&Array.isArray(g.bo)&&Array.isArray(g.bp)&&g.p&&typeof g.p==='object'&&g.th&&typeof g.th==='object'&&Array.isArray(g.b)&&g.b.every(Number.isFinite);
 
 // ---- sędzia i bot (liczy jedna z przeglądarek) ----
 const ai={br:{},im:{},u:{},deaf:0,goal:null,st:'patrol',wait:0,next:0,step:null};
@@ -799,14 +828,15 @@ function turn(b,a,v){let d=Math.atan2(Math.sin(a-b.a),Math.cos(a-b.a));b.a+=Math
 const pos=p=>p.sameTab?me:p.presence,far3=(a,b)=>Math.hypot(a.x-b.x,(+a.y||0)-(+b.y||0),a.z-b.z);
 function caught(p){
   if(mode==='lod'){G.z.push(p.peer);G.th[p.peer]=0;G.ev='Zamrożone: '+nm(p);return}
+  if(!G.zy[p.peer]){G.zy[p.peer]=1;ai.im[p.peer]=G.el+5000;G.ev=`💔 ${nm(p)} traci serce`;return}
   G.c.push(p.peer);if(mode!=='serca')G.win=nm(p);ai.im[p.peer]=G.el+1500;G.ev=mode==='zombie'?nm(p)+' to teraz zombie!':'Znaleziono: '+nm(p);
 }
 function bot(dt,alive,t){
   const s=dt/1000,b={x:G.b[0],z:G.b[1],a:G.b[2]};let tg=null,td=1e9;
   for(const p of alive){const o=pos(p),dx=o.x-b.x,dz=o.z-b.z,d=Math.hypot(dx,dz),front=(dx*Math.sin(b.a)+dz*Math.cos(b.a))/(d||1);
-    if((d<(ai.deaf>G.el?3:4.5)||ai.deaf<G.el&&d<(mode==='ciemno'||ciemnosc()?13:28)&&front>.4)&&d<td&&sees(b.x,b.z,o,d<3.2||G.el>75000)&&(G.el>75000&&d<7||!veil(b.x,b.z,o))){tg=p;td=d}}
-  let v=6+Math.min(1.5,G.el/60000);
-  if(tg){const o=pos(tg);ai.st='chase';ai.goal={x:o.x,z:o.z};v=7.3+Math.min(2,G.el/60000)}
+    if((d<(ai.deaf>G.el?3:4.5)||ai.deaf<G.el&&d<(mode==='ciemno'||ciemnosc()?13:28)&&front>.4)&&d<td&&sees(b.x,b.z,o,d<3.2||G.el>140000)&&(G.el>140000&&d<7||!veil(b.x,b.z,o))){tg=p;td=d}}
+  let v=6+Math.min(1.5,G.el/100000);
+  if(tg){const o=pos(tg);ai.st='chase';ai.goal={x:o.x,z:o.z};v=7.3+Math.min(2,G.el/100000)}
   else if(ai.st==='chase')ai.st='check';
   G.tg=tg?tg.peer:null;
   if(mode==='turbo')v*=1.4;if(plansza===2&&naAtr(b))v*=.5;if(wichura())v*=.7;
@@ -814,7 +844,7 @@ function bot(dt,alive,t){
   else{
     if(!ai.goal){ai.st='patrol';if(ai.sami>6000&&alive.length){const o=pos(alive[Math.random()*alive.length|0]);ai.goal={x:o.x,z:o.z}}}
     if(!ai.goal){const p=alive[Math.random()*alive.length|0],o=p&&pos(p);
-      ai.goal=o&&Math.random()<Math.min(.9,G.el/60000)?freeSpot(o.x,o.z,Math.max(1.2,14-G.el/6000)):freeSpot()}
+      ai.goal=o&&Math.random()<Math.min(.9,G.el/100000)?freeSpot(o.x,o.z,Math.max(1.2,14-G.el/10000)):freeSpot()}
     if(t>ai.next||!ai.step||Math.hypot(ai.step.x-b.x,ai.step.z-b.z)<.3){ai.next=t+300;ai.step=route(b,ai.goal)}
     const d=Math.hypot(ai.goal.x-b.x,ai.goal.z-b.z);let to=tg&&(ai.step&&ai.step.end||td<4&&!(pos(tg).y>.5))?ai.goal:ai.step;
     if(!to||!tg&&(ai.step.end||d<1)){ai.goal=null;ai.step=null;ai.wait=ai.st==='check'?2200:900}
@@ -822,7 +852,7 @@ function bot(dt,alive,t){
   }
   shove(b.x,b.z,0,6,BR,true);
   G.b=[b.x,b.z,b.a].map(r2);G.b[0]=b.x;G.b[1]=b.z;
-  for(const p of alive){const o=pos(p);const more=mode==='lod'||mode==='serca'?0:Math.max(0,(G.el-90000)/12000);if(Math.hypot(o.x-b.x,o.z-b.z)<(veil(b.x,b.z,o)?2.6:CATCH)+more&&(more>2||sees(b.x,b.z,o,true))){caught(p);ai.goal=freeSpot();for(let i=0;i<4;i++){const q=freeSpot();if(Math.hypot(q.x-b.x,q.z-b.z)>Math.hypot(ai.goal.x-b.x,ai.goal.z-b.z))ai.goal=q}ai.st='patrol';ai.step=null;ai.wait=700}}
+  for(const p of alive){const o=pos(p);const more=mode==='lod'||mode==='serca'?0:Math.max(0,(G.el-160000)/12000);if(Math.hypot(o.x-b.x,o.z-b.z)<(veil(b.x,b.z,o)?2.6:CATCH)+more&&(more>2||sees(b.x,b.z,o,true))){caught(p);ai.goal=freeSpot();for(let i=0;i<4;i++){const q=freeSpot();if(Math.hypot(q.x-b.x,q.z-b.z)>Math.hypot(ai.goal.x-b.x,ai.goal.z-b.z))ai.goal=q}ai.st='patrol';ai.step=null;ai.wait=700}}
 }
 function dary(pl){ // zbieranie prezentów i używanie supermocy
   for(const p of pl){
@@ -888,7 +918,7 @@ function boty(dt,pl,t){
     if(plansza===0&&o.y<=0&&naAtr(o))o.vy=21;if(wichura()&&!przebr){const a=wiatrKat();o.x+=Math.sin(a)*2.4*s;o.z+=Math.cos(a)*2.4*s}
     o.vy-=24*s;o.y=Math.max(0,o.y+o.vy*s);if(o.y<=0)o.vy=0;solid(o,PR);G.bp[i]=[o.x,o.y,o.z,o.a]});
 }
-function newRound(pl){pl=pl.filter(p=>!p.bot);let seed;do seed=Math.random()*1e9|0;while(G.r&&(mapOf(seed)===mapOf(G.seed)||modeOf(seed)===modeOf(G.seed)));Object.assign(G,{ph:'draw',left:DRAW,el:0,r:G.r+1,seed,c:[],in:pl.map(p=>p.peer),b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,kin:0,dz:[],dt:{},roz:rozdzial(pl),sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{}});noweBoty(pl);G.in.push(...G.bo.map((b,i)=>'b'+i));Object.assign(ai,{bc:0,bk:0,sami:0});Object.assign(ai,{br:{},im:{},u:{},deaf:0,goal:null,step:null,wait:0,st:'patrol'})}
+function newRound(pl){pl=pl.filter(p=>!p.bot);let seed;do seed=Math.random()*1e9|0;while(G.r&&(mapOf(seed)===mapOf(G.seed)||modeOf(seed)===modeOf(G.seed)));Object.assign(G,{ph:'draw',left:DRAW,el:0,r:G.r+1,seed,c:[],in:pl.map(p=>p.peer),b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,kin:0,dz:[],dt:{},zy:{},roz:rozdzial(pl),sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{}});noweBoty(pl);G.in.push(...G.bo.map((b,i)=>'b'+i));Object.assign(ai,{bc:0,bk:0,sami:0});Object.assign(ai,{br:{},im:{},u:{},deaf:0,goal:null,step:null,wait:0,st:'patrol'})}
 function referee(dt,pl,t){
   if(G.ph==='wait')return newRound(pl);
   G.left-=dt;
@@ -917,7 +947,7 @@ function referee(dt,pl,t){
 }
 
 // ---- ruch i kamera ----
-function jump(){if(aliveNow&&!drawing&&!frozen&&me.gr){me.vy=Math.min(17,(mode==='turbo'||rakieta?16:13)*(1+.05*skl.u[1]));me.gr=false;snd('skok')}}
+function jump(){if(aliveNow&&!drawing&&!frozen&&me.gr){me.vy=Math.min(17,(mode==='turbo'||rakieta?16:13)*(1+.05*skl.u[1]));me.gr=false;licz.sk++;snd('skok')}}
 function body(s){ // grawitacja, półki i ściany
   if(keys[' '])jump();
   me.vy-=24*s;me.y+=me.vy*s;let g=0;
@@ -959,10 +989,10 @@ function frame(t){
   const lu=ps.filter(p=>p.kind==='viewer'&&typeof p.presence.n==='string'&&p.presence.n&&Number.isFinite(p.presence.x)&&Number.isFinite(p.presence.z));
   let pl=lu;const chief=lu.filter(p=>p.sameTab||p.presence.v!==0).sort((a,b)=>a.peer<b.peer?-1:1)[0],host=joined&&chief?.peer===myPeer;
   if(host){
-    if(!G)G=best?JSON.parse(JSON.stringify(best)):{q:0,ph:'wait',left:0,el:0,r:0,seed:1,c:[],in:[],b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,roz:0,sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{},kin:0,bo:[],bp:[],dz:[],dt:{}};
+    if(!G)G=best?JSON.parse(JSON.stringify(best)):{q:0,ph:'wait',left:0,el:0,r:0,seed:1,c:[],in:[],b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,roz:0,sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{},kin:0,bo:[],bp:[],dz:[],dt:{},zy:{}};
     if(best&&best.q>G.q)G=JSON.parse(JSON.stringify(best));
     pl=[...lu,...botP(G)];const ph=G.ph;referee(dt,pl,t);
-    if(t-lastG>80||ph!==G.ph){lastG=t;G.q++;best={...G,left:Math.round(G.left),el:Math.round(G.el),b:G.b.map(r2),c:[...G.c],in:[...G.in],z:[...G.z],k:[...G.k],p:{...G.p},th:{...G.th},pz:{...G.pz},mo:{...G.mo},fx:{...G.fx},sp:[...G.sp],sz:{...G.sz},dz:[...G.dz],dt:{...G.dt},kin:Math.round(G.kin),bp:G.bp.map(p=>p.map(r2))};seenAt=t;pub({g:best})}
+    if(t-lastG>80||ph!==G.ph){lastG=t;G.q++;best={...G,left:Math.round(G.left),el:Math.round(G.el),b:G.b.map(r2),c:[...G.c],in:[...G.in],z:[...G.z],k:[...G.k],p:{...G.p},th:{...G.th},pz:{...G.pz},mo:{...G.mo},fx:{...G.fx},sp:[...G.sp],sz:{...G.sz},dz:[...G.dz],dt:{...G.dt},zy:{...G.zy},kin:Math.round(G.kin),bp:G.bp.map(p=>p.map(r2))};seenAt=t;pub({g:best})}
   }else if(G){G=null;pub({g:null})}
   const g=host?G:best,ago=host?0:Math.min(2000,t-seenAt);pl=lu.length?[...lu,...botP(g)]:lu;drawing=!!g&&g.ph==='draw';
   if(g&&g.seed!==seedNow){seedNow=g.seed;build(seedNow);for(const k in lastM)delete lastM[k];if(joined)pub({m:null})}
@@ -973,16 +1003,16 @@ function frame(t){
   const gz=p=>mode==='zombie'&&!!g&&g.c.includes(p),alive=!!g&&joined&&g.in.includes(myPeer)&&(!g.c.includes(myPeer)||gz(myPeer));zomb=alive&&gz(myPeer);frozen=alive&&g.z.includes(myPeer);const elN=g?g.el+(g.ph==='seek'&&!(g.kin>0)?ago:0):0;mojaMoc=alive?moc(g,myPeer,elN):-1;rakieta=mojaMoc===4;
   if(g&&g.seed!==roundNow){roundNow=g.seed;if(joined&&(g.ph==='hide'||g.ph==='draw')){const a=Math.random()*6.28;me.y=me.vy=0;me.x=Math.sin(a)*4.6;me.z=Math.cos(a)*4.6;me.a=a;look.y=a+Math.PI;pub(full())}}
   ruszaj(t,dt,g,elN);
-  zarobek(g,elN,alive);aliveNow=alive;team=g?pl.filter(p=>!p.sameTab&&g.in.includes(p.peer)&&!g.c.includes(p.peer)):[];if(obs&&!team.some(p=>p.peer===obs))obs=null;
+  zarobek(g,elN,alive);celeRuch(g,elN,alive,t);aliveNow=alive;team=g?pl.filter(p=>!p.sameTab&&g.in.includes(p.peer)&&!g.c.includes(p.peer)):[];if(obs&&!team.some(p=>p.peer===obs))obs=null;
   if(alive&&g.ph!=='draw'&&!(g.kin>0)){for(let k=Math.ceil(dt/20),i=0;i<k;i++)move(dt/k);if(me.mv||!me.gr||me.vy||t-lastPub>1000){lastPub=t;pub(full())}}else if(joined&&t-lastPub>1000){lastPub=t;pub(full())}
   // gracze
   const seen=new Set();
   for(const p of pl){
     if(g&&(g.c.includes(p.peer)&&!gz(p.peer)||!g.in.includes(p.peer)))continue;seen.add(p.peer);const f=fl(p),zb=gz(p.peer),mc=g?moc(g,p.peer,elN):-1,wyg=mc===0||mc===1?mc:-1,lod=!!g&&g.z.includes(p.peer),st=stOf(p),sk=st.slice(0,3).join();let a=ava[p.peer];
-    if(!a||a.f!==f||a.n!==nm(p)||a.zb!==zb||a.wyg!==wyg||a.st!==sk){if(a)scene.remove(a.o);a=ava[p.peer]={o:przebierz(milk(f,true,zb,st),wyg,f+nm(p).length),st:sk,zb,wyg,f,n:nm(p),x:a?a.x:p.presence.x,y:a?a.y:0,z:a?a.z:p.presence.z};if(!p.sameTab){a.o.add(a.tag=tag(a.n));if(st[1]>4)a.tag.position.y=3.15}a.ice=plain(mesh(lodG,lodM,0,1.25,0,a.o));scene.add(a.o)}
+    if(!a||a.f!==f||a.n!==nm(p)||a.zb!==zb||a.wyg!==wyg||a.st!==sk){if(a)scene.remove(a.o);a=ava[p.peer]={o:przebierz(milk(f,true,zb,st),wyg,f+nm(p).length),st:sk,zy:a?a.zy:undefined,ran:a?a.ran:undefined,zb,wyg,f,n:nm(p),x:a?a.x:p.presence.x,y:a?a.y:0,z:a?a.z:p.presence.z};if(!p.sameTab){a.o.add(a.tag=tag(a.n));if(st[1]>4&&st[1]!==10)a.tag.position.y=3.15}a.ice=plain(mesh(lodG,lodM,0,1.25,0,a.o));scene.add(a.o)}
     let mv=me.mv,ang=me.a;if(p.sameTab){a.x=me.x;a.y=me.y;a.z=me.z}else{const J=p.presence.jp,w=plansza===6&&Array.isArray(J)&&atr[J[0]]&&Math.abs(+J[1])<3&&Math.abs(+J[2])<3?atr[J[0]]:null,dx=(w?w.x+J[1]:p.presence.x)-a.x,dz=(w?w.z+J[2]:p.presence.z)-a.z,j=w||Math.hypot(dx,dz)>6?1:.25;a.x+=dx*j;a.z+=dz*j;a.y+=((w?w.bx.h:Number.isFinite(p.presence.y)?p.presence.y:0)-a.y)*j;mv=!w&&Math.hypot(dx,dz)>.06;ang=+p.presence.a||0}
-    a.ice.visible=lod;if(lod)mv=false;if(a.tag)a.tag.visible=(!zomb||zb)&&wyg<0;
-    a.o.visible=!(zomb&&!zb&&wyg===0);a.o.position.set(a.x,a.y+walk(a.o,t,mv)*.12,a.z);if(p.sameTab)a.o.rotation.y=ang;else a.o.rotation.y+=Math.atan2(Math.sin(ang-a.o.rotation.y),Math.cos(ang-a.o.rotation.y))*.25;
+    a.ice.visible=lod;{const z=g&&g.zy[p.peer]?1:0;if(z&&!a.zy&&a.zy!==undefined)a.ran=t;a.zy=z}if(lod)mv=false;if(a.tag)a.tag.visible=(!zomb||zb)&&wyg<0;
+    a.o.visible=!(zomb&&!zb&&wyg===0)&&!(t-(a.ran||-1e9)<5000&&!calm.matches&&(t/140|0)%2);a.o.position.set(a.x,a.y+walk(a.o,t,mv)*.12,a.z);if(p.sameTab)a.o.rotation.y=ang;else a.o.rotation.y+=Math.atan2(Math.sin(ang-a.o.rotation.y),Math.cos(ang-a.o.rotation.y))*.25;
     a.o.rotation.z=mv?Math.sin(t/70)*.07:0;if(mv&&st[3]&&wyg<0&&!zb&&!calm.matches)sladZ(a,st[3],t);
   }
   for(const k in ava)if(!seen.has(k)){scene.remove(ava[k].o);delete ava[k]}
@@ -1092,7 +1122,7 @@ function kinoRys(t,as=cam.aspect){kFn(t);const[e,c,f]=kKam,base=1.45;kC.aspect=a
 let kinoLok=null,pominK=null;
 const zakon=g=>g.tul&&!g.ok?0:Math.max(0,Math.min(2,dobre(g)-psoty(g)+(g.ok?2:g.sp.length?1:0)+(g.ph==='over'&&g.z.length+g.c.length<g.in.length&&modeOf(g.seed)===2?1:0)+(modeOf(g.seed)===4&&g.k.length>=12?1:0)));
 function film(g,ago,pl,t){
-  if(kinoLok){const u=(t-kinoLok.t0)/1000;if(u<8.4)return{key:'l'+kinoLok.n+kinoLok.t0,fn:KINO[kinoLok.n],t:u,mi:0,akt:[],n:kinoLok.n,lok:true};kinoLok=null}
+  if(kinoLok){const u=(t-kinoLok.t0)/1000;if(u<8.4&&kinoLok.z!==undefined){const{mi,z}=kinoLok;return{key:'l'+mi+z+kinoLok.t0,fn:KON[mi][z][1],t:u,mi,z,txt:KON[mi][z][0],akt:[],lok:true}}if(u<8.4)return{key:'l'+kinoLok.n+kinoLok.t0,fn:KINO[kinoLok.n],t:u,mi:0,akt:[],n:kinoLok.n,lok:true};kinoLok=null}
   if(!g||!(joined||spec))return null;const mi=mapOf(g.seed);
   if(g.ph==='seek'&&g.kin>0){const n=Math.max(0,Math.min(4,g.roz));return{key:'w'+g.seed,fn:KINO[n],t:(KIN-g.kin+ago)/1000,mi:0,n}}
   if(g.ph!=='over')return null;const fin=g.ok&&g.roz===ILE-1,u=Math.max(0,((fin?PAUZA_F:PAUZA_K)-g.left+ago)/1000);
@@ -1158,11 +1188,11 @@ function zarobek(g,el,alive){
   if(g.ph!=='over'||!g.in.includes(myPeer)||!(czasZ>0))return;czytajSklep();if(skl.o===g.seed)return;
   const md=modeOf(g.seed),mam=Math.floor(+g.p[myPeer])||0,wyg=md===2?!g.c.includes(myPeer)&&!g.z.includes(myPeer):md===4?mam>0&&mam>=Math.max(...Object.values(g.p).map(v=>+v||0)):g.in.length>1&&g.c.length>0&&g.c.at(-1)===myPeer;
   const l=[['za grę',5],['za czas',Math.min(12,Math.floor(czasZ/10000))],['okruchy',g.sp.length*3],['uczynki',dobre(g)*3],['serduszka',Math.min(10,Math.max(0,mam))],['wygrana',!g.tul&&wyg?15:0],['zakończenie',[2,5,10][zakon(g)]],['finał opowieści',g.ok&&g.tul?30:0]].filter(q=>q[1]>0),s=l.reduce((a,q)=>a+q[1],0),b=Math.round(s*.1*skl.u[4]);
-  if(b)l.push(['skarbonka',b]);skl.m+=s+b;skl.o=g.seed;zapiszSklep();saldo();zarob={seed:g.seed,s:s+b,l};setTimeout(()=>snd('monety'),1200);
+  if(b)l.push(['skarbonka',b]);skl.m+=s+b;skl.o=g.seed;const now=celeRunda(g,s+b);zapiszSklep();saldo();if(celeOn)celeLista();pub({lv:poziom(skl.x)[0]});zarob={seed:g.seed,s:s+b,l,now};setTimeout(()=>snd('monety'),1200);
 }
 const moneta=()=>{const i=document.createElement('i');i.className='mon';i.textContent='F';i.setAttribute('aria-hidden','true');return i};
 function saldo(){$('sklepb').replaceChildren('🛒 ',moneta(),''+skl.m);$('sklepb').setAttribute('aria-label',`Sklep, masz Fluffiążek: ${skl.m}`);$('sks').textContent=skl.m}
-function zarobPokaz(g){const z=zarob&&g&&g.ph==='over'&&zarob.seed===g.seed&&!kinoLok?zarob:null,k=z?z.seed+'':'';if($('kz').dataset.k===k)return;$('kz').dataset.k=k;$('kz').hidden=!z;if(z){const b=document.createElement('b'),s=document.createElement('small');b.append(moneta(),` +${z.s} Fluffiążek`);s.textContent=z.l.map(q=>q[0]+' '+q[1]).join(' · ');$('kz').replaceChildren(b,s)}}
+function zarobPokaz(g){const z=zarob&&g&&g.ph==='over'&&zarob.seed===g.seed&&!kinoLok?zarob:null,k=z?z.seed+'':'';if($('kz').dataset.k===k)return;$('kz').dataset.k=k;$('kz').hidden=!z;if(z){const b=document.createElement('b'),s=document.createElement('small');b.append(moneta(),` +${z.s} Fluffiążek`);s.textContent=z.l.map(q=>q[0]+' '+q[1]).join(' · ');const n=document.createElement('em');n.textContent=z.now.join('  ');$('kz').replaceChildren(b,s,n)}}
 // ---- okno sklepu ----
 let sklepOn=false,dzial=0,proba=null,skQ=[],pO=null,pK='';
 const pS=new THREE.Scene(),pC=new THREE.PerspectiveCamera(30,1,.1,30),pD=new THREE.DirectionalLight('#fff',1.9);pS.background=new THREE.Color('#ffdcea');pD.position.set(2,3,4);pS.add(new THREE.HemisphereLight('#fff','#ffc2d9',2.5),pD);
@@ -1187,6 +1217,7 @@ function sklepLista(){
     if(q.e){const g=c.getContext('2d');g.fillStyle='#ffdcea';g.fillRect(0,0,220,170);g.textAlign='center';g.font='96px sans-serif';g.fillStyle='#000';g.fillText(q.e,110,120)}else skQ.push({c,z:dzial,i});
     const[li,k]=karta(q.n,'',ob);if(on)li.className='on';ob.onclick=()=>{proba=[...(proba||skl.n)];proba[dzial]=i;opisz()};
     if(ma){k.textContent=on?'Zdejmij':'Załóż';k.className=on?'alt':'';k.setAttribute('aria-label',k.textContent+': '+q.n);k.onclick=()=>{czytajSklep();skl.n[dzial]=on?0:i;zapiszSklep();audio();snd('okno');poSklepie()}}
+    else if(!q.c){k.textContent='Nagroda';k.disabled=true;const s=document.createElement('small');s.textContent=q.za;k.before(s)}
     else cena(k,q.c,()=>kup(q.c,()=>{if(!skl.k.includes(id))skl.k.push(id);skl.n[dzial]=i}),q.n)});
   else ULEP.forEach((q,i)=>{const p=skl.u[i],e=document.createElement('span');e.className='emo';e.textContent=q.e;const[li,k]=karta(q.n,q.o,e),d=document.createElement('span');d.className='poz';d.textContent='●'.repeat(p)+'○'.repeat(q.c.length-p);d.setAttribute('aria-label',`Poziom ${p} z ${q.c.length}`);k.before(d);
     if(p>=q.c.length){k.textContent='Masz wszystko';k.disabled=true;li.className='on'}else cena(k,q.c[p],()=>kup(q.c[p],()=>{if(skl.u[i]<q.c.length)skl.u[i]++}),q.n)});
@@ -1194,10 +1225,47 @@ function sklepLista(){
 }
 function poSklepie(){const y=$('skli').scrollTop,a=[...$('skli').querySelectorAll('button')].indexOf(document.activeElement);proba=null;sklepLista();$('skli').scrollTop=y;if(a>=0)$('skli').querySelectorAll('button')[a]?.focus({preventScroll:true});if(joined)pub({st:skl.n,up:upM()})}
 function opisz(){const p=proba&&proba.flatMap((x,i)=>x!==skl.n[i]&&x?[ZEST[i][x].n]:[]);$('skn').textContent=p&&p.length?'Przymierzasz: '+p.join(', '):'Tak teraz wyglądasz'}
-function sklepOtworz(on){if(sklepOn===on)return;sklepOn=on;$('sklep').hidden=!on;proba=null;if(on){ksiega=false;kinoLok=null;for(const k in keys)keys[k]=0;czytajSklep();sklepLista();$('skz').focus()}else{skQ=[];$('sklepb').blur()}}
+function sklepOtworz(on){if(sklepOn===on)return;sklepOn=on;$('sklep').hidden=!on;proba=null;if(on){if(celeOn)celeOtworz(false);ksiega=false;kinoLok=null;for(const k in keys)keys[k]=0;czytajSklep();sklepLista();$('skz').focus()}else{skQ=[];$('sklepb').blur()}}
 DZIALY.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{dzial=i;sklepLista();$('skli').scrollTop=0};$('sktab').append(b)});
 $('sklepb').onclick=()=>sklepOtworz(!sklepOn);$('sklepj').onclick=()=>sklepOtworz(true);$('skz').onclick=()=>sklepOtworz(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sklepOn)sklepOtworz(false)});saldo();
+// ---- cele: liczenie po rundzie ----
+const licz={sk:0,mo:0,fx:false,bez:0};let celeOn=false,celT=0,ranT=-1e9,ranZ=0;
+const daj=id=>{if(!skl.k.includes(id))skl.k.push(id)};
+function celeRunda(g,zar){ // wołane raz po rundzie, przed zapisem; zwraca nowiny
+  const n=[],z=zakon(g),fin=g.ok&&g.roz===ILE-1,mi=mapOf(g.seed),s=Math.floor(czasZ/1000);
+  const p0=poziom(skl.x)[0];skl.x+=zar;const p1=poziom(skl.x)[0];for(let l=p0+1;l<=p1;l++){skl.m+=15;n.push(`🎉 Poziom ${l}! +15`);if(POZN[l]){daj(POZN[l]);n.push('🎁 '+rzecz(POZN[l]).n)}}
+  if(!skl.dz.m.includes(mi))skl.dz.m.push(mi);
+  const D={0:1,1:s,2:g.sp.length,3:z===2||fin?1:0,4:dobre(g),5:licz.mo,6:licz.sk};zadDnia(skl.dz.d).forEach((i,j)=>{const c=ZAD[i][1],b=skl.dz.p[j],v=i===7?skl.dz.m.length:i===8?Math.max(b,licz.bez/1000|0):b+D[i];skl.dz.p[j]=Math.min(c,v);if(b<c&&v>=c){skl.m+=20;n.push(`✅ ${ZAD[i][0]}! +20`);if(skl.dz.p.every((q,k)=>q>=ZAD[zadDnia(skl.dz.d)[k]][1])){skl.m+=30;n.push('🏅 Wszystkie zadania! +30')}}});
+  if(!fin){const b=1<<(mi*3+z);if(!(skl.al&b)){skl.al|=b;const m=7<<(mi*3);n.push(`📒 Nowe zakończenie: ${ileZak()} z 24`);if((skl.al&m)===m){skl.m+=50;n.push('📒 Cała plansza! +50')}if(skl.al===16777215){daj('2.8');n.push('🎁 Złoty medal')}}}
+  const gw=1+(s>=60?1:0)+(z===2||fin?1:0);skl.wr++;skl.wg+=gw;
+  if(skl.wr>=5){const[e,c]=skl.wg>=12?['Złota',100]:skl.wg>=8?['Srebrna',60]:['Brązowa',30];skl.m+=c;n.push(`🗝️ ${e} skrzynia! +${c}`);skl.wr=skl.wg=0}else n.push(`🧭 Wyprawa ${skl.wr} z 5 ${'⭐'.repeat(gw)}`);
+  licz.sk=licz.mo=licz.bez=0;return n}
+const ileZak=()=>{let n=0;for(let i=0;i<24;i++)n+=skl.al>>i&1;return n};
+function celeRuch(g,el,alive,t){ // serca i liczniki w trakcie rundy
+  const zy=g?g.zy?.[myPeer]||0:0;if(zy>ranZ&&alive){ranT=t;snd('zlapany')}ranZ=zy;
+  if(g&&g.ph==='seek'&&alive&&!zy&&!zomb&&!frozen)licz.bez=Math.max(licz.bez,el);const f=mojaMoc>=0;if(f&&!licz.fx)licz.mo++;licz.fx=f;
+  if(t-celT>1000){celT=t;kropka()}const h=!celeOn||!!kinoLok;if($('cele').hidden!==h)$('cele').hidden=h}
+const jestDar=()=>skl.dd!==dzienT();
+function kropka(){const j=jestDar();$('celeb').classList.toggle('nowe',j);$('celeb').setAttribute('aria-label',j?'Cele, czeka dzienny prezent':'Cele i nagrody');$('celej').hidden=!j}
+// ---- cele: okno ----
+let celD=0;const el=(t,c,...d)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...d);return e};
+const pasek=(a,b)=>{const e=el('span','pas'),i=el('i','');i.style.width=Math.min(100,a/b*100)+'%';e.append(i);return e};
+function celeLista(){czytajSklep();saldo();kropka();[...$('celt').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===celD));const[l,x,c]=poziom(skl.x),k=[];$('celp').textContent=`Poziom ${l}`;
+  if(celD===0){
+    const ile=skl.dn%7,ma=!jestDar(),r=el('div','dni');DARY.forEach((d,i)=>{const on=ma&&skl.dn>0&&ile===0||i<ile;r.append(el('span',on?'on':i===ile&&!ma?'teraz':'',el('b','',on?'✓':i===6?'🧁':'🎁'),''+d))});
+    const q=el('button','',ma?'Jutro czeka następny':'Odbierz prezent');q.type='button';q.disabled=ma;q.onclick=()=>{czytajSklep();if(!jestDar())return celeLista();const i=skl.dn%7;skl.m+=DARY[i];if(i===6)daj('1.12');skl.dn++;skl.dd=dzienT();zapiszSklep();audio();snd('monety');celeLista()};
+    k.push(el('section','',el('h3','','🎁 Dzienny prezent'),r,el('p','','Przerwa niczego nie kasuje. Wracasz i zbierasz dalej. Siódmy prezent to też czapka Muffinka.'),q));
+    k.push(el('section','',el('h3','','✅ Zadania na dziś'),...zadDnia(skl.dz.d).map((i,j)=>{const[n,m,e]=ZAD[i],v=skl.dz.p[j];return el('div','zad',el('b','',`${e} ${n}`),el('span','',v>=m?'Gotowe ✓':`${v} z ${m}`),pasek(v,m))}),el('p','','20 Fluffiążek za każde zadanie i jeszcze 30 za wszystkie trzy.')));
+    k.push(el('section','',el('h3','','🧭 Wyprawa po skarb'),el('div','dni piec',...[0,1,2,3,4].map(i=>el('span',i<skl.wr?'on':i===skl.wr?'teraz':'',el('b','',i<skl.wr?'✓':i===4?'🗝️':i+1)))),el('p','',`Zagraj 5 rund i otwórz skrzynię. Masz ${skl.wg} ⭐. Za rundę dostajesz 1 do 3 gwiazdek: za grę, za 60 sekund przetrwania i za dobre zakończenie.`),el('p','','Brązowa 30 · srebrna od 8 ⭐ 60 · złota od 12 ⭐ 100')))}
+  if(celD===1){k.push(el('section','',el('h3','',`⭐ Poziom ${l}`),el('div','zad',el('b','',`Do poziomu ${l+1}`),el('span','',`${x} z ${c}`),pasek(x,c)),el('p','','Każda Fluffiążka zarobiona w rundzie to 1 punkt. Za każdy poziom dostajesz 15 Fluffiążek. Twój poziom widzą inni.')));
+    k.push(el('section','',el('h3','','🎁 Nagrody, których nie ma w sklepie'),...Object.entries(POZN).map(([p,id])=>el('div','zad'+(l>=p?' ok':''),el('b','',rzecz(id).n),el('span','',l>=p?'Zdobyte ✓':'Poziom '+p))),el('p','','Zdobyte rzeczy zakładasz w sklepie.')))}
+  if(celD===2){k.push(el('section','szer',el('h3','',`📒 Zakończenia: ${ileZak()} z 24`),el('p','','Każda plansza kończy się na trzy sposoby. Za komplet z planszy jest 50 Fluffiążek, a za wszystkie Złoty medal. Kliknij zdobyte, żeby obejrzeć je jeszcze raz.'),el('div','alb',...MAPS.map((m,mi)=>el('div','',el('b','',m.n),el('span','',...[0,1,2].map(z=>{const ma=skl.al>>(mi*3+z)&1,b=el('button',ma?'':'puste',ma?ZAK[z].e:'?');b.type='button';b.disabled=!ma;b.setAttribute('aria-label',`${m.n}: ${ma?ZAK[z].n:'nieodkryte zakończenie'}`);b.onclick=()=>{audio();kinoLok={n:0,mi,z,t0:performance.now()}};return b})))))))}
+  $('cell').replaceChildren(...k)}
+function celeOtworz(on){if(on)sklepOtworz(false);celeOn=on;$('cele').hidden=!on;if(on){ksiega=false;kinoLok=null;for(const k in keys)keys[k]=0;celeLista();$('cell').scrollTop=0;$('celz').focus()}else $('celeb').blur()}
+['Dziś','Poziom','Zakończenia'].forEach((n,i)=>{const b=el('button','',n);b.type='button';b.onclick=()=>{celD=i;celeLista();$('cell').scrollTop=0};$('celt').append(b)});
+$('celeb').onclick=()=>celeOtworz(!celeOn);$('celej').onclick=()=>{celD=0;celeOtworz(true)};$('celz').onclick=()=>celeOtworz(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&celeOn&&!kinoLok)celeOtworz(false)});kropka();
 function glosnik(){$('glos').textContent=cicho?'🔇':'🔊';$('glos').setAttribute('aria-label',cicho?'Włącz dźwięk':'Wycisz dźwięk')}glosnik();
 $('glos').onclick=()=>{cicho=!cicho;audio();if(au)au.out.gain.value=cicho?0:.5;glosnik();try{localStorage.setItem('chowany-cisza',cicho?'1':'0')}catch(e){}};
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(joined||spec)audio()});
@@ -1208,7 +1276,7 @@ const okienko=k=>{const l=document.createElement('li'),f=document.createElement(
 let ksiega=false,opKey='',opZam=null;
 function opowiesc(g,ago){
   const po=false,fin=po&&g.roz===ILE-1,n=fin&&!calm.matches?Math.min(3,1+Math.floor((PAUZA_F-g.left+ago)/3800)):3,key=ksiega&&!kinoLok?'k'+moje:po?'p'+g.seed+n:'';
-  if(ksiegaT!==moje){ksiegaT=moje;$('ksiega').textContent=`📖 ${moje}/${ILE}`;$('ksiega').setAttribute('aria-label',`Opowieść, wspomnienia: ${moje} z ${ILE}`)}
+  if(ksiegaT!==moje){ksiegaT=moje;{const q=document.createElement('span');q.textContent=` ${moje}/${ILE}`;$('ksiega').replaceChildren('📖',q)}$('ksiega').setAttribute('aria-label',`Opowieść, wspomnienia: ${moje} z ${ILE}`)}
   if(key===opKey)return;const nowe=key.slice(0,-1)!==opKey.slice(0,-1);opKey=key;$('opow').hidden=!key;if(!key)return;
   if(ksiega){$('opt').textContent='Opowieść Wielkiego Mleczka';$('opp').textContent=moje>=ILE?MORAL:moje?`Zebrane wspomnienia: ${moje} z ${ILE}. Zbierajcie złote okruchy, żeby poznać resztę.`:'Dlaczego Wielkie Mleczko wciąż kogoś szuka? Zbierajcie złote okruchy, żeby się dowiedzieć.';
     const l=(moje>=ILE?WSP:WSP.slice(0,moje)).map(okienko);for(let i=moje;i<ILE;i++){const e=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent='?';p.textContent=i===ILE-1?'Finał':'Wspomnienie '+(i+1);e.className='brak';e.append(b,p);l.push(e)}
@@ -1219,7 +1287,7 @@ function opowiesc(g,ago){
 }
 const MORAL='Czasem ten, kto wygląda groźnie, jest po prostu samotny. Nikt nie powinien zostać zapomniany.';let ksiegaT=-1;
 const zamknij=()=>{if(ksiega)ksiega=false;else{const g=G||best;if(g)opZam=g.seed}};
-$('ksiega').onclick=()=>{sklepOtworz(false);ksiega=!ksiega;$('ksiega').blur()};$('opz').onclick=()=>{zamknij();$('opz').blur()};
+$('ksiega').onclick=()=>{sklepOtworz(false);if(celeOn)celeOtworz(false);ksiega=!ksiega;$('ksiega').blur()};$('opz').onclick=()=>{zamknij();$('opz').blur()};
 $('odnowa').onclick=()=>{zapisz(0);ksiega=false;if(joined)pub({ws:0})};
 $('kpom').onclick=()=>{$('kpom').blur();if(kinoLok){kinoLok=null;return}const g=G||best;if(g){pominK=g.seed+'k';pub({sk:pominK})}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&kinoLok){kinoLok=null;return}if(e.key==='Escape'&&!$('opow').hidden)zamknij()});
@@ -1251,6 +1319,7 @@ function ui(g,pl,ps,alive,sec,el){
       if(md==='serca'){b=`Jeszcze ${lim} s · zostało serduszek: ${Math.max(0,serca.length-g.k.length)}`+ev;if(g.tg!==myPeer)a=`Masz ${ile(myPeer)} ♥`}}
     else{a=g.in.includes(myPeer)?'Masz pecha, znalezione!':'Dołączysz w następnej rundzie';b=`Oglądasz do końca rundy · w grze: ${left}`}}
   else{a=md==='lod'?win?`Przetrwali: ${win}!`:'Wszyscy zamrożeni! Wygrywa Wielkie Mleczko':md==='serca'?win?`Najwięcej serduszek: ${win}!`:'Nikt nie zebrał serduszek':g.in.length>1&&win?md==='zombie'?`Ostatni ocalały: ${win}!`:`Wygrywa ${win}!`:`Koniec! Czas: ${el} s`;b=`Nowe losowanie za ${sec} s`}
+  if(g&&g.ph==='seek'&&alive&&!g.tul&&!zomb&&md!=='lod')b=(g.zy[myPeer]?'❤️🖤 · ':'❤️❤️ · ')+b;
   if(g&&g.ph==='seek'&&alive&&!g.tul&&!zomb&&!frozen&&g.tg!==myPeer){const q=naAtr(me),z=g.sz[myPeer]||0;
     if(plansza===3&&q&&me.y<4.5)a='Jesteś w chmurze, nie widać cię!';
     if(plansza===7&&q&&me.y<1.5)a=z<8000?`Szafka cię ukrywa: ${Math.ceil((8000-z)/1000)} s`:'Szafka się otworzyła, uciekaj!';
@@ -1262,12 +1331,13 @@ function ui(g,pl,ps,alive,sec,el){
   if(g&&g.ph==='over'&&g.ok&&g.roz===ILE-1)a='Znalezione! Wielkie Mleczko nie jest już samo';
   {const q=!g||kinoLok?'':g.ph==='over'?`${g.ok&&g.roz===ILE-1?'':`Okruchy 💛 ${g.sp.length} · uczynki 😇 ${dobre(g)} · psoty 😈 ${psoty(g)} · `}${a} · nowe losowanie za ${sec} s`:'Runda zaraz poleci dalej';if($('kw').textContent!==q)$('kw').textContent=q}
   if(g&&g.ph==='hide'&&sec<=7)b+=' Potem: złote światła 💛 i dobre uczynki 😇 poprawiają zakończenie, a psoty 😈 je psują!';
+  if(g&&g.ph==='seek'&&alive&&!zomb&&performance.now()-ranT<5000)a='💔 Tracisz serce! Uciekaj, masz 5 sekund!';
   let waga=null;if(g&&g.ph==='seek'&&!g.tul){waga=document.createElement('span');waga.className='waga';waga.append('Zakończenie: ');const z=zakon(g);ZAK.forEach((e,i)=>{const q=document.createElement('i');q.textContent=e.e;if(i===z)q.className='on';waga.append(q)});waga.setAttribute('aria-label','Na razie: '+ZAK[z].n);
     if(alive&&!zomb&&!frozen&&g.tg!==myPeer){const i=zadania.findIndex((q,i)=>!g.dz.includes(i)&&Math.hypot(me.x-q.x,me.z-q.z)<1.9),q=zadania[i];if(q)a=`${q.zle?'😈':'😇'} ${q.t}: ${Math.min(99,Math.round((+g.dt[i]||0)/(q.zle?15:30)))}%`}}
   const m=$('msg');m.hidden=!joined&&!spec||drawing;$('obs').hidden=!(spec||joined&&!alive&&g&&g.ph==='seek');$('kto').textContent=who;$('skok').hidden=!alive||drawing;
   {const q=$('moc'),h=g&&alive&&!zomb&&!frozen&&!drawing?MOCE[g.mo[myPeer]]:null,f=mojaMoc>=0?MOCE[mojaMoc]:null;q.hidden=!h&&!f;q.className=f&&!h?'dziala':'';
     const tx=h?`${h.e} ${h.n}`:f?`${f.e} jeszcze ${Math.max(1,Math.min(f.s+3,Math.ceil((g.fx[myPeer][1]-el*1000)/1000)))} s`:'';if(q.dataset.t!==tx){q.dataset.t=tx;q.textContent=tx;if(h){const k=document.createElement('kbd');k.textContent='E';q.append(k)}}}$('wejdz').hidden=!spec;$('poprz').hidden=$('nast').hidden=!team.length;const sm=document.createElement('small');sm.textContent=b;m.replaceChildren(a,sm);if(waga)m.append(waga);if(sklepOn){const q=joined&&g?a+(b?' · '+b:''):'';if($('skr').textContent!==q)$('skr').textContent=q}
-  $('list').replaceChildren(...pl.map(p=>{const li=document.createElement('li'),i=document.createElement('i');i.style.background=FL[fl(p)].c;const zz=g&&md==='zombie'&&g.c.includes(p.peer);li.className=g&&g.c.includes(p.peer)&&!zz?'s':'';li.append(i,nm(p)+(p.sameTab?' (ty)':p.bot?' 🤖':'')+(zz?' 🧟':'')+(g&&g.z.includes(p.peer)?' 🧊':'')+(g&&md==='serca'&&g.in.includes(p.peer)?` ${ile(p.peer)} ♥`:''));return li}));
+  $('list').replaceChildren(...pl.map(p=>{const li=document.createElement('li'),i=document.createElement('i');i.style.background=FL[fl(p)].c;const zz=g&&md==='zombie'&&g.c.includes(p.peer);li.className=g&&g.c.includes(p.peer)&&!zz?'s':'';li.append(i,nm(p)+(p.sameTab?' (ty)':p.bot?' 🤖':'')+(p.bot?'':` ⭐${Math.max(1,lc(p.sameTab?poziom(skl.x)[0]:p.presence.lv,999))}`)+(zz?' 🧟':'')+(g&&g.z.includes(p.peer)?' 🧊':'')+(g&&md==='serca'&&g.in.includes(p.peer)?` ${ile(p.peer)} ♥`:''));return li}));
   const wn=ps.filter(p=>p.presence.w===1&&!p.presence.n).length,info=[wn?`Ogląda: ${wn}`:'',room?'':net].filter(Boolean);for(const t of info){const li=document.createElement('li');li.textContent=t;$('list').append(li)}
 }
 
@@ -1285,7 +1355,7 @@ $('wejdz').onclick=()=>{spec=false;$('obs').hidden=true;$('join').hidden=false;p
 $('poprz').onclick=()=>next(-1);$('nast').onclick=()=>next(1);
 $('jf').addEventListener('submit',e=>{e.preventDefault();join($('nm').value)});
 const key=e=>e.key.length===1?e.key.toLowerCase():e.key;
-addEventListener('keydown',e=>{if(sklepOn)return;if((spec||joined&&!aliveNow)&&$('join').hidden&&/^Arrow(Left|Right)$/.test(e.key)){next(e.key==='ArrowLeft'?-1:1);e.preventDefault();return}
+addEventListener('keydown',e=>{if(sklepOn||celeOn)return;if((spec||joined&&!aliveNow)&&$('join').hidden&&/^Arrow(Left|Right)$/.test(e.key)){next(e.key==='ArrowLeft'?-1:1);e.preventDefault();return}
   if(joined&&key(e)==='e'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){uzyj();return}
   if(joined&&/^(Arrow\w+|[wasd ])$/.test(key(e))&&!e.ctrlKey&&!e.metaKey){keys[key(e)]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{keys[key(e)]=0});
@@ -1320,7 +1390,7 @@ else publicRoom();
 function publicRoom(){
   net='Łączenie…';
   const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
-  const code=(new URLSearchParams(location.search).get('pokoj')||'glowny').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||'glowny',base='gra-chowany-polka-7f3a91/v10/'+code+'/';
+  const code=(new URLSearchParams(location.search).get('pokoj')||'glowny').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||'glowny',base='gra-chowany-polka-7f3a91/v11/'+code+'/';
   const lib=document.createElement('script');lib.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';lib.onerror=()=>{net='Brak połączenia, grasz solo'};
   lib.onload=()=>{
     const c=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'g'+id,clean:true,keepalive:20,reconnectPeriod:2500,will:{topic:base+id,payload:'',qos:0,retain:false}});
