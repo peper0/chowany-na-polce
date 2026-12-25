@@ -34,4 +34,5 @@ Po polsku, prosto i konkretnie. Autor opisuje pomysły, a szczegóły często zo
 
 - Gra nie była sprawdzona na prawdziwym telefonie, tylko w oknie o jego rozmiarze.
 - Nie było testu dołączenia w połowie rundy.
+- W części trzeciej symulowany gracz zapala średnio 4 z 8 latarni na próbę, czyli potrzebuje ok. 2 prób. Do regulacji służą `LAT` i `SWIEC`.
 - Rundy z Cieniem mogą być za trudne: w symulacji często mijały 2 minuty, zanim znalazły się wszystkie 3 ślady. Do regulacji służą `SLEDZ` (czas), `BADA` (czas badania śladu) i `v` Cienia w `POST` (prędkość).

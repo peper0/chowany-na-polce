@@ -15,7 +15,8 @@ Numery wierszy się zgadzają. Kod jest zwarty i podzielony komentarzami `// ---
 Plansza, tryb, postać i układ rekwizytów wynikają z jednej liczby `G.seed`, więc każda przeglądarka buduje to samo.
 
 - Zwykła runda, `seed < 1e9`: `mapOf = seed % 8`, `modeOf = floor(seed/8) % 6`, `postOf = floor(seed/48) % 6`.
-- Śledztwo, `seed >= 1e9` (`nawi(seed)`): plansza 8, tryb klasyczny, postać 6, sprawca `(seed-1e9) % 8`.
+- Śledztwo, `seed` od `1e9` do `2e9`: plansza 8, tryb klasyczny, postać 6, sprawca `(seed-1e9) % 8`.
+- Część trzecia, `seed >= 2e9` (`trz(seed)`): plansza 8, tryb klasyczny, postać 7. `nawi(seed)` jest prawdziwe dla obu rodzajów, dlatego sprawdzaj `trz` wcześniej.
 
 W `build` i `atrakcje` losuj tylko przekazanym `rnd`, nigdy `Math.random()`. Inaczej gracze zobaczą różne plansze.
 
@@ -32,11 +33,12 @@ Nie ma serwera gry. Jedna z przeglądarek jest sędzią: widoczna karta człowie
 | `in`, `c`, `z` | Gracze w rundzie, złapani, zamrożeni |
 | `b`, `tg`, `sn` | Pozycja szukającego, kogo goni, do kiedy śpi |
 | `sp`, `cel`, `ok`, `roz` | Zebrane okruchy lub ślady, ile trzeba, czy komplet, rozdział |
-| `tul`, `tt` | Finał z przytulaniem |
+| `tul`, `tt` | Finał z przytulaniem, także spotkanie z Peleryną |
 | `uc`, `du`, `bu` | Ucieczki (1 fioletowe, 2 złote), duszki, ostatnie BUU |
 | `mo`, `fx`, `pz` | Trzymane i działające supermoce, prezenty |
 | `bo`, `bp` | Boty i ich pozycje |
-| `gl`, `gs`, `wy`, `bd`, `kto` | Śledztwo: początek głosowania, głosy, wynik, badanie śladów, sprawca |
+| `gl`, `gs`, `wy`, `bd`, `kto` | Śledztwo: początek głosowania, głosy, wynik (8 to udany finał części trzeciej), badanie śladów, sprawca |
+| `lat` | Latarnie zapalone we wszystkich próbach części trzeciej (bity). `newRound` celowo tego nie zeruje |
 
 Nowe pole dodaj w kilku miejscach: w obiekcie początkowym w `frame`, w `newRound`, w kopii `best = {…}` i w walidacji `okG`. Pominięcie któregoś daje błędy widoczne dopiero w grze na dwie osoby.
 
@@ -55,11 +57,11 @@ W kodzie została też obsługa `window.claude` z pierwszej wersji gry. Na GitHu
 
 ## Zapis u gracza
 
-`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-sklep` (monety, zakupy, cele). Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
+`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-final` (1 po części trzeciej), `chowany-sklep` (monety, zakupy, cele). Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
 
 ## Przepisy
 
-- **Nowa postać:** wpis w `POST` (`w` zasięg wzroku, `f` szerokość pola widzenia, `s` słuch, `v` prędkość, `we` węch) i wygląd w `boss()`. Cień musi zostać poza losowaniem, więc zmień też `postOf`, numer 6 w kodzie i `slice(0,6)`.
+- **Nowa postać:** wpis w `POST` (`w` zasięg wzroku, `f` szerokość pola widzenia, `s` słuch, `v` prędkość, `we` węch) i wygląd w `boss()`. Cień i Peleryna muszą zostać poza losowaniem, więc zmień też `postOf`, numery 6 i 7 w kodzie i `slice(0,6)`.
 - **Nowy tryb:** wpis w `MODES` i sprawdzenia `mode === '…'` w sędzim, ruchu i interfejsie. Dostosuj też dzielnik 48 w `postOf`.
 - **Nowa plansza:** wpis w `MAPS`, układ w tablicy w `build`, zasada w `atrakcje`, komiks, miniatura i zakończenia. Strych ma na stałe numer 8, a album zakończeń mieści 24 bity, więc to większa zmiana.
 - **Nowa scenka:** funkcja zwracająca `t => {…}`, która używa pomocników `k.*` (`k.M` mleczko, `k.B` Wielkie Mleczko, `k.P` produkt, `k.cam` kamera). Wyboru dokonuje `film`.

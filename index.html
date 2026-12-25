@@ -153,7 +153,7 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
   </form></div>
   <div id="wst" hidden><div id="wste"></div><b id="wstt"></b></div>
   <div id="kino" hidden><div class="gora"><b id="kt"></b><small id="kw"></small><div id="kz" hidden></div></div><div class="dol"><p id="kd" role="status"></p><button id="kpom" type="button" class="alt" hidden></button></div></div>
-  <div id="opow" hidden><div><h2 id="opt"></h2><p id="opp"></p><ol id="opl" class="kom"></ol><div class="akcje"><button id="opz" type="button">Zamknij</button><button id="odnowa" type="button" class="alt" hidden>Zacznij opowieść od nowa</button></div></div></div>
+  <div id="opow" hidden><div><h2 id="opt"></h2><p id="opp"></p><ol id="opl" class="kom"></ol><div class="akcje"><button id="opz" type="button">Zamknij</button><button id="final3" type="button" class="alt" hidden>▶ Wielki finał</button><button id="odnowa" type="button" class="alt" hidden>Zacznij opowieść od nowa</button></div></div></div>
   <div id="sad" hidden role="dialog" aria-labelledby="sadh"><h2 id="sadh">🎭 Kim jest Cień?</h2><div id="sads"></div><p id="sadp" role="status"></p><div id="sadl"></div></div>
   <div id="cele" hidden role="dialog" aria-labelledby="celh"><div class="skg"><h2 id="celh">Cele</h2><b class="saldo" id="celp"></b><button id="celz" type="button">Zamknij</button></div><div id="celt"></div><div id="cell"></div></div>
   <div id="sklep" hidden role="dialog" aria-labelledby="skt"><div class="skg"><h2 id="skt">Sklep</h2><b class="saldo"><i class="mon" aria-hidden="true">F</i><span id="sks"></span></b><button id="skz" type="button">Zamknij</button></div><p id="skr"></p>
@@ -229,7 +229,7 @@ const MAPS=[
  {n:'Zaplecze',e:'🚪',at:'Szafki i ciemność',ao:'Wejdź do fioletowej szafki, a znikniesz na 8 sekund. Co chwilę gaśnie światło!',li:[1.9,1.1,0],W:64,D:52,H:11,floor:'beton',ceil:'panele',fc:'#a9c4b8',wc:'#cfe3d8',fog:'#a9c0b5',hemi:['#eefff6','#9fbfb0']},
  {n:'Nawiedzony strych',e:'🕸️',at:'Szafy i duchy',ao:'Wejdź do fioletowej szafy, a znikniesz na 8 sekund. Bada się ślady, stojąc przy 🔍!',li:[.95,.5,24],W:72,D:58,H:14,floor:'beton',ceil:'belki',fc:'#7a6592',wc:'#5d4678',fog:'#1c1033',hemi:['#b79bf0','#4a2a70']}];
 // ---- część druga opowieści: kim jest Cień? ----
-const NAW=1e9,nawi=s=>s>=NAW,sprOf=s=>nawi(s)?(s-NAW)%8:-1;
+const NAW=1e9,nawi=s=>s>=NAW,sprOf=s=>s>=2e9?8:nawi(s)?(s-NAW)%8:-1;
 const CECHY=[{n:'Wzrost',v:[['🦒','wysoki'],['🐭','niski']]},{n:'Kształt',v:[['⚪','okrągły'],['📐','ma rogi']]},{n:'Zapach',v:[['🍪','słodycze'],['🌷','kwiaty']]}];
 const SLAD=[['Cień na ścianie sięga sufitu. Jest wysoki!','Odciski rąk są tuż nad ziemią. Jest niski!'],['Ślady na podłodze są okrągłe!','Ślady na podłodze mają rogi!'],['Leżą tu okruszki. Pachnie słodyczami!','Leżą tu płatki. Pachnie kwiatami!']];
 const PODEJ=[
@@ -249,10 +249,14 @@ function cienG(){const o=new THREE.Group(),m=mat('#1a0d2e',{roughness:.95,emissi
   o.rece=[-1,1].map(s=>{const q=mesh(ball,m,s*.95,1.35,.35,o);q.scale.set(.2,.3,.2);return q});const z=new THREE.Sprite(ikonaM('❓'));z.position.set(0,1.15,.95);z.scale.setScalar(.75);o.add(z);return o}
 function wybierzNaw(pl){ // czy następna runda jest śledztwem
   const ws=p=>p.sameTab?moje:rozd(p.presence.ws),z=p=>p.sameTab?zag:lc(p.presence.zg,255),go=pl.filter(p=>ws(p)>=ILE),nowi=go.some(p=>!z(p));
-  if(!go.length||!(go.length===pl.length?nowi||G.r%3===2&&!nawi(G.seed):nowi&&G.r%2===1))return null;
+  const razem=go.length===pl.length,po=nawi(G.seed),t3=pl.filter(mozeTrz);
+  if(t3.length&&(pl.every(p=>z(p)===255&&ws(p)>=ILE)||!po||!trz(G.seed)&&G.wy===sprOf(G.seed)))return{seed:TRZ+Math.floor(Math.random()*1e6),left:G.lat?7000:DRAW};
+  const wszystko=go.every(p=>z(p)===255);
+  if(!go.length||!(razem?nowi||!po&&(!wszystko||G.r%3===2):nowi&&!po&&G.r%2===1))return null;
   let left=7000;if(!(G.kto>=0)){const zn=go.reduce((a,p)=>a&z(p),255);let l=[0,1,2,3,4,5,6,7].filter(i=>!(zn>>i&1));if(!l.length)l=[0,1,2,3,4,5,6,7];G.kto=l[Math.random()*l.length|0];left=nowi?DRAW:14000}
   return{seed:NAW+8*Math.floor(Math.random()*1e6)+G.kto,left}}
 function zagadka(dt,pl,live){ // zwraca true, gdy trwa głosowanie
+  if(trz(G.seed))return latarnie(dt,pl,live);
   const L=pl.filter(p=>!p.bot);
   if(G.gl){G.tg=null;for(const p of L){const v=p.sameTab?mojG:p.presence.gs;if(Array.isArray(v)&&v[0]===G.seed&&PODEJ[v[1]])G.gs[p.peer]=v[1]}
     const g=L.map(p=>G.gs[p.peer]).filter(v=>v!==undefined);ai.gw=L.length&&g.length===L.length?(ai.gw||0)+dt:0;
@@ -260,6 +264,33 @@ function zagadka(dt,pl,live){ // zwraca true, gdy trwa głosowanie
   okruchy.forEach((q,i)=>{if(G.sp.includes(i))return;const p=live().find(p=>{if(p.bot)return false;const o=pos(p);return Math.hypot(o.x-q.x,o.z-q.z)<2.5&&(+o.y||0)<2.5}),v=Math.max(0,(G.bd[i]||0)+(p?dt:-dt/2));
     if(v>=BADA&&p){delete G.bd[i];G.sp.push(i);G.ev=`🔍 ${nm(p)}: ${SLAD[i][PODEJ[sprOf(G.seed)].t[i]]}`;ai.ks=G.el}else if(v>0)G.bd[i]=Math.round(v);else delete G.bd[i]});
   if(G.sp.length>=G.cel&&G.el-(ai.ks||0)>2500||G.el>SLEDZ){G.gl=G.el;G.ev='';G.tg=null;return true}return false}
+// ---- część trzecia opowieści: ostatnia tajemnica Peleryny ----
+// ziarno od 2e9; osiem latarni, zapalone (G.lat, bity) zostają na następną próbę
+const TRZ=2e9,trz=s=>s>=TRZ,LAT=130000,SWIEC=1500,FIN3=24000;
+let fin3=0;try{fin3=+localStorage.getItem('chowany-final')===1?1:0}catch(e){}
+const mozeTrz=p=>(p.sameTab?moje:rozd(p.presence.ws))>=ILE&&(p.sameTab?zag:lc(p.presence.zg,255))===255&&!(p.sameTab?fin3:lc(p.presence.zf,1));
+function latarnie(dt,pl,live){ // zwraca true, gdy Peleryna już nie goni
+  const koniec=ok=>{G.wy=ok?8:-1;if(ok)G.lat=0;G.win=null;G.tg=null;G.ph='over';G.left=ok?FIN3:PAUZA_K;return true};
+  if(G.tul){G.tg=null;for(const p of pl)if(!G.in.includes(p.peer))G.in.push(p.peer);
+    const h=live().some(p=>{if(p.bot)return false;const o=pos(p);return Math.hypot(o.x-G.b[0],o.z-G.b[1])<3.4});G.tt=Math.round(Math.max(0,h?G.tt+dt:G.tt-dt/2));
+    return G.tt>=2500?koniec(true):G.el-G.tul>TUL?koniec(false):true}
+  okruchy.forEach((q,i)=>{if(G.sp.includes(i))return;const p=live().find(p=>{if(p.bot)return false;const o=pos(p);return Math.hypot(o.x-q.x,o.z-q.z)<2.5&&(+o.y||0)<2.5}),v=Math.max(0,(G.bd[i]||0)+(p?dt:-dt/2));
+    if(v>=SWIEC&&p){delete G.bd[i];G.sp.push(i);G.lat|=1<<i;G.ev=`🏮 ${nm(p)} zapala latarnię. Wraca ${PODEJ[i].n}!`;G.sn=Math.max(G.sn,G.el+3500);ai.goal=null;ai.step=null}else if(v>0)G.bd[i]=Math.round(v);else delete G.bd[i]});
+  if(G.sp.length>=G.cel){G.tul=G.el;G.tt=0;G.in=pl.map(p=>p.peer);G.c=[];G.z=[];G.fx={};G.sn=0;G.tg=null;G.ev='';return true}
+  return G.el>LAT?koniec(false):false}
+function latarnia(i,x,z){const o=new THREE.Group(),m=shared('lat1',()=>mat('#4b3a5e')),sz=new THREE.MeshBasicMaterial({color:'#54486b',fog:false});
+  const c=(g,M,X,Y,Z,a,b,d)=>{const q=plain(mesh(g,M,X,Y,Z,o));q.scale.set(a,b,d);return q};
+  c(S.cyl,m,0,.12,0,.6,.25,.6);c(S.cyl,m,0,1.4,0,.1,2.6,.1);const gl=c(ball,sz,0,3.1,0,.4,.5,.4);c(S.cyl,m,0,3.6,0,.32,.16,.32);
+  const sw=new THREE.Group();o.add(sw);plain(mesh(new THREE.CylinderGeometry(.5,.5,H,16,1,true),slupM('#ffd23f'),0,H/2,0,sw));
+  const kr=plain(mesh(new THREE.CircleGeometry(4.2,32),swiec('#ffd97a',.38),0,.04,0,sw));kr.rotation.x=-Math.PI/2;
+  const w=plain(mesh(new THREE.RingGeometry(2.1,2.5,32),swiec('#ffb52e',.7),0,.05,0,o));w.rotation.x=-Math.PI/2;
+  const g=new THREE.Sprite(ikonaM('🏮'));g.scale.setScalar(1.7);o.add(g);
+  const D=PODEJ[i],kto=product({k:D.k,x:0,z:0,a:0,t:false,c:2}),[a,,h]=T[D.k];kto.scale.setScalar(2.1/Math.max(a,h));const a0=Math.atan2(-x,-z);kto.position.set(Math.sin(a0)*1.5,0,Math.cos(a0)*1.5);kto.rotation.y=a0;o.add(kto);
+  o.position.set(x,0,z);prodG.add(o);return{x,z,o,g,gl,sw,w,kto,lat:1}}
+function latarnieRys(g,t){const w=!!g&&(g.ph==='hide'||g.ph==='seek'),l=!g?0:g.ph==='seek'?g.sp.length:ileB(g.lat);
+  okruchy.forEach((q,i)=>{const on=w&&(g.ph==='seek'?g.sp.includes(i):!!(g.lat>>i&1));q.sw.visible=q.kto.visible=on;q.w.visible=q.g.visible=!on;q.gl.material.color.set(on?'#ffe58a':'#54486b');q.g.position.y=4.9+Math.sin(t/400+i)*.2;q.kto.position.y=on?Math.abs(Math.sin(t/260+i))*.5:0});
+  const u=l/8;L0=[.5+u*1.1,.25+u*.75,26-u*8];[hemi.intensity,sun.intensity,lampka.intensity]=L0}
+const ileB=v=>{let n=0;for(let i=0;i<8;i++)n+=v>>i&1;return n};
 const GLOS=30000,BADA=2500,SLEDZ=120000;
 const mapOf=seed=>nawi(seed)?8:(seed>>>0)%8;
 // ---- tryby gry (tak jak plansza wynikają z ziarna rundy) ----
@@ -279,8 +310,9 @@ const POST=[
  {n:'Torpeda',e:'💨',w:0,f:2,s:0,v:2.1,o:'Nie widzi i nie słyszy, ale pędzi jak szalone. Zejdź mu z drogi!'},
  {n:'Śpioch',e:'😴',w:34,f:.3,s:15,v:1.05,o:'Świetnie widzi i słyszy, ale co chwilę przysypia. Biegnij, kiedy chrapie!'},
  {n:'Węszyciel',e:'👃',w:13,f:.5,s:0,v:.95,we:1,o:'Słabo widzi i nic nie słyszy, ale idzie po twoim zapachu. Nie stój w miejscu!'},
- {n:'Cień',e:'❓',w:26,f:.4,s:9,v:.97,o:'Nikt nie wie, kto to. Zbadajcie trzy ślady 🔍 i zgadnijcie!'}];
-const postOf=seed=>nawi(seed)?6:Math.floor((seed>>>0)/48)%6;
+ {n:'Cień',e:'❓',w:26,f:.4,s:9,v:.97,o:'Nikt nie wie, kto to. Zbadajcie trzy ślady 🔍 i zgadnijcie!'},
+ {n:'Peleryna',e:'🧵',w:26,f:.4,s:9,v:.95,o:'Pusta peleryna, która sama się rusza. Boi się światła latarni!'}];
+const postOf=seed=>trz(seed)?7:nawi(seed)?6:Math.floor((seed>>>0)/48)%6;
 let prezenty=[],useN=0;
 const moc=(g,p,el)=>{const f=g&&g.fx[p];return Array.isArray(f)&&f[1]>el?f[0]:-1}; // działająca supermoc gracza
 const modeOf=seed=>nawi(seed)?0:Math.floor((seed>>>0)/8)%MODES.length;let mode='klasyk',serca=[];
@@ -368,7 +400,7 @@ function boss(){
   {const m=mat('#ff7a1a');mesh(new THREE.CylinderGeometry(.53,.53,.27,32),m,0,1,0,S[3]);for(const x of[-1,1]){const q=B(m,x*.1,.98,-.72,.12,.05,.5,S[3]);q.rotation.y=x*.25;const w=mesh(new THREE.ConeGeometry(.16,.5,4),mat('#ffd23f',{emissive:'#ffb400',emissiveIntensity:.5}),x*.62,.45,-.1,S[3]);w.rotation.z=-x*1.1}}
   {const m=mat('#5661b8'),c=mesh(new THREE.ConeGeometry(.4,1.25,24),m,.12,2.05,0,S[4]);c.rotation.z=-.25;mesh(new THREE.TorusGeometry(.37,.09,10,28),mat('#fff'),0,1.45,0,S[4]).rotation.x=Math.PI/2;K(mat('#fff'),.3,2.68,0,.14,.14,.14,S[4])}
   {const m=mat('#ff6f8f',{roughness:.3});K(m,0,.8,.68,.2,.17,.24,S[5]);for(const x of[-1,1])K(mat('#5b0b2b'),x*.08,.75,.88,.045,.05,.03,S[5])}
-  o.post=n=>{if(n===o.po)return;o.po=n;b.visible=n!==6;if(n===6&&!o.ci){o.ci=cienG();o.ci.scale.setScalar(2.35);o.add(o.ci)}if(o.ci)o.ci.visible=n===6;S.forEach((g,i)=>{if(g)g.visible=i===n});if(o.znak)o.remove(o.znak);o.znak=new THREE.Sprite(ikonaM(POST[n].e));o.znak.position.y=8.7;o.znak.scale.setScalar(1.7);o.add(o.znak)};
+  o.post=n=>{if(n===o.po)return;o.po=n;b.visible=n<6;if(n>5&&!o.ci){o.ci=cienG();o.ci.scale.setScalar(2.35);o.add(o.ci)}if(o.ci){o.ci.visible=n>5;o.ci.children.at(-1).visible=n===6}S.forEach((g,i)=>{if(g)g.visible=i===n});if(o.znak)o.remove(o.znak);o.znak=new THREE.Sprite(ikonaM(POST[n].e));o.znak.position.y=8.7;o.znak.scale.setScalar(1.7);o.add(o.znak)};
   scene.add(o);return o;
 }
 
@@ -675,7 +707,8 @@ function build(seed){
     plain(mesh(S.board,a,0,0,0,o)).scale.setScalar(1.1);plain(mesh(S.board,b,0,0,0,o)).scale.set(1.13,1.13,.26);plain(mesh(S.board,b,0,0,0,o)).scale.set(.26,1.13,1.13);for(const d of[-1,1]){const w=plain(mesh(ball,b,d*.24,.68,0,o));w.scale.set(.26,.16,.12);w.rotation.z=d*.5}
     o.position.set(x,1,z);prodG.add(o);prezenty.push({x,z,o})}}
   // okruchy wspomnień: złote światła widać znad regałów
-  okruchy=[];{const fr=[];for(let i=0;i<W*D;i++)if(!grid[i])fr.push(i);for(let n=0;n<4000&&okruchy.length<3;n++){const i=one(fr),x=i%W-W/2+.5,z=(i/W|0)-D/2+.5;if(Math.hypot(x,z)<13||okruchy.some(p=>Math.hypot(p.x-x,p.z-z)<(n<2000?18:8))||prezenty.some(p=>Math.hypot(p.x-x,p.z-z)<2.5))continue;
+  okruchy=[];{const fr=[];for(let i=0;i<W*D;i++)if(!grid[i])fr.push(i);for(let n=0;n<4000&&okruchy.length<(trz(seed)?8:3);n++){const i=one(fr),x=i%W-W/2+.5,z=(i/W|0)-D/2+.5;if(Math.hypot(x,z)<13||okruchy.some(p=>Math.hypot(p.x-x,p.z-z)<(n<2000?18:8))||prezenty.some(p=>Math.hypot(p.x-x,p.z-z)<2.5))continue;
+    if(trz(seed)){okruchy.push(latarnia(okruchy.length,x,z));continue}
     if(mi===8){const o=new THREE.Group(),g=new THREE.Sprite(ikonaM('🔍'));g.scale.setScalar(1.8);o.add(g);plain(mesh(new THREE.CylinderGeometry(.5,.5,H,16,1,true),slupM('#7dffb0'),0,H/2,0,o)).renderOrder=2;const w=plain(mesh(new THREE.RingGeometry(2.1,2.5,32),swiec('#7dffb0',.7),0,.05,0,o));w.rotation.x=-Math.PI/2;o.position.set(x,0,z);o.visible=false;prodG.add(o);okruchy.push({x,z,o,g});continue}
     const o=new THREE.Group(),g=plain(mesh(new THREE.OctahedronGeometry(.62),shared('okr',()=>mat('#ffd23f',{emissive:'#ffb400',emissiveIntensity:.7,roughness:.2})),0,1.5,0,o));g.scale.y=1.35;plain(mesh(new THREE.CylinderGeometry(.5,.5,H,16,1,true),slupM('#ffc21a'),0,H/2,0,o)).renderOrder=2;
     o.position.set(x,0,z);o.visible=false;prodG.add(o);okruchy.push({x,z,o,g})}}
@@ -728,6 +761,7 @@ NAKR.push({n:'Antenki kosmity',za:'Nagroda za poziom 3',b:o=>{for(const s of[-1,
  {n:'Muffinka',za:'Nagroda za 7 dziennych prezentów',b:o=>{cz(o,gW(),'#f3a0c4',0,1.72,0,.4,.2,.4);cz(o,ball,'#8a4f2d',0,1.95,0,.47,.24,.47);cz(o,ball,'#ffd9ec',0,2.12,0,.36,.2,.36);cz(o,ball,'#ffd9ec',0,2.28,0,.22,.16,.22);cz(o,ball,'#e0213c',0,2.46,0,.11,.11,.11)}});
 DOD.push({n:'Plecak rakietowy',za:'Nagroda za poziom 12',ty:1,b:o=>{for(const s of[-1,1]){cz(o,gW(),'#e9eef5',s*.2,.75,-.62,.16,.62,.16,{metalness:.2,roughness:.25});cz(o,gK(),'#ff3d5e',s*.2,1.2,-.62,.17,.3,.17);cz(o,gK(),'#ffb52e',s*.2,.3,-.62,.12,.34,.12,{emissive:'#ff7a1f',emissiveIntensity:.9}).rotation.x=Math.PI}}},
  {n:'Złoty medal',za:'Nagroda za wszystkie 24 zakończenia',b:o=>{for(const s of[-1,1]){const m=cz(o,gB(),'#3c7be0',s*.13,1.06,.5,.08,.34,.03);m.rotation.z=s*.45}cz(o,gW(),'#ffc93c',0,.84,.54,.17,.05,.17,zloto).rotation.x=Math.PI/2;cz(o,ball,'#fff3b0',0,.84,.57,.07,.07,.03)}});
+DOD.push({n:'Peleryna Cienia',za:'Nagroda za wielki finał opowieści',ty:1,b:o=>{const g=G3('pelc',()=>new THREE.CylinderGeometry(.54,.92,1.2,20,1,true,Math.PI*.55,Math.PI*.9));cz(o,g,shared('czpelc',()=>mat('#1f1038',{side:THREE.DoubleSide,roughness:.9,emissive:'#3a1470',emissiveIntensity:.5})),0,.68,0,1,1,1);cz(o,gT(.12),'#5a2a9a',0,1.26,0,.48,.48,.55).rotation.x=Math.PI/2;for(const s of[-1,1])cz(o,ball,'#f4ffd0',s*.2,.85,-.67,.1,.15,.05,{emissive:'#f4ffd0',emissiveIntensity:1})}});
 SLADY.push({n:'Błyskawice',za:'Nagroda za poziom 8',e:'⚡'});
 const POZN={3:'1.10',5:'0.11',8:'3.6',12:'2.7',16:'0.12',20:'1.11'},rzecz=id=>{const[z,i]=id.split('.');return ZEST[z][i]};
 // ---- cele: dzienny prezent, zadania, wyprawa, poziomy i album zakończeń ----
@@ -797,7 +831,7 @@ function rysFinal(g,el,t,alive){
   const l=[],blisko=a=>a.reduce((m,q)=>!m||Math.hypot(q.x-me.x,q.z-me.z)<Math.hypot(m.x-me.x,m.z-me.z)?q:m,null);iskra.visible=false;
   if(gra&&duch){const d=g.du[myPeer];if(d){const q=iskraPoz(myPeer,d[0]);iskra.visible=true;iskra.position.set(q.x,lataY()+1+Math.sin(t/250)*.25,q.z);iskra.scale.setScalar(2.6+Math.sin(t/180)*.3);l.push([q.x,lataY()+1,q.z,'✨'])}}
   else if(gra&&alive&&!zomb&&!frozen){
-    if(!g.ok){const q=blisko(okruchy.filter((q,i)=>i<g.cel&&!g.sp.includes(i)));if(q)l.push([q.x,1.6,q.z,nawi(g.seed)?'🔍':'💛'])}
+    if(!g.ok){const q=blisko(okruchy.filter((q,i)=>i<g.cel&&!g.sp.includes(i)));if(q)l.push([q.x,1.6,q.z,trz(g.seed)?'🏮':nawi(g.seed)?'🔍':'💛'])}
     if(pada(el)&&g.mt.length<monetki.length)l.push([chmura.x,2,chmura.z,'🪙']);
     if(el>=OTW&&!nawi(g.seed))drzwi.forEach((q,i)=>l.push([q.x,3,q.z,otw(g,el,i)?DRZ[i].e:'🔒',DRZ[i].c]))}
   while(zn.length<l.length){const o=document.createElement('div'),s=document.createElement('i'),e=document.createElement('b'),m=document.createElement('small');s.textContent='➤';o.append(s,e,m);$('znaki').append(o);zn.push({o,s,e,m})}
@@ -916,13 +950,13 @@ let room=null,joined=false,myPeer='me',G=null,best=null,seenAt=0,lastPub=0,lastG
 let skrada=false;const me={ha:0,hj:0,wx:0,wz:0,tp:false,n:'',f:0,x:0,y:0,z:5,a:0,vy:0,gr:true,mv:false},look={y:Math.PI,p:.42},keys={},ava={};let drawing=false,rakieta=false,mojaMoc=-1,frozen=false,zomb=false,stick=null,drag=null,spec=false,obs=null,aliveNow=false,duch=false,gram=false,team=[],net='';
 const bossM=boss(),bossP={x:0,z:0,a:0},slup=plain(mesh(new THREE.CylinderGeometry(1.6,1.6,14,24,1,true),slupM('#ff5fa8'),0,7,0));slup.visible=false;
 const pub=o=>{if(room)room.presence(o).catch(()=>{})},r2=v=>Math.round(v*100)/100;
-const full=()=>({n:me.n,f:me.f,x:r2(me.x),y:r2(me.y),z:r2(me.z),a:r2(me.a),ws:moje,st:skl.n,up:upM(),lv:poziom(skl.x)[0],zg:zag,jp:me.jp,ha:me.ha,v:document.hidden?0:1});
-const watch=()=>({w:1,n:null,g:null,f:null,x:null,y:null,m:null,z:null,a:null,v:null,st:null,up:null,lv:null,zg:null,gs:null});
+const full=()=>({n:me.n,f:me.f,x:r2(me.x),y:r2(me.y),z:r2(me.z),a:r2(me.a),ws:moje,st:skl.n,up:upM(),lv:poziom(skl.x)[0],zg:zag,zf:fin3,jp:me.jp,ha:me.ha,v:document.hidden?0:1});
+const watch=()=>({w:1,n:null,g:null,f:null,x:null,y:null,m:null,z:null,a:null,v:null,st:null,up:null,lv:null,zg:null,zf:null,gs:null});
 function uzyj(){const g=G||best;if(duch&&g){if(!(g.el-g.bu[myPeer]<12000)){useN++;pub({u:useN});snd('duch')}return}if(!aliveNow||zomb||frozen||!g||g.ph!=='seek'||!MOCE[g.mo[myPeer]])return;useN++;pub({u:useN})}
 function next(d){const l=[null,...team.map(p=>p.peer)],i=Math.max(0,l.indexOf(obs));obs=l[(i+d+l.length)%l.length];lastUi=0}
 const nm=p=>String(p.presence.n).slice(0,16),fl=p=>FL[p.presence.f]?p.presence.f:0;
 function peers(){if(room){const ps=room.peers();if(ps.some(p=>p.sameTab))return ps}return[{peer:myPeer,sameTab:true,kind:'viewer',presence:joined?full():spec?{w:1}:{}}]}
-const okG=g=>g&&typeof g==='object'&&Number.isFinite(g.q)&&Array.isArray(g.c)&&Array.isArray(g.in)&&Array.isArray(g.z)&&Array.isArray(g.k)&&[g.pz,g.mo,g.fx,g.sz,g.zy,g.uc,g.du,g.bu,g.mi,g.gs,g.bd].every(o=>o&&typeof o==='object')&&[g.sn,g.roz,g.cel,g.ok,g.tul,g.tt,g.al,g.kin,g.gl,g.wy].every(Number.isFinite)&&Array.isArray(g.sp)&&Array.isArray(g.mt)&&Array.isArray(g.bo)&&Array.isArray(g.bp)&&g.p&&typeof g.p==='object'&&g.th&&typeof g.th==='object'&&Array.isArray(g.b)&&g.b.every(Number.isFinite);
+const okG=g=>g&&typeof g==='object'&&Number.isFinite(g.q)&&Array.isArray(g.c)&&Array.isArray(g.in)&&Array.isArray(g.z)&&Array.isArray(g.k)&&[g.pz,g.mo,g.fx,g.sz,g.zy,g.uc,g.du,g.bu,g.mi,g.gs,g.bd].every(o=>o&&typeof o==='object')&&[g.sn,g.roz,g.cel,g.ok,g.tul,g.tt,g.al,g.kin,g.gl,g.wy,g.lat].every(Number.isFinite)&&Array.isArray(g.sp)&&Array.isArray(g.mt)&&Array.isArray(g.bo)&&Array.isArray(g.bp)&&g.p&&typeof g.p==='object'&&g.th&&typeof g.th==='object'&&Array.isArray(g.b)&&g.b.every(Number.isFinite);
 
 // ---- sędzia i bot (liczy jedna z przeglądarek) ----
 const ai={sl:{},br:{},im:{},u:{},deaf:0,goal:null,st:'patrol',wait:0,next:0,step:null};
@@ -1048,7 +1082,7 @@ function referee(dt,pl,t){
   if(G.ph==='over'){if(G.left<=0)newRound(pl);return}
   if(G.kin>0){G.left+=dt;G.kin=pl.every(p=>p.bot||(p.sameTab?pominK:p.presence.sk)===G.seed+'k')?0:Math.max(0,G.kin-dt);return}
   if(G.ph==='draw'){G.in=pl.map(p=>p.peer);const e=DRAW-G.left;if(nawi(G.seed)){if(pl.every(p=>p.bot||(p.sameTab?pominK:p.presence.sk)===G.seed+'k'))G.left=0}else if(e>=BAJKA&&e<DRAW1&&pl.every(p=>p.bot||(p.sameTab?pominSeed:p.presence.sk)===G.seed))G.left=DRAW-DRAW1;if(G.left<=0){G.ph='hide';G.left=HIDE}return}
-  if(G.ph==='hide'){G.in=pl.map(p=>p.peer);if(G.seed===seedNow){boty(dt,pl,t);dary(pl)}if(G.left<=0){G.ph='seek';G.cel=3;for(const p of pl)if(ul(p,2)&&G.mo[p.peer]===undefined)G.mo[p.peer]=Math.random()*MOCE.length|0}return}
+  if(G.ph==='hide'){G.in=pl.map(p=>p.peer);if(G.seed===seedNow){boty(dt,pl,t);dary(pl)}if(G.left<=0){G.ph='seek';G.cel=trz(G.seed)?8:3;if(trz(G.seed))G.sp=[0,1,2,3,4,5,6,7].filter(i=>G.lat>>i&1);for(const p of pl)if(ul(p,2)&&G.mo[p.peer]===undefined)G.mo[p.peer]=Math.random()*MOCE.length|0}return}
   if(G.seed!==seedNow)return;
   G.el+=dt;
   const live=()=>pl.filter(p=>G.in.includes(p.peer)&&!G.c.includes(p.peer)&&!G.z.includes(p.peer)&&!G.uc[p.peer]),safe=p=>!(ai.im[p.peer]>G.el);
@@ -1117,7 +1151,7 @@ function frame(t){
   const lu=ps.filter(p=>p.kind==='viewer'&&typeof p.presence.n==='string'&&p.presence.n&&Number.isFinite(p.presence.x)&&Number.isFinite(p.presence.z));
   let pl=lu;const chief=lu.filter(p=>p.sameTab||p.presence.v!==0).sort((a,b)=>a.peer<b.peer?-1:1)[0],host=joined&&chief?.peer===myPeer;
   if(host){
-    if(!G)G=best?JSON.parse(JSON.stringify(best)):{q:0,ph:'wait',left:0,el:0,r:0,seed:1,c:[],in:[],b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,roz:0,sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{},kin:0,bo:[],bp:[],uc:{},du:{},bu:{},mt:[],mi:{},zy:{},gl:0,gs:{},wy:-2,bd:{},kto:-1};
+    if(!G)G=best?JSON.parse(JSON.stringify(best)):{q:0,ph:'wait',left:0,el:0,r:0,seed:1,c:[],in:[],b:[0,0,0],tg:null,win:null,ev:'',z:[],k:[],p:{},th:{},pz:{},mo:{},fx:{},sn:0,roz:0,sp:[],cel:3,ok:0,tul:0,tt:0,al:0,sz:{},kin:0,bo:[],bp:[],uc:{},du:{},bu:{},mt:[],mi:{},zy:{},gl:0,gs:{},wy:-2,bd:{},kto:-1,lat:0};
     if(best&&best.q>G.q)G=JSON.parse(JSON.stringify(best));
     pl=[...lu,...botP(G)];const ph=G.ph;referee(dt,pl,t);
     if(t-lastG>80||ph!==G.ph){lastG=t;G.q++;best={...G,left:Math.round(G.left),el:Math.round(G.el),b:G.b.map(r2),c:[...G.c],in:[...G.in],z:[...G.z],k:[...G.k],p:{...G.p},th:{...G.th},pz:{...G.pz},mo:{...G.mo},fx:{...G.fx},sp:[...G.sp],sz:{...G.sz},uc:{...G.uc},du:JSON.parse(JSON.stringify(G.du)),bu:{...G.bu},mt:[...G.mt],mi:{...G.mi},gl:Math.round(G.gl),gs:{...G.gs},bd:{...G.bd},zy:{...G.zy},kin:Math.round(G.kin),bp:G.bp.map(p=>p.map(r2))};seenAt=t;pub({g:best})}
@@ -1130,7 +1164,8 @@ function frame(t){
   if(movedDirty&&t-(frame.mp||0)>250&&(joined||host)){frame.mp=t;movedDirty=false;pub({m:pack()})}
   const gz=p=>mode==='zombie'&&!!g&&g.c.includes(p),alive=!!g&&joined&&g.in.includes(myPeer)&&(!g.c.includes(myPeer)||gz(myPeer))&&!g.uc[myPeer];{const d=!!g&&joined&&!g.tul&&!!mine&&duchem(g,mine);if(duch&&!d&&alive){const k=near(me.x,me.z);me.x=k%W-W/2+.5;me.z=(k/W|0)-D/2+.5;me.y=2;me.vy=0;me.gr=false;snd('uczynek')}duch=d;gram=alive||d}zomb=alive&&gz(myPeer);frozen=alive&&g.z.includes(myPeer);const elN=g?g.el+(g.ph==='seek'&&!(g.kin>0)?ago:0):0;mojaMoc=alive?moc(g,myPeer,elN):-1;rakieta=mojaMoc===4;
   if(g&&g.seed!==roundNow){roundNow=g.seed;if(joined&&(g.ph==='hide'||g.ph==='draw')){const a=Math.random()*6.28;me.y=me.vy=0;me.x=Math.sin(a)*4.6;me.z=Math.cos(a)*4.6;me.a=a;look.y=a+Math.PI;pub(full())}}
-  if(joined&&g&&g.ph==='over'&&nawi(g.seed)&&g.wy===sprOf(g.seed)&&!(zag>>g.wy&1)){zag|=1<<g.wy;try{localStorage.setItem('chowany-zagadki',zag)}catch(e){}pub({zg:zag})}
+  if(joined&&g&&g.ph==='over'&&g.seed>=2e9&&g.wy===8&&!fin3){fin3=1;try{localStorage.setItem('chowany-final',1)}catch(e){}czytajSklep();daj('2.9');zapiszSklep();pub({zf:1})}
+  if(joined&&g&&g.ph==='over'&&nawi(g.seed)&&!trz(g.seed)&&g.wy===sprOf(g.seed)&&!(zag>>g.wy&1)){zag|=1<<g.wy;try{localStorage.setItem('chowany-zagadki',zag)}catch(e){}pub({zg:zag})}
   ruszaj(t,dt,g,elN);
   zarobek(g,elN,alive);celeRuch(g,elN,alive,t);aliveNow=alive;team=g?pl.filter(p=>!p.sameTab&&g.in.includes(p.peer)&&!g.c.includes(p.peer)&&!g.uc[p.peer]):[];if(obs&&!team.some(p=>p.peer===obs))obs=null;
   if(alive&&g.ph!=='draw'&&!(g.kin>0)){for(let k=Math.ceil(dt/20),i=0;i<k;i++)move(dt/k);if(me.mv||!me.gr||me.vy||me.ha!==me.hp||t-lastPub>1000){lastPub=t;me.hp=me.ha;pub(full())}}else if(duch&&!(g.kin>0)){lot(dt);lastPub=t;pub(full())}else if(joined&&t-lastPub>1000){lastPub=t;pub(full())}
@@ -1153,8 +1188,8 @@ function frame(t){
   bossM.body.scale.set(2.9,2.9*(1+Math.sin(t/(asleep?700:300))*.015),2.9);bossM.glow.intensity=asleep?0:g.tg?90:35;for(const l of bossM.lids)l.visible=asleep;for(const e of bossM.eyes)e.visible=!asleep;
   {const rz=g?g.roz:moje,fin=rz>=ILE||!!g&&g.ok&&rz===ILE-1;bossM.nastroj(fin?2:rz>=3||g&&g.tul?1:0);if(fin||g&&g.tul)bossM.glow.intensity=40;
     slup.visible=!!g&&g.ph==='seek'&&g.tul>0;slup.position.x=bossP.x;slup.position.z=bossP.z;
-    okruchy.forEach((q,i)=>{q.o.visible=!!g&&g.ph==='seek'&&!g.tul&&!g.ok&&i<g.cel&&!g.sp.includes(i);q.g.rotation.y=t/500+i;q.g.position.y=1.5+Math.sin(t/400+i)*.2})}
-  if(g){const n=postOf(g.seed);bossM.post(n);if(n===6){bossM.glow.color.set('#9a5cff');bossM.mina=-1;const z=g.ph!=='seek'||g.sn>elN;for(const e of bossM.ci.oczy)e.scale.y=z?.02:.19;bossM.ci.rece.forEach((h,i)=>h.position.y=1.35+(g.tg?.8:0)+Math.sin(t/200+i*3)*.1);for(const q of cienie){if(q.w)q.visible=(t+q.f)%7000<3800&&(t+q.f)%1900>130;else{q.position.x=q.x0+Math.sin((t+q.f)/2600)*5;q.position.y=9.5+Math.sin((t+q.f)/900)*.6}}}if(n===1||n===3)for(const e of[...bossM.eyes,...bossM.lids])e.visible=false}
+    okruchy.forEach((q,i)=>{if(q.lat)return;q.o.visible=!!g&&g.ph==='seek'&&!g.tul&&!g.ok&&i<g.cel&&!g.sp.includes(i);q.g.rotation.y=t/500+i;q.g.position.y=1.5+Math.sin(t/400+i)*.2})}
+  if(g){const n=postOf(g.seed);bossM.post(n);if(n===7)latarnieRys(g,t);if(n>5){bossM.glow.color.set('#9a5cff');bossM.mina=-1;const z=g.ph!=='seek'||g.sn>elN;for(const e of bossM.ci.oczy)e.scale.y=z?.02:.19;bossM.ci.rece.forEach((h,i)=>h.position.y=1.35+(g.tg?.8:0)+Math.sin(t/200+i*3)*.1);for(const q of cienie){if(q.w)q.visible=(t+q.f)%7000<3800&&(t+q.f)%1900>130;else{q.position.x=q.x0+Math.sin((t+q.f)/2600)*5;q.position.y=9.5+Math.sin((t+q.f)/900)*.6}}}if(n===1||n===3)for(const e of[...bossM.eyes,...bossM.lids])e.visible=false}
   let eyeT=null,ed=1e9;for(const k in ava){const a=ava[k],d=Math.hypot(a.x-bossP.x,a.z-bossP.z);if(((a.x-bossP.x)*Math.sin(bossP.a)+(a.z-bossP.z)*Math.cos(bossP.a))/(d||1)>.25&&d<ed){ed=d;eyeT=a}}
   for(const e of bossM.eyes){if(eyeT)e.lookAt(eyeT.x,eyeT.y+1,eyeT.z);else e.rotation.set(.1,Math.sin(t/900)*.6,0)}
   sladyRuch(t);
@@ -1244,7 +1279,20 @@ const PORW=[
 ['Tajemniczy potwór machnął peleryną i porwał wszystkich, zanim zdążyli krzyknąć!',()=>{const c=kC2(0,0,-2.4,2.5),b=k.B(-4.6,0,0,.5,.7,1),q=[0,1,2,3,4,5].map(i=>k.M(i)),w=Array.from({length:18},(_,i)=>k.kul(i%2?'#5a2a9a':'#2a1548',0,0,0,.3,kG,{transparent:true,opacity:.7}));return t=>{k.noc(1,.5);const s=E(t,.6,5.6);q.forEach((o,i)=>{const a=i*1.047+t*(1+s*4),r=L3(5.4,.3,s);o.position.set(Math.cos(a)*r,L3(0,5,s)+Math.sin(t*4+i)*.2,-1+Math.sin(a)*r*.6);o.rotation.set(s*t*2,a,s*t*1.4);o.scale.setScalar(L3(1.35,.12,s));o.visible=s<.98});if(t>2.4){const u=E(t,2.4,6);b.position.set(L3(-4.6,0,u),L3(0,4,u),L3(0,-1.6,u));b.rotation.z=u*5;b.scale.setScalar(L3(.7,.05,u))}w.forEach((o,i)=>{const a=i*.7+t*4,r=1+i%6*.9;o.position.set(Math.cos(a)*r,.4+i*.36,-1.6+Math.sin(a)*r*.6)});c.scale.setScalar(2.5*(1+s*.18+Math.sin(t*9)*.015));c.rotation.y=Math.sin(t*2)*.3;c.rece.forEach((o,i)=>o.position.y=1.6+Math.sin(t*6+i*3)*.5);k.cam([Math.sin(t*20)*.05*s,4.6,14.5],[0,3.1,-1])}}],
 ['Obudzili się w miejscu, w którym straszy. Kim jest Cień? Tego musicie się dowiedzieć!',()=>{const q=[0,1,2,3,4].map(i=>k.M(i,-4.6+i*2.3,12,1+i%2)),c=kC2(0,0,-4.8,2.8),d=[[-6.6,-1],[6.6,-1],[-5.6,3.4],[5.8,3.2]].map(([x,z])=>{const g=k.gr(x,0,z);for(const u of[-.5,0,.5])k.kul('#ff7a1a',u,.9,0,1,g);for(const u of[-.4,.4])k.box('#ffe98a',u,1.1,1,.3,.3,.2,g,{emissive:'#ffd23f',emissiveIntensity:1});k.box('#ffe98a',0,.6,1,.9,.18,.2,g,{emissive:'#ffd23f',emissiveIntensity:1});return g}),n=[0,1,2,3,4].map(()=>k.nap('?',0,-9,0,2));return t=>{k.noc(1,.75);q.forEach((o,i)=>{const s=.3+i*.25,u=E(t,s,s+.7);o.position.y=L3(12,0,u*u)+(t>s+.7?hopp(t-s,.4*Math.exp(-(t-s)),7):0);o.rotation.z=(1-u)*4;o.rotation.y=t>3?Math.sin(t*1.6+i)*.8:0});n.forEach((o,i)=>o.position.set(-4.6+i*2.3,t>3.2?4+Math.sin(t*3+i)*.2:-9,1.4));d.forEach((g,i)=>g.position.y=hopp(t+i,.08,3));c.position.y=Math.sin(t*2)*.25+E(t,5.4,6.8)*13;c.scale.setScalar(2.8*(1+Math.sin(t*12)*.02));c.rece.forEach((o,i)=>o.position.y=2+Math.sin(t*4+i*3)*.4);k.cam([0,4.6,L3(13,15,E(t,0,5))],[0,2.9,0])}}]];
 const odslona=kto=>()=>{const D=PODEJ[kto],[a,,h]=T[D.k],s=4.6/Math.max(h,a),r=k.P(D.k,0,0,-1.6,0,2,s),c=kC2(0,0,-1.6,2.5),q=[0,1,2,3].map(i=>k.M(i,[-5,-3.4,3.4,5][i],0,[.6,2.2,2.2,.6][i],i<2?.8:-.8)),b=k.B(-6.4,0,-3,.5,.62,2),l=serd(9,'#ffd23f');r.visible=false;return t=>{k.noc(1-E(t,2.4,3.6),.6);const u=E(t,2.2,3.6);r.visible=t>2.2;c.position.y=u*11;c.rotation.z=u*2.4;c.position.x=u*5+(t<2.2?Math.sin(t*26)*.07:0);c.visible=t<3.7;r.position.y=t>3.6?hopp(t,.7*Math.exp(-(t-3.6)*.2),4.5):0;r.rotation.y=t>3.6?Math.sin(t*1.6)*.35:0;q.forEach((o,i)=>o.position.y=t>3.8?hopp(t+i*.2,.9,5):0);b.position.y=t>3.8?hopp(t,.4,5):0;l(t>3.8?t:0,0,-3.6,5);k.cam([0,4.2,L3(11,12.5,E(t,3,5))],[0,2.9,0])}};
-const smiech=()=>{const c=kC2(0,0,-2.4,2.3),q=[0,1,2,3].map(i=>k.M(i,-4.6+i*3.05,0,2)),n=[0,1,2].map(()=>k.nap('HA HA',0,-9,0,1.8));return t=>{k.noc(1,.6);const u=E(t,5,7);c.scale.setScalar(L3(2.3,3,E(t,.5,3))*(1-u)*(1+Math.sin(t*16)*.03)+.001);c.position.y=u*5+hopp(t,.25,8);c.rotation.y=u*9;n.forEach((o,i)=>{const w=(t*.4+i/3)%1;o.position.set((i-1)*4+w,t<5?5+w*2.5:-9,-1)});q.forEach((o,i)=>{o.position.x=-4.6+i*3.05+(t<5?Math.sin(t*28+i)*.05:0);o.rotation.y=t<5?Math.PI*.9:Math.sin(t*2+i)*.5});k.cam([0,4.4,15],[0,3,-1])}};
+const smiech=pel=>{const c=(pel?kPel:kC2)(0,0,-2.4,2.3),q=[0,1,2,3].map(i=>k.M(i,-4.6+i*3.05,0,2)),n=[0,1,2].map(()=>k.nap('HA HA',0,-9,0,1.8));return t=>{k.noc(1,.6);const u=E(t,5,7);c.scale.setScalar(L3(2.3,3,E(t,.5,3))*(1-u)*(1+Math.sin(t*16)*.03)+.001);c.position.y=u*5+hopp(t,.25,8);c.rotation.y=u*9;n.forEach((o,i)=>{const w=(t*.4+i/3)%1;o.position.set((i-1)*4+w,t<5?5+w*2.5:-9,-1)});q.forEach((o,i)=>{o.position.x=-4.6+i*3.05+(t<5?Math.sin(t*28+i)*.05:0);o.rotation.y=t<5?Math.PI*.9:Math.sin(t*2+i)*.5});k.cam([0,4.4,15],[0,3,-1])}};
+// scenki części trzeciej: zabawa, żywa peleryna, porwanie przyjaciół, latarnie i wielki finał
+const kPel=(x,y,z,s)=>{const o=kC2(x,y,z,s);o.children.at(-1).visible=false;return o};
+const kOsiem=(s=2.3)=>PODEJ.map((q,i)=>{const[a,,h]=T[q.k];return k.P(q.k,0,0,0,0,i,s/Math.max(a,h))});
+const kLat=(x,z,s=1)=>{const g=k.gr(x,0,z);g.scale.setScalar(s);k.cyl('#4b3a5e',0,1.3,0,.1,2.6,g);k.cyl('#4b3a5e',0,.1,0,.5,.2,g);const c=new THREE.MeshBasicMaterial({color:'#54486b'}),q=mesh(ball,c,0,3,0,g);q.scale.set(.5,.65,.5);return u=>{c.color.set('#54486b').lerp(new THREE.Color('#ffe58a'),u);q.scale.setScalar(.5+u*.14)}};
+const PELE=[
+['Osiem zagadek rozwiązanych! Nikt już nie straszył i cały strych się bawił.',()=>{const o=kOsiem(2.5),q=[0,1,2,3].map(i=>k.M(i)),b=k.B(0,0,-3.2,0,.75,2),h=serd(7,'#ffd23f');return t=>{k.noc(.35,.6);o.forEach((p,i)=>{const a=i*.785+t*.5;p.position.set(Math.cos(a)*5.6,hopp(t+i*.2,.8,5),-.6+Math.sin(a)*2.6);p.rotation.y=Math.sin(t*2+i)*.5});q.forEach((p,i)=>{p.position.set(-3+i*2,hopp(t+i*.3,.9,5),1.4);p.rotation.y=Math.sin(t*2+i)*.6});b.position.y=hopp(t,.5,5);h(t,0,-2,6);k.cam([0,4.8,L3(15,13,E(t,0,7))],[0,2.5,0])}}],
+['Nagle peleryna, pod którą wszyscy straszyli, poruszyła się. A przecież była pusta!',()=>{const c=kPel(0,0,-2.4,2.3),q=[0,1,2,3].map(i=>k.M(i,[-5.4,-3.5,3.5,5.4][i],0,[.8,2,2,.8][i])),p=[2,4,7].map((i,j)=>{const D=PODEJ[i],[a,,h]=T[D.k];return k.P(D.k,-2.6+j*2.6,0,3,0,i,1.8/Math.max(a,h))});return t=>{k.noc(E(t,1,3),.55);const u=E(t,1.6,4.6);c.scale.set(2.3*(1.35-u*.35),2.3*(.08+u*.92),2.3*(1.35-u*.35));for(const e of c.oczy)e.visible=t>3.8&&(t%2.2>.16);c.rece.forEach((o,i)=>o.position.y=1.3+E(t,4.6,5.6)*.8+Math.sin(t*5+i*3)*.1);c.rotation.y=Math.sin(t*1.4)*.12;q.forEach((o,i)=>{o.rotation.y=(i<2?1:-1)*(1.9+Math.sin(t)*.1);o.position.x=[-5.4,-3.5,3.5,5.4][i]+(t>4?Math.sin(t*30+i)*.05:0)});p.forEach((o,i)=>o.rotation.y=Math.PI+(t>4?Math.sin(t*28+i)*.05:0));k.cam([0,4.4,L3(14.5,12.5,E(t,1,6))],[0,2.8,-1])}}],
+['Zawinęła ośmioro przyjaciół, zgasiła wszystkie światła i uciekła w ciemność!',()=>{const c=kPel(0,0,-2,2.6),o=kOsiem(2);return t=>{k.noc(1,L3(.7,.3,E(t,3,6)));const s=E(t,.5,4.6),f=E(t,5,6.8);o.forEach((p,i)=>{const a=i*.785+t*(1+s*4),r=L3(6,.3,s);p.position.set(Math.cos(a)*r,L3(0,4,s)+Math.sin(t*4+i)*.2,-1+Math.sin(a)*r*.55);p.rotation.set(s*t,a,s*t);p.visible=s<.97;p.scale.setScalar(2/Math.max(T[PODEJ[i].k][0],T[PODEJ[i].k][2])*L3(1,.15,s))});c.scale.setScalar(2.6*(1+s*.15-f*.6));c.position.set(f*13,f*4,-2-f*3);c.rotation.y=f*1.4+Math.sin(t*2)*.2;c.rece.forEach((h,i)=>h.position.y=1.6+Math.sin(t*6+i*3)*.5);k.cam([0,4.6,13.5],[0,3.2,-1])}}],
+['Zapalcie osiem latarni 🏮 na strychu. Każda uwolni jednego przyjaciela!',()=>{const l=[-6,-3.6,3.6,6].map((x,i)=>kLat(x,i%3?-1.6:.6,1.15)),q=[0,1,2,3].map(i=>k.M(i,-2.6+i*1.75,0,2)),c=kPel(0,0,-5.6,2.2),D=PODEJ[7],[a,,h]=T[D.k],r=k.P(D.k,4.9,0,1.8,0,1,2/Math.max(a,h)),s=serd(5,'#ffd23f');return t=>{const n=E(t,2,3);k.noc(1-n*.35-E(t,3.4,4.4)*.25,.4);l[2](n);l[1](E(t,3.4,4.2));l[0](E(t,4.6,5.4));l[3](E(t,5.4,6.2));r.visible=t>2.3;r.position.y=t>2.3?hopp(t,.9,5):0;s(t>2.3?t:0,4.9,1,1);q.forEach((o,i)=>{o.position.y=t>2.5?hopp(t+i*.2,.6,5):0;o.rotation.y=t<2?Math.sin(t*2+i)*.7:.4});c.position.y=Math.sin(t*2)*.2;c.position.z=-5-n;k.cam([0,4.6,14],[0,2.8,0])}}]];
+const FINP=[
+['Peleryna wcale nie była zła. Od lat leżała sama w pudle i szukała kogoś, kogo mogłaby otulić.',()=>{const c=kPel(0,0,-1.4,1.7),q=[0,1,2,3].map(i=>k.M(i)),l=[-6.4,6.4].map(x=>kLat(x,-1.5,1.2)),z=k.lzy();k.kar(-3.4,0,-3.6,2.8);return t=>{k.noc(.7,.6);l.forEach(f=>f(1));const u=E(t,3.4,5.4);c.scale.set(1.7,1.7*(.86+u*.14+Math.sin(t*2)*.01),1.7);for(const e of c.oczy)e.scale.y=t%2.6<.12?.02:.13+u*.06;c.rece.forEach((h,i)=>{h.position.y=L3(1.75,1.35,u);h.position.x=(i?1:-1)*L3(.42,.95,u)});z(t<4?t:0,0,3.4,-.4,.7);q.forEach((o,i)=>{const s=i<2?-1:1,x0=s*(8.5+i%2),x1=s*(2+(i%2)*1.7);k.idz(o,[x0,1.6],[x1,.6+i%2*.8],E(t,.6+i*.2,3.4+i*.2),t);if(t>3.8)o.rotation.y=-s*.8});if(t<.5)z(0,0,-9,0);k.cam([0,4,L3(17,15,E(t,1,6))],[0,2.7,0])}}],
+['„Chodźcie, zmieścicie się wszyscy!” Tak powstał największy koc na świecie.',()=>{const c=kPel(0,0,-3.6,2.6),o=kOsiem(1.9),q=[0,1,2,3,4].map(i=>k.M(i,0,0,0,0,1.15)),b=k.B(0,0,-1.6,0,.62,2),h=serd(10),m=shared('kkoc',()=>mat('#3a1470',{side:THREE.DoubleSide,emissive:'#3a1470',emissiveIntensity:.4})),koc=mesh(new THREE.CylinderGeometry(7.4,7.4,4.2,40,1,true,Math.PI*.62,Math.PI*.76),m,0,2.1,0,kG);return t=>{k.noc(.35,.8);const u=E(t,.8,3);koc.scale.set(L3(.2,1,u),L3(.3,1,u),L3(.2,.62,u));c.scale.setScalar(2.6+u*.2);c.position.y=Math.sin(t*2)*.12;c.rece.forEach((r,i)=>{r.position.x=(i?1:-1)*L3(.95,1.9,u);r.position.y=1.3+Math.sin(t*3+i)*.08});o.forEach((p,i)=>{p.position.set(-5.6+i*1.6,hopp(t+i*.25,.35,4),-.3-Math.abs(i-3.5)*-.25);p.rotation.y=-(-5.6+i*1.6)*.07});q.forEach((p,i)=>{p.position.set(-4+i*2,hopp(t+i*.3,.35,4),2);p.rotation.y=-(-4+i*2)*.08});b.position.y=hopp(t,.2,4);h(t>1.5?t:0,0,1,7);k.cam([0,4.8,L3(15,17.5,E(t,0,4))],[0,3.2,0])}}],
+['Dziś Peleryna jest kurtyną w teatrze na strychu. Straszy się tam już tylko na niby!',()=>{const D=['#5a2a9a','#4a2080'],kur=[-1,1].map(s=>{const g=k.gr(s*4,0,1.2);for(let i=0;i<9;i++)k.box(D[i%2],-3.6+i*.9,4,i%2*.18,.92,8,.3,g);const w=[-1,1].map(e=>{const q=plain(mesh(ball,new THREE.MeshBasicMaterial({color:'#f4ffd0'}),0,5,.45,g));return q});w.forEach((q,i)=>{q.position.x=-s*2.6+(i-.5)*1.1;q.scale.set(.3,.4,.12)});return g});k.box('#e0a63a',0,8.1,1.4,20,.5,.6);k.box('#8a5d3f',0,.25,-1,17,.5,4.4);const o=kOsiem(2),b=k.B(0,.5,-2.4,0,.62,2),q=[0,1,2,3,4].map(i=>k.M(i,-4.4+i*2.2,.5,.2,0,1.15)),n=k.txt('KONIEC',0,7,-1,6,'#e23f7d'),f=Array.from({length:26},(_,i)=>k.box(['#ff5fa8','#ffd23f','#8a5fd0','#7dff8a'][i%4],0,0,0,.2,.2,.05));return t=>{k.noc(.15,.8);const u=E(t,.8,2.8),ukl=E(t,3.2,3.8)-E(t,4.4,5);kur.forEach((g,i)=>{const s=i?1:-1;g.position.x=s*(4+u*3.6);g.scale.x=1-u*.62});o.forEach((p,i)=>{p.position.set(-6+i*1.72,.5+(t>5?hopp(t+i*.2,.6,5):0),-1.1);p.rotation.x=ukl*.45});q.forEach((p,i)=>{p.position.y=.5+(t>5?hopp(t+i*.25,.8,5):0);p.rotation.x=ukl*.5});b.position.y=.5+(t>5?hopp(t,.35,5):0);n.position.y=L3(11,6,E(t,2.4,3.4));f.forEach((p,i)=>{p.visible=t>2.8;p.position.set((i*3.7%16)-8,9-((t*1.8+i*1.3)%9),(i*2.3%4)-.5);p.rotation.set(t*3+i,t*2,i)});k.cam([0,4.8,L3(15,17,E(t,.5,4))],[0,3.7,0])}}]];
 const ZAK=[{n:'Złe zakończenie',e:'😱',c:'#7a1f3d'},{n:'Ani dobre, ani złe zakończenie',e:'😐',c:'#5a4a86'},{n:'Dobre zakończenie',e:'🥳',c:'#2f8a5a'}];
 function kinoStart(key,fn,mi,akt){
   if(!kB){kB=boss();scene.remove(kB);kS.add(kB)}
@@ -1261,8 +1309,10 @@ let kinoLok=null,pominK=null;
 // każdy ma własne zakończenie: zależy od drzwi, którymi uciekł
 const zakon=g=>nawi(g.seed)?g.wy===sprOf(g.seed)?2:0:g.tul&&!g.ok?0:joined?+g.uc[myPeer]||0:Math.max(0,...Object.values(g.uc));
 function film(g,ago,pl,t){
-  if(kinoLok){const u=(t-kinoLok.t0)/1000;if(u<8.4&&kinoLok.z!==undefined){const{mi,z}=kinoLok;return{key:'l'+mi+z+kinoLok.t0,fn:KON[mi][z][1],t:u,mi,z,txt:KON[mi][z][0],akt:[],lok:true}}if(u<8.4)return{key:'l'+kinoLok.n+kinoLok.t0,fn:KINO[kinoLok.n],t:u,mi:0,akt:[],n:kinoLok.n,lok:true};kinoLok=null}
+  if(kinoLok){const u=(t-kinoLok.t0)/1000;if(kinoLok.f3){if(u<24){const n=Math.min(2,Math.floor(u/8));return{key:'l3'+n+kinoLok.t0,fn:FINP[n][1],t:u-n*8,mi:8,z:2,txt:FINP[n][0],tyt:'🎭 Wielki finał',kol:'#5a2a9a',akt:[],lok:true}}kinoLok=null;return film(g,ago,pl,t)}if(u<8.4&&kinoLok.z!==undefined){const{mi,z}=kinoLok;return{key:'l'+mi+z+kinoLok.t0,fn:KON[mi][z][1],t:u,mi,z,txt:KON[mi][z][0],akt:[],lok:true}}if(u<8.4)return{key:'l'+kinoLok.n+kinoLok.t0,fn:KINO[kinoLok.n],t:u,mi:0,akt:[],n:kinoLok.n,lok:true};kinoLok=null}
   if(!g||!(joined||spec))return null;const mi=mapOf(g.seed);
+  if(trz(g.seed)&&g.ph==='draw'){const e=Math.max(0,DRAW-g.left+ago),n=Math.min(3,Math.floor(e/7000));return{key:'q'+g.seed+n,fn:PELE[n][1],t:e/1000-n*7,mi:8,txt:n>2&&g.lat?`Zapalone latarnie dalej świecą: ${ileB(g.lat)} z 8. Dokończcie dzieło!`:PELE[n][0],tyt:'🧵 Część trzecia: Peleryna',kol:'#5a2a9a',por:1}}
+  if(trz(g.seed)&&g.ph==='over'){const ok=g.wy===8,u=Math.max(0,((ok?FIN3:PAUZA_K)-g.left+ago)/1000),n=Math.min(2,Math.floor(u/8));return ok?{key:'r'+g.seed+n,fn:FINP[n][1],t:u-n*8,mi:8,z:2,txt:FINP[n][0],tyt:'🎭 Wielki finał',kol:'#5a2a9a'}:{key:'r'+g.seed,fn:()=>smiech(1),t:u,mi:8,z:0,txt:`Peleryna uciekła, ale zapalone latarnie dalej świecą: ${ileB(g.lat)} z 8. Spróbujcie jeszcze raz!`,tyt:'🧵 Prawie się udało',kol:'#7a1f3d'}}
   if(nawi(g.seed)&&g.ph==='draw'){const e=Math.max(0,DRAW-g.left+ago),n=Math.min(3,Math.floor(e/7000));return{key:'p'+g.seed+n,fn:PORW[n][1],t:e/1000-n*7,mi:n>2?8:0,txt:PORW[n][0],tyt:'🌑 Część druga: Cień',kol:'#5a2a9a',por:1}}
   if(nawi(g.seed)&&g.ph==='over'){const k=sprOf(g.seed),ok=g.wy===k,u=Math.max(0,(PAUZA_K-g.left+ago)/1000);return{key:'o'+g.seed,fn:ok?odslona(k):smiech,t:u,mi:8,z:ok?2:0,txt:ok?PODEJ[k].p+' Teraz bawią się wszyscy razem!':(PODEJ[g.wy]?`Nie, to nie ${PODEJ[g.wy].n}!`:'Nikt nie zgadł!')+' Cień zaśmiał się i zniknął. Spróbujcie jeszcze raz!',tyt:ok?'🎭 Zagadka rozwiązana!':'😱 Cień wam uciekł',kol:ok?'#2f8a5a':'#7a1f3d'}}
   if(g.ph==='seek'&&g.kin>0){const n=Math.max(0,Math.min(4,g.roz));return{key:'w'+g.seed,fn:KINO[n],t:(KIN-g.kin+ago)/1000,mi:0,n}}
@@ -1277,6 +1327,7 @@ function wstawka(g,t){
   const u=wst?(t-wst.t0)/1000:9,on=u<5&&g&&g.ph==='seek'&&!g.tul;if($('wst').hidden===on)$('wst').hidden=!on;if(!on){wst=null;return}
   if(wst.nowa){wst.nowa=false;kinoStart('i',KINO[wst.n],0,[]);$('wstt').textContent=`💛 Wspomnienie, część ${wst.ile} z ${wst.cel}`}
   const a=$('wste').getBoundingClientRect(),b=cv.getBoundingClientRect(),x=a.left-b.left,y=b.bottom-a.bottom;ren.setScissorTest(true);ren.setViewport(x,y,a.width,a.height);ren.setScissor(x,y,a.width,a.height);kinoRys(calm.matches?wst.od+2.5:wst.od+u,a.width/a.height);ren.setScissorTest(false);ren.setViewport(0,0,vw,vh)}
+$('final3').onclick=()=>{audio();kinoLok={f3:1,n:0,t0:performance.now()}};
 // żywe obrazki w książce: każde wspomnienie ma własną scenkę, rysowane po dwa na klatkę
 const zywe=[];let zywN=0;
 function scenka(n){if(zywe[n])return zywe[n];const st=[kG,kB,kFn,kKey,kKam,kAkt];kG=new THREE.Group();kS.add(kG);kB=null;kinoStart('b',KINO[n],0,[]);kG.add(kB);const s=zywe[n]={G:kG,B:kB,fn:kFn,ost:kB.ost,st:kG.children.map(o=>[o,o.position.clone(),o.rotation.clone(),o.scale.clone(),o.visible]),u:9};kG.visible=false;[kG,kB,kFn,kKey,kKam,kAkt]=st;return s}
@@ -1328,12 +1379,12 @@ function zarobek(g,el,alive){
   if(g.ph==='seek'&&alive&&!zomb&&!frozen)czasZ=el;
   if(g.ph!=='over'||!g.in.includes(myPeer)||!(czasZ>0))return;czytajSklep();if(skl.o===g.seed)return;
   const md=modeOf(g.seed),mam=Math.floor(+g.p[myPeer])||0,wyg=md===4&&mam>0&&mam>=Math.max(...Object.values(g.p).map(v=>+v||0));
-  const l=[['za grę',5],['za czas',Math.min(12,Math.floor(czasZ/10000))],['okruchy',g.sp.length*3],['monety',Math.min(20,Math.max(0,Math.floor(+g.mi[myPeer])||0))],['ucieczka',g.uc[myPeer]?15:0],['zagadka',nawi(g.seed)&&g.wy===sprOf(g.seed)?25:0],['serduszka',Math.min(10,Math.max(0,mam))],['wygrana',!g.tul&&wyg?15:0],['zakończenie',[2,5,10][zakon(g)]],['finał opowieści',g.ok&&g.tul?30:0]].filter(q=>q[1]>0),s=l.reduce((a,q)=>a+q[1],0),b=Math.round(s*.1*skl.u[4]);
+  const l=[['za grę',5],['za czas',Math.min(12,Math.floor(czasZ/10000))],[trz(g.seed)?'latarnie':'okruchy',Math.min(9,g.sp.length*3)],['monety',Math.min(20,Math.max(0,Math.floor(+g.mi[myPeer])||0))],['ucieczka',g.uc[myPeer]?15:0],[trz(g.seed)?'wielki finał':'zagadka',nawi(g.seed)&&g.wy===sprOf(g.seed)?trz(g.seed)?100:25:0],['serduszka',Math.min(10,Math.max(0,mam))],['wygrana',!g.tul&&wyg?15:0],['zakończenie',[2,5,10][zakon(g)]],['finał opowieści',g.ok&&g.tul?30:0]].filter(q=>q[1]>0),s=l.reduce((a,q)=>a+q[1],0),b=Math.round(s*.1*skl.u[4]);
   if(b)l.push(['skarbonka',b]);skl.m+=s+b;skl.o=g.seed;const now=celeRunda(g,s+b);zapiszSklep();saldo();if(celeOn)celeLista();pub({lv:poziom(skl.x)[0]});zarob={seed:g.seed,s:s+b,l,now};setTimeout(()=>snd('monety'),1200);
 }
 const moneta=()=>{const i=document.createElement('i');i.className='mon';i.textContent='F';i.setAttribute('aria-hidden','true');return i};
 function saldo(){$('sklepb').replaceChildren('🛒 ',moneta(),''+skl.m);$('sklepb').setAttribute('aria-label',`Sklep, masz Fluffiążek: ${skl.m}`);$('sks').textContent=skl.m}
-function zarobPokaz(g){const z=zarob&&g&&g.ph==='over'&&zarob.seed===g.seed&&!kinoLok?zarob:null,k=z?z.seed+'':'';if($('kz').dataset.k===k)return;$('kz').dataset.k=k;$('kz').hidden=!z;if(z){const b=document.createElement('b'),s=document.createElement('small');b.append(moneta(),` +${z.s} Fluffiążek`);s.textContent=z.l.map(q=>q[0]+' '+q[1]).join(' · ');const n=document.createElement('em');n.textContent=z.now.join('  ');$('kz').replaceChildren(b,s,n)}}
+function zarobPokaz(g){const z=zarob&&g&&g.ph==='over'&&zarob.seed===g.seed&&!kinoLok&&!(trz(g.seed)&&g.wy===8&&g.left<FIN3-8000)?zarob:null,k=z?z.seed+'':'';if($('kz').dataset.k===k)return;$('kz').dataset.k=k;$('kz').hidden=!z;if(z){const b=document.createElement('b'),s=document.createElement('small');b.append(moneta(),` +${z.s} Fluffiążek`);s.textContent=z.l.map(q=>q[0]+' '+q[1]).join(' · ');const n=document.createElement('em');n.textContent=z.now.join('  ');$('kz').replaceChildren(b,s,n)}}
 // ---- okno sklepu ----
 let sklepOn=false,dzial=0,proba=null,skQ=[],pO=null,pK='';
 const pS=new THREE.Scene(),pC=new THREE.PerspectiveCamera(30,1,.1,30),pD=new THREE.DirectionalLight('#fff',1.9);pS.background=new THREE.Color('#ffdcea');pD.position.set(2,3,4);pS.add(new THREE.HemisphereLight('#fff','#ffc2d9',2.5),pD);
@@ -1376,6 +1427,7 @@ const daj=id=>{if(!skl.k.includes(id))skl.k.push(id)};
 function celeRunda(g,zar){ // wołane raz po rundzie, przed zapisem; zwraca nowiny
   const n=[],z=zakon(g),fin=g.ok&&g.roz===ILE-1,mi=mapOf(g.seed),s=Math.floor(czasZ/1000);
   const p0=poziom(skl.x)[0];skl.x+=zar;const p1=poziom(skl.x)[0];for(let l=p0+1;l<=p1;l++){skl.m+=15;n.push(`🎉 Poziom ${l}! +15`);if(POZN[l]){daj(POZN[l]);n.push('🎁 '+rzecz(POZN[l]).n)}}
+  if(trz(g.seed)&&g.wy===8)n.push('🎁 Peleryna Cienia, załóż ją w sklepie');
   if(!skl.dz.m.includes(mi))skl.dz.m.push(mi);
   const D={0:1,1:s,2:g.sp.length,3:z===2||fin?1:0,4:g.uc[myPeer]?1:0,5:licz.mo,6:licz.sk};zadDnia(skl.dz.d).forEach((i,j)=>{const c=ZAD[i][1],b=skl.dz.p[j],v=i===7?skl.dz.m.length:i===8?Math.max(b,licz.bez/1000|0):b+D[i];skl.dz.p[j]=Math.min(c,v);if(b<c&&v>=c){skl.m+=20;n.push(`✅ ${ZAD[i][0]}! +20`);if(skl.dz.p.every((q,k)=>q>=ZAD[zadDnia(skl.dz.d)[k]][1])){skl.m+=30;n.push('🏅 Wszystkie zadania! +30')}}});
   if(!fin&&mi<8){const b=1<<(mi*3+z);if(!(skl.al&b)){skl.al|=b;const m=7<<(mi*3);n.push(`📒 Nowe zakończenie: ${ileZak()} z 24`);if((skl.al&m)===m){skl.m+=50;n.push('📒 Cała plansza! +50')}if(skl.al===16777215){daj('2.8');n.push('🎁 Złoty medal')}}}
@@ -1428,13 +1480,13 @@ const okienko=k=>{const l=document.createElement('li'),f=document.createElement(
 // opowieść pod przyciskiem 📖
 let ksiega=false,opKey='',opZam=null;
 function opowiesc(g,ago){
-  const po=false,fin=po&&g.roz===ILE-1,n=fin&&!calm.matches?Math.min(3,1+Math.floor((PAUZA_F-g.left+ago)/3800)):3,key=ksiega&&!kinoLok?'k'+zag+'.'+moje:po?'p'+g.seed+n:'';
+  const po=false,fin=po&&g.roz===ILE-1,n=fin&&!calm.matches?Math.min(3,1+Math.floor((PAUZA_F-g.left+ago)/3800)):3,key=ksiega&&!kinoLok?'k'+fin3+'.'+zag+'.'+moje:po?'p'+g.seed+n:'';
   if(ksiegaT!==moje){ksiegaT=moje;{const q=document.createElement('span');q.textContent=` ${moje}/${ILE}`;$('ksiega').replaceChildren('📖',q)}$('ksiega').setAttribute('aria-label',`Opowieść, wspomnienia: ${moje} z ${ILE}`)}
   if(key===opKey)return;const nowe=key.slice(0,-1)!==opKey.slice(0,-1);opKey=key;$('opow').hidden=!key;if(!key)return;
-  if(ksiega){$('opt').textContent='Opowieść Wielkiego Mleczka';$('opp').textContent=moje>=ILE?MORAL+` Część druga: kim jest Cień? Rozwiązane zagadki: ${ileZag()} z 8`+(zag?' ('+PODEJ.filter((_,i)=>zag>>i&1).map(q=>q.n).join(', ')+')':'')+'.':moje?`Zebrane wspomnienia: ${moje} z ${ILE}. Zbierajcie złote okruchy, żeby poznać resztę.`:'Dlaczego Wielkie Mleczko wciąż kogoś szuka? Zbierajcie złote okruchy, żeby się dowiedzieć.';
+  if(ksiega){$('opt').textContent='Opowieść Wielkiego Mleczka';$('opp').textContent=moje>=ILE?MORAL+` Część druga: kim jest Cień? Rozwiązane zagadki: ${ileZag()} z 8`+(zag?' ('+PODEJ.filter((_,i)=>zag>>i&1).map(q=>q.n).join(', ')+')':'')+'.'+(fin3?' Część trzecia: Peleryna znalazła przyjaciół i została kurtyną w teatrze.':zag===255?' Została ostatnia tajemnica: czemu pusta peleryna sama się rusza?':''):moje?`Zebrane wspomnienia: ${moje} z ${ILE}. Zbierajcie złote okruchy, żeby poznać resztę.`:'Dlaczego Wielkie Mleczko wciąż kogoś szuka? Zbierajcie złote okruchy, żeby się dowiedzieć.';
     const l=(moje>=ILE?WSP:WSP.slice(0,moje)).map(okienko);for(let i=moje;i<ILE;i++){const e=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent='?';p.textContent=i===ILE-1?'Finał':'Wspomnienie '+(i+1);e.className='brak';e.append(b,p);l.push(e)}
-    l.forEach((e,i)=>{e.classList.add('jest');if(!e.classList.contains('brak')){const q=document.createElement('button');q.type='button';q.className='graj';q.textContent='▶ Na cały ekran';q.onclick=()=>{kinoLok={n:i,t0:performance.now()}};e.firstChild.append(q);const im=e.querySelector('img'),c=document.createElement('canvas');c.width=360;c.height=270;c.dataset.n=i;im.decode().catch(()=>{}).then(()=>{try{if(!zywe[i])c.getContext('2d').drawImage(im,0,0,360,270)}catch(x){}});im.replaceWith(c)}});$('opl').className='kom';$('opl').replaceChildren(...l);$('odnowa').hidden=!moje}
-  else{$('odnowa').hidden=true;if(nowe||!$('opl').children.length){$('opt').textContent=fin?'Znalezione!':`Wspomnienie ${g.roz+1} z ${ILE}`;$('opp').textContent=fin?MORAL:'Wielkie Mleczko coś sobie przypomniało';$('opl').className=fin?'kom':'kom jeden';$('opl').replaceChildren(...(fin?WSP.slice(ILE-1):[WSP[Math.max(0,Math.min(ILE-2,g.roz))]]).map(okienko))}
+    l.forEach((e,i)=>{e.classList.add('jest');if(!e.classList.contains('brak')){const q=document.createElement('button');q.type='button';q.className='graj';q.textContent='▶ Na cały ekran';q.onclick=()=>{kinoLok={n:i,t0:performance.now()}};e.firstChild.append(q);const im=e.querySelector('img'),c=document.createElement('canvas');c.width=360;c.height=270;c.dataset.n=i;im.decode().catch(()=>{}).then(()=>{try{if(!zywe[i])c.getContext('2d').drawImage(im,0,0,360,270)}catch(x){}});im.replaceWith(c)}});$('opl').className='kom';$('opl').replaceChildren(...l);$('odnowa').hidden=!moje;$('final3').hidden=!fin3}
+  else{$('odnowa').hidden=$('final3').hidden=true;if(nowe||!$('opl').children.length){$('opt').textContent=fin?'Znalezione!':`Wspomnienie ${g.roz+1} z ${ILE}`;$('opp').textContent=fin?MORAL:'Wielkie Mleczko coś sobie przypomniało';$('opl').className=fin?'kom':'kom jeden';$('opl').replaceChildren(...(fin?WSP.slice(ILE-1):[WSP[Math.max(0,Math.min(ILE-2,g.roz))]]).map(okienko))}
     if(fin)snd('okno');[...$('opl').children].forEach((l,i)=>l.classList.toggle('jest',i<n))}
   if(nowe)$('opow').scrollTop=0;
 }
@@ -1465,6 +1517,7 @@ function ui(g,pl,ps,alive,sec,el){
   else if(!g||g.ph==='wait')a='Zaraz zaczynamy';
   else if(g.ph==='draw')a='Losowanie';
   else if(spec&&g.ph!=='over'){a=g.ph==='hide'?`Gracze się chowają: ${sec} s`:`Szukanie trwa ${el} s`;b=`${M1.n} · w grze: ${left}`+(g.ev?' · '+g.ev:'')}
+  else if(g.ph==='hide'&&trz(g.seed)){a=`Ciemny strych: chowaj się! ${sec} s`;b=sec>10?'🧵 Peleryna szuka kogoś do porwania. Schowaj się przed nią.':sec>5?'🏮 Potem zapalcie 8 latarni. Stań przy latarni i chwilę poczekaj.':'✨ Światło na chwilę oślepia Pelerynę, a zapalone latarnie zostają na zawsze.'}
   else if(g.ph==='hide'&&naw){a=`Nawiedzony strych: chowaj się! ${sec} s`;b=sec>10?'❓ Gdzieś tu jest Cień. Waszym zadaniem jest odkryć, kto się pod nim ukrywa.':sec>5?'🔍 Znajdźcie trzy ślady. Stań przy lupie i poczekaj, aż zbadasz ślad.':'🎭 Potem porównacie ślady z podejrzanymi i zagłosujecie.'}
   else if(g.ph==='hide'){const P=MAPS[mapOf(g.seed)];a=`${M1.n}: ${md==='serca'?'szukaj serduszek':'chowaj się'}! ${sec} s`;b=sec>11?`${PO.e} Szuka ${PO.n}: ${PO.o}`:sec>8?`${P.e} ${P.ao}`:sec>5?M1.o:'Najpierw zbierajcie okruchy 💛. Potem otworzą się drzwi 🚪 i trzeba uciekać!'}
   else if(g.ph==='seek'){if(alive){const ev=g.ev?' · '+g.ev:'';a=g.tg===myPeer?PO.w?'Widzi cię! Uciekaj!':'Słyszy cię! Skradaj się albo stań!':'Nie daj się znaleźć!';b=`w grze: ${left}`+ev;
@@ -1472,7 +1525,7 @@ function ui(g,pl,ps,alive,sec,el){
       if(md==='lod'){b=`zamrożeni: ${g.z.length}`+ev;if(frozen){const q=Math.min(100,Math.round((+g.th[myPeer]||0)/20));a=q?`Rozmrażanie: ${q}%`:'Lód! Czekaj na ratunek'}else if(g.tg!==myPeer)a='Nie daj się zamrozić!'}
       if(md==='serca'){b=`zostało serduszek: ${Math.max(0,serca.length-g.k.length)}`+ev;if(g.tg!==myPeer)a=`Masz ${ile(myPeer)} ♥`}
       if(fd&&!zomb&&!frozen&&g.tg!==myPeer)a=g.sp.length>=g.cel?'Drzwi otwarte! Uciekaj!':'Drzwi otwarte! Uciekaj albo szukaj 💛';else if(pada(el*1000)&&!zomb&&!frozen&&g.tg!==myPeer)a=`🪙 Deszcz Fluffiążek! Masz ${+g.mi[myPeer]||0}`}
-    else if(duch){const d=g.du[myPeer]||[0,3];a=`👻 Jesteś duszkiem! Złap iskierki ✨: jeszcze ${d[1]}`;b='Leć za strzałką, a wrócisz do gry. Możesz też straszyć i odciągać Wielkie Mleczko.'}
+    else if(duch){const d=g.du[myPeer]||[0,3];a=`👻 Jesteś duszkiem! Złap iskierki ✨: jeszcze ${d[1]}`;b='Leć za strzałką, a wrócisz do gry. Możesz też straszyć i odciągać potwora.'}
     else if(uc){a=`Udało się! ${DRZ[uc-1].n} ${DRZ[uc-1].e}`;b=`Twoje zakończenie: ${uc>1?'dobre':'takie sobie'}. Czekasz na resztę, najwyżej ${lim} s`}
     else{a=g.in.includes(myPeer)?'Masz pecha, znalezione!':'Dołączysz w następnej rundzie';b=`Oglądasz do końca rundy · w grze: ${left}`}}
   else{a=md==='serca'?win?`Najwięcej serduszek: ${win}!`:'Nikt nie zebrał serduszek':win?`Uciekli: ${win}!`:'Nikt nie uciekł. Wygrywa Wielkie Mleczko';b=`Nowe losowanie za ${sec} s`}
@@ -1486,11 +1539,13 @@ function ui(g,pl,ps,alive,sec,el){
     if(g.ph==='seek'&&g.tul){a=q?`Przytulanie: ${q}%`:'Nie uciekaj! Przytul Wielkie Mleczko';b=q?'Zostań blisko':'Idź do różowego światła. Wielkie Mleczko już nikogo nie łapie.'}
     else if(g.ph==='over'&&!g.ok){if(g.tul){a='Nikt nie podszedł…';b=`Wielkie Mleczko znów zostało samo. Nowe losowanie za ${sec} s`}else b=`Okruchy wspomnienia: ${g.sp.length} z ${g.cel} · `+b}}
   if(g&&g.ph==='over'&&g.ok&&g.roz===ILE-1)a='Znalezione! Wielkie Mleczko nie jest już samo';
-  if(naw&&g.ph==='over'){a=g.wy===sprOf(g.seed)?`Cień to ${PODEJ[g.wy].n}`:'Cień wciąż na was czeka';b=''}
-  {const q=!g||kinoLok?'':naw?g.ph==='over'?`${a} · dalej za ${sec} s`:'Tajemniczy potwór w drogerii':g.ph==='over'?`${g.ok&&g.roz===ILE-1?'To jeszcze nie koniec… ':''}${g.ok&&g.roz===ILE-1?'':`${joined?['Nie udało się uciec, dlatego złe zakończenie. Dobre dają złote drzwi 🥳 · ','Fioletowe drzwi dają takie sobie zakończenie. Dobre dają złote, otwierają je 3 okruchy 💛 · ','Ucieczka złotymi drzwiami, dlatego dobre zakończenie · '][zakon(g)]:''}`}${a} · nowe losowanie za ${sec} s`:'Runda zaraz poleci dalej';if($('kw').textContent!==q)$('kw').textContent=q}
+  if(trz(g?.seed||0)&&g.ph==='seek'&&g.tul){const q=Math.min(100,Math.round(g.tt/25));a=q?`Jeszcze chwila: ${q}%`:'Wszystkie latarnie świecą! Podejdź do Peleryny';b=q?'Zostań blisko':'Idź do różowego światła. Peleryna już nikogo nie goni.'}
+  if(trz(g?.seed||0)&&g.ph==='over'){a=g.wy===8?'Peleryna ma wreszcie przyjaciół':`Świeci ${ileB(g.lat)} z 8 latarni`;b=''}
+  else if(naw&&g.ph==='over'){a=g.wy===sprOf(g.seed)?`Cień to ${PODEJ[g.wy].n}`:'Cień wciąż na was czeka';b=''}
+  {const q=!g||kinoLok?'':naw?g.ph==='over'?`${a} · dalej za ${sec} s`:trz(g.seed)?'Ostatnia tajemnica strychu':'Tajemniczy potwór w drogerii':g.ph==='over'?`${g.ok&&g.roz===ILE-1?'To jeszcze nie koniec… ':''}${g.ok&&g.roz===ILE-1?'':`${joined?['Nie udało się uciec, dlatego złe zakończenie. Dobre dają złote drzwi 🥳 · ','Fioletowe drzwi dają takie sobie zakończenie. Dobre dają złote, otwierają je 3 okruchy 💛 · ','Ucieczka złotymi drzwiami, dlatego dobre zakończenie · '][zakon(g)]:''}`}${a} · nowe losowanie za ${sec} s`:'Runda zaraz poleci dalej';if($('kw').textContent!==q)$('kw').textContent=q}
   if(g&&g.ph==='seek'&&alive&&!zomb&&performance.now()-ranT<5000)a='💔 Tracisz serce! Uciekaj, masz 5 sekund!';
-  if(naw&&g.ph==='seek'&&alive&&g.tg!==myPeer&&performance.now()-ranT>5000){const i=okruchy.findIndex((q,i)=>!g.sp.includes(i)&&Math.hypot(me.x-q.x,me.z-q.z)<2.5);a=i<0?'Kim jest Cień? Szukaj śladów 🔍':`🔍 Badasz ślad: ${Math.min(99,Math.round((+g.bd[i]||0)/BADA*100))}%`}
-  let waga=null;if(naw&&g.ph==='seek'){waga=document.createElement('span');waga.className='waga';const w=(t,on)=>{const q=document.createElement('i');q.textContent=t;if(on)q.className='on';waga.append(q)};w(`🔍 ${g.sp.length} z ${g.cel}`,g.sp.length>=g.cel);for(const i of g.sp)if(CECHY[i])w(cechaT(i,PODEJ[sprOf(g.seed)].t[i]),true);w(`⏱️ ${Math.max(0,SLEDZ/1000-el)} s`,SLEDZ/1000-el<=15)}
+  if(naw&&g.ph==='seek'&&alive&&g.tg!==myPeer&&performance.now()-ranT>5000){const i=okruchy.findIndex((q,i)=>!g.sp.includes(i)&&Math.hypot(me.x-q.x,me.z-q.z)<2.5);a=trz(g.seed)?g.tul?a:i<0?'Zapalcie wszystkie latarnie 🏮':`🏮 Zapalasz latarnię: ${Math.min(99,Math.round((+g.bd[i]||0)/SWIEC*100))}%`:i<0?'Kim jest Cień? Szukaj śladów 🔍':`🔍 Badasz ślad: ${Math.min(99,Math.round((+g.bd[i]||0)/BADA*100))}%`}
+  let waga=null;if(naw&&g.ph==='seek'){waga=document.createElement('span');waga.className='waga';const w=(t,on)=>{const q=document.createElement('i');q.textContent=t;if(on)q.className='on';waga.append(q)};w(`${trz(g.seed)?'🏮':'🔍'} ${g.sp.length} z ${g.cel}`,g.sp.length>=g.cel);if(!trz(g.seed))for(const i of g.sp)if(CECHY[i])w(cechaT(i,PODEJ[sprOf(g.seed)].t[i]),true);const lm=(trz(g.seed)?LAT:SLEDZ)/1000;if(!g.tul)w(`⏱️ ${Math.max(0,lm-el)} s`,lm-el<=15)}
   else if(g&&g.ph==='seek'&&!g.tul&&!uc){waga=document.createElement('span');waga.className='waga';const w=(t,on)=>{const q=document.createElement('i');q.textContent=t;if(on)q.className='on';waga.append(q)},br=g.cel-g.sp.length;
     if(fd){w(br>0?`🔒 złote: brakuje ${br} 💛`:'🥳 złote drzwi',br<=0);w('😐 fioletowe drzwi',true);w(`⏱️ ${lim} s`,lim<=15)}else{const ha=me.ha;if(alive&&!zomb&&!frozen){if(PO.s)w(ha>.5?'🔊 Tupiesz!':'🤫 Cicho',ha>.5);if(PO.we)w(me.mv?'👃 Dobrze, ruszaj się':'👃 Nie stój w miejscu!',!me.mv)}w(`💛 ${g.sp.length} z ${g.cel} do złotych drzwi`,br<=0);w(`🚪 za ${Math.max(0,OTW/1000-el)} s`,OTW/1000-el<=10)}}
   const m=$('msg');m.hidden=!joined&&!spec||drawing;$('obs').hidden=!(spec||joined&&!gram&&g&&g.ph==='seek');$('kto').textContent=who;$('skok').hidden=!alive||drawing;$('cicho').hidden=!alive||drawing||!PO.s;if(skrada&&$('cicho').hidden)skradaj(false);
@@ -1550,7 +1605,7 @@ else publicRoom();
 function publicRoom(){
   net='Łączenie…';
   const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
-  const code=(new URLSearchParams(location.search).get('pokoj')||'glowny').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||'glowny',base='gra-chowany-polka-7f3a91/v14/'+code+'/';
+  const code=(new URLSearchParams(location.search).get('pokoj')||'glowny').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24)||'glowny',base='gra-chowany-polka-7f3a91/v15/'+code+'/';
   const lib=document.createElement('script');lib.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';lib.onerror=()=>{net='Brak połączenia, grasz solo'};
   lib.onload=()=>{
     const c=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'g'+id,clean:true,keepalive:20,reconnectPeriod:2500,will:{topic:base+id,payload:'',qos:0,retain:false}});

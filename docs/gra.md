@@ -36,7 +36,7 @@ Sterowanie: WASD lub strzałki, spacja (skok), Shift (skradanie), E (supermoc), 
 | 5 | Magazyn | Kartony teleporty |
 | 6 | Magazyn Fluff | Latające palety |
 | 7 | Zaplecze | Szafki do chowania i gasnące światło |
-| 8 | Nawiedzony strych | Szafy i duchy. Tylko w części drugiej, poza losowaniem |
+| 8 | Nawiedzony strych | Szafy i duchy. Tylko w częściach drugiej i trzeciej, poza losowaniem |
 
 Każda z plansz 0–7 ma 3 zakończenia, czyli do albumu są 24.
 
@@ -55,6 +55,7 @@ Klasyczny, Zombie (złapani łapią innych), Mrożony (złapanych można rozmroz
 | Śpioch | Świetnie widzi i słyszy, ale przysypia |
 | Węszyciel | Słabo widzi, idzie po zapachu gracza |
 | Cień | Tylko w części drugiej |
+| Peleryna | Tylko w części trzeciej, boi się światła latarni |
 
 Bieg i skok robią hałas, skradanie prawie żaden.
 
@@ -70,7 +71,17 @@ Zaczyna się po zebraniu 6 z 6. Cztery scenki pokazują zabawę, zgaszone świat
 - Każdy ślad zdradza jedną cechę: wzrost, kształt albo zapach. Trzy cechy wskazują dokładnie jednego z 8 podejrzanych.
 - Głosowanie zaczyna się po znalezieniu śladów albo po 120 s i trwa do 30 s. Duszki też głosują. Przy remisie wygrywa prawidłowa odpowiedź, jeśli jest wśród remisujących.
 - Dobra odpowiedź: scenka z odsłonięciem i 25 Fluffiążek. Zła: Cień ucieka i w następnym śledztwie jest ten sam sprawca.
-- Gdy wszyscy mają 6/6, śledztwa trwają do pierwszej rozwiązanej zagadki, a potem pojawiają się co kilka rund. Gdy część graczy nie zna jeszcze całej opowieści, są co drugą rundę, dopóki osoby z 6/6 nie rozwiążą pierwszej zagadki. Decyduje o tym `wybierzNaw`.
+- Gdy wszyscy mają 6/6, śledztwa trwają do pierwszej rozwiązanej zagadki. Potem są na zmianę ze zwykłymi rundami, a po rozwiązaniu wszystkich ośmiu pojawiają się rzadziej. Gdy część graczy nie zna jeszcze całej opowieści, śledztwa są na zmianę ze zwykłymi rundami, dopóki osoby z 6/6 nie rozwiążą pierwszej zagadki. Decyduje o tym `wybierzNaw`.
+
+## Opowieść, część trzecia: ostatnia tajemnica Peleryny
+
+Zaczyna się po rozwiązaniu 8 z 8 zagadek. Pusta peleryna ożywa i porywa ośmioro przyjaciół w ciemność.
+
+- Na ciemnym strychu trzeba zapalić 8 latarni 🏮, stojąc przy każdej 1,5 s. Boty tego nie robią.
+- Każda latarnia uwalnia jednego przyjaciela, rozjaśnia strych i na 3,5 s zatrzymuje Pelerynę.
+- Na próbę jest 130 s. Zapalone latarnie zostają na następną, więc finał prędzej czy później się uda.
+- Gdy świecą wszystkie, trzeba podejść do Peleryny. Potem są trzy scenki finału, 100 Fluffiążek i dodatek „Peleryna Cienia”, którego nie da się kupić. Finał można obejrzeć ponownie w 📖.
+- Część trzecia trwa, dopóki nie ukończą jej wszyscy, którzy mają 8 zagadek. Jeśli ktoś w grupie jeszcze ich nie ma, jest na zmianę z innymi rundami.
 
 ## Sklep i cele
 
