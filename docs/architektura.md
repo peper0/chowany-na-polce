@@ -32,15 +32,25 @@ Nie ma serwera gry. Jedna z przeglądarek jest sędzią: widoczna karta człowie
 | `r`, `seed` | Numer rundy i ziarno |
 | `in`, `c`, `z` | Gracze w rundzie, złapani, zamrożeni |
 | `b`, `tg`, `sn` | Pozycja szukającego, kogo goni, do kiedy śpi |
-| `sp`, `cel`, `ok`, `roz` | Zebrane okruchy lub ślady, ile trzeba, czy komplet, rozdział |
+| `sp`, `cel`, `ok`, `roz` | Rozwiązane kłódki, ślady lub latarnie, ile trzeba, czy komplet, rozdział |
 | `tul`, `tt` | Finał z przytulaniem, także spotkanie z Peleryną |
-| `uc`, `du`, `bu` | Ucieczki (1 fioletowe, 2 złote), duszki, ostatnie BUU |
+| `uc`, `du`, `bu` | Ucieczki, duszki, ostatnie BUU |
+| `od`, `dr` | Oceny odpowiedzi (numer zagadki → od -2 do 2), czas otwarcia drzwi (0: zamknięte) |
 | `mo`, `fx`, `pz` | Trzymane i działające supermoce, prezenty |
 | `bo`, `bp` | Boty i ich pozycje |
-| `gl`, `gs`, `wy`, `bd`, `kto` | Śledztwo: początek głosowania, głosy, wynik (8 to udany finał części trzeciej), badanie śladów, sprawca |
-| `lat` | Latarnie zapalone we wszystkich próbach części trzeciej (bity). `newRound` celowo tego nie zeruje |
+| `gl`, `gs`, `wy`, `kto` | Śledztwo: początek głosowania, głosy, wynik (8: udany finał części trzeciej, -3: dobra nazwa lub komplet latarni, ale zła waga), sprawca |
+| `lat`, `lo` | Latarnie zapalone we wszystkich próbach części trzeciej (bity) i oceny ich odpowiedzi. `newRound` celowo tego nie zeruje |
 
 Nowe pole dodaj w kilku miejscach: w obiekcie początkowym w `frame`, w `newRound`, w kopii `best = {…}` i w walidacji `okG`. Pominięcie któregoś daje błędy widoczne dopiero w grze na dwie osoby.
+
+## Zagadki
+
+Sekcja `pokój ucieczek` w kodzie. `pytania(g)` wybiera pytania z `PYT`, `ocen(q,tekst)` ocenia odpowiedź w przeglądarce gracza, a `odpowiedzi()` u sędziego przyjmuje wynik. `waga(g)` i `wynik(g)` liczą zakończenie, `kod(seed)` układa kod, `piszacy()` chroni piszących.
+
+- **Tekst odpowiedzi nigdy nie jest wysyłany.** Do innych trafia tylko liczba od -2 do 2 (`od`), numer otwartej zagadki (`pi`) i poprawny kod (`kd`).
+- Ocena to proste słowniki, bez sztucznej inteligencji. Pytanie to `[treść, dobra strona, rdzenie dobre, rdzenie złe, podpowiedź]`. Dobra strona to `t` (tak), `n` (nie) albo pusty tekst dla pytania otwartego. Słowo „nie” odwraca znaczenie kilku następnych. Rdzenie wspólne dla wszystkich pytań są w `DOBRE` i `ZLE`, a całe frazy trzeba dopisać też do `FRAZY`.
+- Podpowiedź pytania otwartego musi mieć dwa przykłady w „ ”: dobry i zły. Sprawdza to test `odpowiedzi`.
+- Scenki zależne od wagi: `WER` (wspomnienia), `FINW`, `PELW`, `zBoku`, `obraza`.
 
 ## Sieć
 
@@ -57,7 +67,7 @@ W kodzie została też obsługa `window.claude` z pierwszej wersji gry. Na GitHu
 
 ## Zapis u gracza
 
-`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-final` (1 po części trzeciej), `chowany-sklep` (monety, zakupy, cele). Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
+`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-wersje` (wersje wspomnień 0–2), `chowany-final` (1 po części trzeciej), `chowany-sklep` (monety, zakupy, cele). Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
 
 ## Przepisy
 

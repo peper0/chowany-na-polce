@@ -25,14 +25,16 @@ Po polsku, prosto i konkretnie. Autor opisuje pomysły, a szczegóły często zo
 ## Czego nauczyły poprzednie wersje
 
 - **Zasada musi być zrozumiała na ekranie.** Dawne „dobre uczynki i psoty” wpływały na zakończenie, ale nikt nie wiedział, jak je zdobywać, więc wypadły. Zastąpiły je drzwi, strzałki i krótkie podpowiedzi. Nowa mechanika potrzebuje celu na ekranie i znacznika prowadzącego do miejsca.
+- **Zakończenie zależy od wpisywanych odpowiedzi.** Autor chce zagadek jak w escape roomie, w których odpowiedź przesuwa procenty między dobrym a złym zakończeniem, a przy różnicy około 10% wychodzi „ani dobre, ani złe”. Dotyczy to też wspomnień i wszystkich trzech części opowieści.
 - **Odpadnięcie nie może oznaczać nudy.** Złapany gracz lata jako duszek i może wrócić.
 - **Boty mają być konkurencją.** Nie mogą wygrywać ze wszystkimi, ale nie mogą też być za słabe.
-- **Trudność trzeba mierzyć.** Pierwsza wersja ucieczki przez drzwi okazała się w symulacji za trudna. Stąd 60 sekund na ucieczkę i potwór zatrzymany na 5 sekund po otwarciu drzwi.
+- **Trudność trzeba mierzyć.** Pierwsza wersja ucieczki przez drzwi okazała się w symulacji za trudna. Stąd zapas czasu i potwór zatrzymany na 5 sekund po otwarciu drzwi.
 - **Przekaźnik ogranicza liczbę wiadomości.** Zbyt częste wysyłanie dawało opóźnienia i dwóch sędziów naraz. Nie skracaj odstępów wysyłania.
 
 ## Otwarte sprawy
 
+- Ocena odpowiedzi zna tylko słowa ze słowników. Gdy ktoś zgłosi sensowną odpowiedź, której gra nie rozumie, dopisz rdzeń do pytania i przykład do testu `odpowiedzi`.
 - Gra nie była sprawdzona na prawdziwym telefonie, tylko w oknie o jego rozmiarze.
 - Nie było testu dołączenia w połowie rundy.
-- W części trzeciej symulowany gracz zapala średnio 4 z 8 latarni na próbę, czyli potrzebuje ok. 2 prób. Do regulacji służą `LAT` i `SWIEC`.
-- Rundy z Cieniem mogą być za trudne: w symulacji często mijały 2 minuty, zanim znalazły się wszystkie 3 ślady. Do regulacji służą `SLEDZ` (czas), `BADA` (czas badania śladu) i `v` Cienia w `POST` (prędkość).
+- W części trzeciej symulowany gracz zapala średnio 5–6 z 8 latarni na próbę. Do regulacji służy `LAT`.
+- Rundy z Cieniem mogą być za trudne: w symulacji w ok. 1/4 śledztw mijały 3 minuty, zanim znalazły się wszystkie 3 ślady. Do regulacji służą `SLEDZ` (czas) i `v` Cienia w `POST` (prędkość).

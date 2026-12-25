@@ -15,21 +15,26 @@ try {
   await G('G.left=50'); spr('chowanie', await faza('hide')); await sleep(800); await S('strych');
   await G('G.left=50'); await faza('seek');
   for (let i = 0; i < 3; i++) {
-    await G(`G.sn=1e9;const q=D.okr[${i}];me.x=q.x+1;me.z=q.z;me.y=0`); await sleep(1200);
-    if (!i) await S('badanie');
+    await G(`G.sn=1e9;const q=D.okr[${i}];me.x=q.x+1;me.z=q.z;me.y=0`); await b.until('DBG.pisz===' + i, 10); if (!i) await S('zagadka-cienia');
+    await b.wpisz(await b.ev(`(()=>{const q=DBG.pytania(DBG.G)[${i}];return q[1]==='t'?'tak, bo tak trzeba':q[1]==='n'?'nie, bo to niemiłe':'pomogę'})()`));
     spr('ślad ' + (i + 1), await b.until(`DBG.G.sp.includes(${i})`));
   }
   spr('głosowanie', await b.until(`!document.getElementById('sad').hidden`));
   for (const [n, w, h] of [['komputer', 1000, 620], ['telefon', 375, 667], ['telefon-poziomo', 740, 360]]) { await b.size(w, h); await sleep(600); await S('glosowanie-' + n); }
   await b.size(1000, 620);
   const kto = await b.ev('DBG.G.kto');
+  await b.wpisz('słoń', 'sadi'); await sleep(400); spr('nieznany podejrzany', (await b.text('sadp')).includes('Nie ma takiego'));
   await glos((kto + 1) % 8); await faza('over'); await sleep(2500); await S('zla-odpowiedz');
   spr('zła odpowiedź', (await b.text('kt')).includes('uciekł'));
   await G('G.left=50'); await faza('draw');
   spr('druga próba z tym samym sprawcą', await b.ev('DBG.sprOf(DBG.G.seed)') === kto);
   await G('G.left=50'); await faza('hide'); await G('G.left=50'); await faza('seek');
-  await G('G.sp=[0,1,2];G.el=5000'); await b.until(`!document.getElementById('sad').hidden`);
-  await glos(kto); await faza('over'); await sleep(5000); await S('dobra-odpowiedz');
+  await G('G.sp=[0,1,2];G.od={0:-1,1:-1,2:0};G.el=5000'); await b.until(`!document.getElementById('sad').hidden`);
+  await glos(kto); await faza('over'); await sleep(2500); await S('obrazony');
+  spr('złe odpowiedzi obrażają Cień', (await b.text('kt')).includes('obraził') && await b.ev('DBG.zag') === 0);
+  await G('G.left=50'); await faza('draw'); await G('G.left=50'); await faza('hide'); await G('G.left=50'); await faza('seek');
+  await G('G.sp=[0,1,2];G.od={0:1,1:1,2:0};G.el=5000'); await b.until(`!document.getElementById('sad').hidden`);
+  await b.wpisz(await b.ev(`['kalendarz','perfumy','mgiełka','kubek','piernik','kostka','krem','gumka'][${kto}]`), 'sadi'); await faza('over'); await sleep(5000); await S('dobra-odpowiedz');
   spr('dobra odpowiedź', (await b.text('kt')).includes('rozwiązana'));
   spr('zagadka zapisana', await b.ev(`+localStorage.getItem('chowany-zagadki')`) === 1 << kto);
   spr('brak błędów w przeglądarce', !b.errs.length, b.errs.join('; '));

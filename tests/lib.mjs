@@ -12,7 +12,7 @@ export const kodGry = () => {
   return {s, js: s.slice(s.indexOf('<script>\n{') + 8, s.lastIndexOf('</script>'))};
 };
 
-const PODGLAD = `window.DBG={get G(){return G},set G(v){G=v},get best(){return best},get zag(){return zag},get moje(){return moje},get drzwi(){return drzwi},get monetki(){return monetki},get okr(){return okruchy},get prezenty(){return prezenty},get atr(){return atr},get grid(){return grid},get W(){return W},get D(){return D},get mode(){return mode},set seedNow(v){seedNow=v},iskraPoz,otw,POST,postOf,sprOf,pole,sees,freeSpot,solid,cell,me,look,build,referee,ruszaj,ai,ren,botP};`;
+const PODGLAD = `window.DBG={get G(){return G},set G(v){G=v},get best(){return best},get zag(){return zag},get moje(){return moje},get drzwi(){return drzwi},get monetki(){return monetki},get okr(){return okruchy},get prezenty(){return prezenty},get atr(){return atr},get grid(){return grid},get W(){return W},get D(){return D},get mode(){return mode},set seedNow(v){seedNow=v},set mojKd(v){mojKd=v},get pisz(){return pisz},set pisz(v){pisz=v},get wers(){return wers},iskraPoz,otw,odp,kod,ocen,pytania,PYT,waga,wynik,kinoStart,kinoRys,norm,get WER(){return WER},get FINW(){return FINW},get PELW(){return PELW},get obraza(){return obraza},get zBoku(){return zBoku},get KTO(){return KTO},POST,postOf,sprOf,pole,sees,freeSpot,solid,cell,me,look,build,referee,ruszaj,ai,ren,botP};`;
 
 function zamien(s, a, b) {
   if (s.split(a).length !== 2) throw new Error('Kopia testowa: oczekiwano dokładnie jednego wystąpienia: ' + a);
@@ -73,6 +73,7 @@ export async function open(url, w = 1000, h = 620) {
     c, ev, errs, size,
     text: id => ev(`document.getElementById('${id}').innerText.replace(/\\n+/g,' | ')`),
     until: async (e, sek = 30) => { for (const t = Date.now(); Date.now() - t < sek * 1000; await sleep(150)) if (await ev(e) === true) return true; return false; },
+    wpisz: async (tx, id = 'zagi') => { await ev(`document.getElementById('${id}').focus();document.getElementById('${id}').value='';1`); await c('Input.insertText', {text: tx}); await ev(`document.getElementById('${id}').form.requestSubmit();1`); },
     shot: async f => fs.writeFileSync(f, Buffer.from((await c('Page.captureScreenshot')).data, 'base64')),
     close: async () => { const k = new Promise(r => br.once('exit', r)); br.kill(); await k; fs.rmSync(prof, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); },
   };
