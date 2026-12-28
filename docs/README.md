@@ -11,3 +11,7 @@
 | [publikowanie.md](publikowanie.md) | Jak zmiana trafia do graczy i co sprawdzić przed wysłaniem |
 
 Gdy zmieniasz zasady albo budowę gry, popraw w tym samym commicie odpowiedni dokument.
+
+## Druga gra w tym repozytorium
+
+Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper0.github.io/chowany-na-polce/epidemia-kupy/ . To jeden gotowy plik, w którym jest wszystko: silnik, litery i łączenie graczy. Nie ma wspólnego kodu z „Chowanym na półce”. Nową wersję wgrywa się, podmieniając cały plik `epidemia-kupy/index.html`.
