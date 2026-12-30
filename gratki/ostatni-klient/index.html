@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Ostatni Klient</title>
+<meta name="claude:search" content="Mroczna gra o prowadzeniu nawiedzonej restauracji, w stylu Good Pizza, Great Pizza. Gracz przez siedem nocy gotuje w ruchomej kuchni według zagadkowych zamówień, ogląda nocne wiadomości w starym telewizorze, wypatruje anomalii wśród gości, przestrzega dziwnego regulaminu i szuka sekretów. Jedenaście zakończeń: szczęśliwe, neutralne, złe i sekretne. Rysunkowa grafika 3D, widok zza lady. Horror restaurant cooking game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--czern:#14050a;--wino:#3a0a14;--czer:#a3162a;--zloto:#e9bf6b;--krem:#fbeedb;--szmin:#c51f36}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--czern);color:var(--krem);font:500 17px/1.45 'Alegreya Sans',Candara,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:'Yeseva One',Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--zloto);text-wrap:balance}
+p{margin:0}
+button{font:700 17px/1.2 'Alegreya Sans',Candara,sans-serif;color:var(--krem);background:var(--wino);border:2px solid var(--zloto);border-radius:12px;min-height:46px;padding:9px 18px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#5a1020}
+button.gl{background:var(--zloto);color:#2a0710;border-color:#fff0c9}
+button.gl:hover{background:#ffd98a}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:700 18px 'Alegreya Sans',sans-serif;color:#2a0710;background:var(--krem);border:2px solid var(--zloto);border-radius:12px;padding:10px 14px;min-height:48px;width:100%;user-select:text;-webkit-user-select:text}
+#gra{position:fixed;inset:0;display:flex;flex-direction:column}
+#sala,#c3{position:fixed;inset:0;width:100%;height:100%}#c3{touch-action:none;cursor:grab}
+#laduj{position:fixed;inset:0;z-index:50;background:#0a0204;display:grid;place-content:center;text-align:center;font-size:22px}
+#celow{position:fixed;z-index:3;left:50%;top:45%;width:14px;height:14px;margin:-7px;border:2px solid #ffe9b0;border-radius:50%;pointer-events:none;box-shadow:0 0 8px #000}
+body.pad button:focus{outline:4px solid #fff;outline-offset:2px}
+#hud{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;gap:8px;padding:10px;pointer-events:none;align-items:flex-start}
+#hud>*{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#1b070ce8;border:2px solid #6e4a22;border-radius:16px;padding:5px 12px;min-height:48px;font-weight:800;font-size:18px;white-space:nowrap}
+#hud svg{width:30px;height:30px;flex:none}
+#hud small{display:block;font-size:14px;line-height:1;color:var(--zloto)}
+#hud div div{line-height:1.1}
+#hud .roz{flex:1;background:none;border:0;padding:0;pointer-events:none}
+#hud button{padding:5px 9px}
+#mowa{position:absolute;z-index:4;left:50%;bottom:14px;translate:-50% 0;width:min(680px,calc(100% - 24px));background:var(--krem);color:#2a0710;border:3px solid #2a0710;border-radius:20px;padding:14px 18px;box-shadow:0 0 0 2px var(--zloto),0 10px 30px #000a}
+#mowa h3{color:var(--czer);font-size:20px;margin-bottom:3px}
+#mowa p{font-size:19px;line-height:1.35}
+.rzad{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.rzad button{flex:1 1 auto}
+#cierp{height:7px;border-radius:9px;background:#0004;overflow:hidden;margin-top:9px}
+#cierp i,#kc i{display:block;height:100%;background:var(--szmin)}
+.okno{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:auto;padding:16px;background:#0a0204d9}
+.karta{width:min(640px,100%);background:linear-gradient(#470d19,#26070e);border:2px solid var(--zloto);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:inset 0 0 0 5px #14050a,inset 0 0 0 6px #8a6230,0 20px 60px #000}
+.karta h2{font-size:clamp(28px,6vw,38px);margin-bottom:12px}
+.karta p+p{margin-top:10px}
+.karta ol,.karta ul{margin:12px 0;padding-left:24px}.karta li{margin:7px 0}
+.nowa{color:#ffd98a;font-weight:700}
+.lista{display:grid;gap:9px;margin-top:14px}
+.lista button{display:flex;justify-content:space-between;gap:12px;text-align:left;align-items:center;width:100%}
+.lista small{display:block;font-weight:500;font-size:15px;opacity:.85}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.album>*{background:#14050a;border:1.5px solid #6e4a22;border-radius:12px;padding:0 0 9px;overflow:hidden;font-size:15px;line-height:1.25;text-align:center;min-height:0}
+.album svg,.album img{display:block;width:100%;margin-bottom:7px}.album b{display:block;color:var(--zloto);padding:0 6px}.album span{display:block;padding:0 6px}
+#tyt{background:radial-gradient(circle at 50% 45%,#0a0204a8,#0a020438 60%)}
+#tyt>div{width:min(460px,100%);text-align:center}
+#tyt h1{font-size:clamp(46px,12vw,76px);text-shadow:0 4px 0 #3a0a14,0 0 40px #c51f36}
+#tyt .znak{width:min(170px,34vw);display:block;margin:0 auto 6px}
+#tyt p{font-size:18px;margin:10px 0 16px;text-shadow:0 2px 6px #000}
+#tyt label{display:block;font-weight:700;margin-bottom:6px;text-shadow:0 2px 6px #000}
+#kuch{position:fixed;inset:0;z-index:4;pointer-events:none}#kuch button{pointer-events:auto}
+#kc{position:absolute;left:14px;top:74px;width:min(330px,calc(100% - 28px));background:#fff3dc;color:#3a141c;border:3px solid #4a1a24;border-radius:14px;padding:10px 14px 12px;rotate:-1deg;box-shadow:0 8px 20px #0007}
+#kc b{color:var(--czer);font-family:'Yeseva One',Georgia,serif;font-weight:400;font-size:19px}#kc p{font-size:18px;line-height:1.3}#kc div{height:9px;border-radius:9px;background:#0002;overflow:hidden;margin-top:8px}
+#kety{position:absolute;translate:-50% -100%;background:#2a0b14;color:#ffe7c4;border:2px solid var(--zloto);border-radius:10px;padding:3px 11px;font-weight:800;white-space:nowrap}
+#kd{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px;display:grid;gap:8px;justify-items:center}#kd nav,#kd .kr{display:flex;gap:7px;justify-content:center;width:min(760px,100%)}
+#kd nav button{flex:1 1 0;padding:5px 2px;min-height:40px;font-size:16px;background:#2a0b14e0;border-color:#8a6230}#kd #wyd{flex:1}#kd #wyd:disabled{opacity:1;background:#6b5038;color:#f0dcc0;border-color:#8a6230}#kl,#kp{font-size:22px;min-width:64px;touch-action:none}
+#ogien{position:relative;height:40px;width:min(560px,100%);border-radius:12px;overflow:hidden;display:flex;border:3px solid #fff0c9;font-weight:800;font-size:16px;color:#2a0710;box-shadow:0 6px 18px #0008}
+#ogien span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+#ogien i{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 0 2px #14050a;left:0}
+#tele{position:fixed;z-index:9;left:50%;bottom:max(18px,4vh);translate:-50% 0;width:min(760px,calc(100% - 24px));background:#0c0608e8;border:2px solid #8a6230;border-radius:16px;padding:14px 20px}#tele p{font-size:21px;line-height:1.35;min-height:2.7em}
+.por{display:block;height:min(300px,40vh);margin:0 auto 12px;border:6px solid #b98b3e;border-radius:6px}
+#ciemno{position:fixed;inset:0;z-index:20;display:grid;place-items:end center;font-size:24px;text-align:center;padding:20px 20px 9vh;text-shadow:0 0 10px #000}
+#kon{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:flex-end}
+#kon>div{padding:60px max(18px,calc(50% - 350px)) 26px;background:linear-gradient(#0a020400,#0a0204d9 34%,#0a0204f2);text-shadow:0 2px 6px #000}
+#kon h2{font-size:clamp(30px,6vw,46px)}#kon p{font-size:19px;margin-top:8px;min-height:3.9em}
+#kom{position:fixed;z-index:30;top:74px;left:50%;translate:-50% 0;background:#14050a;border:2px solid var(--zloto);border-radius:14px;padding:9px 18px;font-weight:700;max-width:92vw;text-align:center;pointer-events:none}
+@media(min-aspect-ratio:11/10){#mowa{left:3vw;bottom:auto;top:15vh;translate:none;width:min(430px,33vw)}#mowa:after{content:'';position:absolute;right:-18px;top:44px;border:9px solid #0000;border-left-color:var(--krem);border-top-color:var(--krem)}}
+@media(max-aspect-ratio:11/10){#tele{bottom:9vh}}
+@media(max-width:600px){#hud{gap:2px;padding:4px}#hud>*{padding:3px 4px;font-size:13px;min-height:42px;gap:2px;border-radius:12px;flex:none}#hud .roz{flex:1}#hud svg{width:18px;height:18px}#hud small{font-size:13px}#kd nav{gap:4px}#kd nav button{font-size:13px;letter-spacing:-.3px}#kl,#kp{min-width:50px}#kd button{padding:6px 8px}#kc{top:56px}#kc p{font-size:16px}#kom{top:auto;bottom:170px}}
+@media(max-height:560px) and (min-aspect-ratio:11/10){#mowa{padding:9px 14px}#mowa p{font-size:17px}.rzad{margin-top:7px}#mowa{top:62px;width:min(400px,38vw)}#kc{top:58px;padding:6px 10px}#kc p{font-size:15px}#kd nav{display:none}#kon p{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gra" data-n="1">
+  <div id="hud" hidden>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fbeedb" stroke="#e9bf6b" stroke-width="4"/><path id="wsk" d="M20 21V9" stroke="#2a0710" stroke-width="4" stroke-linecap="round"/></svg><div><small id="hn"></small><span id="hg"></span></div></div>
+    <div title="Zadowolenie gości"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#f2c14e" stroke="#7a4a12" stroke-width="2"/><circle cx="14" cy="17" r="2.6"/><circle cx="26" cy="17" r="2.6"/><path id="hb" d="M12 25q8 7 16 0" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg><span id="hm"></span></div>
+    <div title="Świece: tyle błędów możesz jeszcze popełnić"><svg viewBox="0 0 40 40" id="hs"></svg><span id="hl"></span></div>
+    <span class="roz"></span>
+    <div title="Pieniądze"><svg viewBox="0 0 40 40"><g transform="rotate(-14 20 20)"><rect x="2" y="10" width="36" height="21" rx="3" fill="#3f8a4a" stroke="#143d1c" stroke-width="2"/><circle cx="20" cy="20.5" r="7" fill="#9ed59a"/><path d="M20 16v9" stroke="#143d1c" stroke-width="2.5"/></g></svg><span id="hk"></span></div>
+    <div title="Znalezione sekrety"><svg viewBox="0 0 40 40"><path d="M10 6h20l8 11-18 19L2 17z" fill="#c51f36" stroke="#4d0713" stroke-width="2"/><path d="M10 6l10 11L30 6M2 17h36M20 17v19" fill="none" stroke="#ffb3b9" stroke-width="1.6"/></svg><span id="hz"></span></div>
+    <button id="menu" aria-label="Menu i notatnik"><svg viewBox="0 0 40 40"><path d="M7 11h26M7 20h26M7 29h26" stroke="#fbeedb" stroke-width="5" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="sala"></div>
+  <div id="dol"><div id="mowa" hidden></div></div>
+</div>
+<div id="kuch" hidden></div>
+<div id="kon" hidden></div>
+<div id="tele" hidden></div>
+<div id="tyt" class="okno"></div>
+<div id="modal" class="okno" hidden></div>
+<div id="info" class="okno" style="z-index:12" hidden></div>
+<div id="ciemno" hidden></div>
+<div id="kom" role="status" hidden></div>
+<div id="celow" hidden></div>
+<div id="laduj">Zapalam świece…</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="scena.js"></script>
+<script src="gra.js"></script>
+</body>
+</html>

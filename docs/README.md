@@ -15,3 +15,11 @@ Gdy zmieniasz zasady albo budowę gry, popraw w tym samym commicie odpowiedni do
 ## Druga gra w tym repozytorium
 
 Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper0.github.io/chowany-na-polce/epidemia-kupy/ . To jeden gotowy plik, w którym jest wszystko: silnik, litery i łączenie graczy. Nie ma wspólnego kodu z „Chowanym na półce”. Nową wersję wgrywa się, podmieniając cały plik `epidemia-kupy/index.html`.
+
+## Strona z grami „Gratki”
+
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki czterech gier: `spakuj-to/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
+
+- Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
+- Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
+- Strona i te cztery gry mają znacznik `noindex`, więc nie pokazują się w wyszukiwarkach. Wejdzie każdy, kto zna adres.

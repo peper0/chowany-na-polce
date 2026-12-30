@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Symulator Polski</title>
+<meta name="claude:search" content="Symulator Polski: realistyczna gra 3D z widokiem z oczu. Zimowe osiedle z wielkiej płyty, 30 grudnia 1995. Dziesięć zadań w dowolnej kolejności: sanki, bałwan, bitwa na śnieżki, maluch pod śniegiem, kolędowanie, mecz pod trzepakiem. Postacie mówią po polsku. Album „Wtedy i dziś”. First-person Polish life simulator, 1990s winter, sledding.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--t:#f4eadb;--s:#c4b49e;--b:#ffb65c;--tlo:#16110ee8;--li:#ffffff26}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:#100c0a;color:var(--t);font:500 18px/1.42 'Archivo Narrow','Arial Narrow',Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+h1,h2{font-weight:700;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}b{font-weight:700}
+#sala,#c3{position:fixed;inset:0;width:100%;height:100%}#c3{touch-action:none;outline:none}
+button{font:700 18px/1.2 'Archivo Narrow','Arial Narrow',Arial,sans-serif;color:var(--t);background:#ffffff14;border:1px solid var(--li);border-radius:8px;min-height:48px;padding:9px 18px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#ffffff26}button.gl{background:var(--b);color:#1c1108;border-color:var(--b)}button.gl:hover{background:#ffc67e}button:disabled{opacity:.6;cursor:default;background:#ffffff08}
+:focus-visible,body.pad button:focus{outline:3px solid #fff;outline-offset:3px}
+kbd{display:inline-block;font:inherit;min-width:28px;text-align:center;background:#0006;color:var(--t);border-radius:5px;padding:2px 7px;margin-right:6px}body.pad kbd,body.dot kbd{display:none}
+#laduj{position:fixed;inset:0;z-index:50;background:#100c0a;display:grid;place-content:center;font-size:24px;color:var(--s)}
+#hud{position:fixed;z-index:3;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}#hud button{pointer-events:auto;flex:none;background:#16110ea8}#hud button span{color:var(--b)}
+#zad{flex:1;text-shadow:0 1px 3px #000,0 0 12px #000a}#zad b{display:block;font-size:22px;line-height:1.15}#zad span{display:block;max-width:24em;line-height:1.25}
+#cel{position:fixed;z-index:2;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff9;box-shadow:0 0 3px #000;pointer-events:none}
+#akc{position:fixed;z-index:3;left:50%;top:67%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#16110ec0}#akc b{background:var(--b);color:#1c1108;border-radius:5px;min-width:28px;padding:3px 7px}#akc.cich{top:auto;bottom:120px}
+body.dot #akc{left:auto;top:auto;right:max(20px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));transform:none;min-height:92px;width:112px;padding:8px;border-radius:46px;justify-content:center;text-align:center;background:var(--b);color:#1c1108;border:0}body.dot #akc b{display:none}body.dot #akc.cich{background:#16110ea8;color:var(--t);border:2px solid #fff6}
+#bieg{position:fixed;z-index:3;right:max(144px,calc(env(safe-area-inset-right) + 144px));bottom:max(26px,env(safe-area-inset-bottom));border-radius:30px;background:#16110ea8}#bieg[aria-pressed=true]{background:var(--b);color:#1c1108}
+#wsk{position:fixed;z-index:2;left:0;top:0;width:0;height:0;pointer-events:none;text-align:center;text-shadow:0 1px 3px #000}#wsk i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;transform:rotate(45deg);background:var(--b);box-shadow:0 0 0 2px #1c1108aa}#wsk span{position:absolute;left:-40px;width:80px;top:14px;font-weight:700;font-size:16px}
+#napisy{position:fixed;z-index:4;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(820px,calc(100% - 32px));background:#0c0807c4;border-radius:8px;padding:9px 18px;font-size:clamp(19px,2.5vw,25px);line-height:1.3;text-align:center;pointer-events:none}#nk{color:var(--b);font-weight:700;margin-right:.45em}#nk::after{content:':'}#nk.ja{color:#a8d4ea}
+#mini{position:fixed;z-index:3;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:#16110ec8;border-radius:8px;padding:8px 16px;text-align:center;font-weight:700;font-size:20px}
+#pas{position:fixed;z-index:3;left:50%;top:64%;transform:translateX(-50%);width:min(300px,64vw);height:16px;border:2px solid #fffc;border-radius:9px;background:#0009;overflow:hidden}#pas i{display:block;height:100%;width:0;background:var(--b)}
+#ped{position:fixed;z-index:3;right:28px;bottom:120px;text-align:right;text-shadow:0 2px 6px #000;font-variant-numeric:tabular-nums;line-height:1}#ped div{margin-top:10px;color:var(--s);font-size:20px}#ped b{font-size:clamp(46px,8vw,76px);color:var(--t);margin-right:6px}#ped div+div b{font-size:clamp(30px,5vw,44px)}
+#toasty{position:fixed;z-index:4;right:16px;top:84px;display:grid;gap:8px;justify-items:end;pointer-events:none}.toast{display:flex;align-items:center;gap:12px;background:var(--tlo);border:1px solid var(--li);border-radius:8px;padding:8px 16px 8px 10px;max-width:min(330px,80vw);animation:we .35s ease-out}.toast svg{width:46px;height:46px;flex:none}.toast>div{padding-left:6px}.toast b,.toast span{display:block;line-height:1.2}.toast span{color:var(--s)}@keyframes we{from{transform:translateX(40px);opacity:0}}
+#kol_{position:fixed;z-index:4;left:50%;top:60%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 28px));background:#0c0807c4;border-radius:10px;padding:14px 14px 10px;text-align:center}.tr_{position:relative;height:62px;overflow:hidden;border-block:1px solid var(--li)}.tr_::before{content:'★';position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);font-size:52px;line-height:1;color:#ffb65c70}.tor{position:absolute;left:50%;top:50%}.tor i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--t)}.tor i.ok{background:var(--b);box-shadow:0 0 14px var(--b)}.tor i.nie{background:#6a5e52}#kpod{margin-top:8px}
+#czas{position:fixed;z-index:3;left:0;right:0;top:11%;text-align:center;text-shadow:0 2px 10px #000;pointer-events:none;animation:cz 6s both}#czas h2{font-size:clamp(34px,6vw,58px)}#czas p{font-size:22px}@keyframes cz{0%,100%{opacity:0}12%,80%{opacity:1}}
+.okno{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:14px;background:#0a0706a8;overflow:auto;touch-action:auto}.karta{width:min(520px,100%);background:#1a1411f7;border:1px solid var(--li);border-radius:12px;padding:clamp(18px,4vw,28px)}.szer .karta{width:min(880px,100%)}.karta h2{font-size:clamp(27px,5vw,34px);margin-bottom:12px}.karta p+p{margin-top:9px}
+.dol{place-items:end center;background:linear-gradient(#0000,#0a0706c0)}.rzad{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.rzad.kol{flex-direction:column}.kol button{text-align:left}.et{font-weight:700;color:var(--b)}.et.dz{color:#a8d4ea}.karta .et+p{margin-top:0}.ma{color:var(--s);font-size:17px;margin-top:14px!important}
+.iko{float:right;width:104px;margin:0 0 6px 14px;background:#d9ccb8;border-radius:8px;padding:8px}.iko svg{display:block;width:100%}
+.zadania{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px}.zadania button{display:grid;grid-template-columns:26px 1fr;column-gap:10px;text-align:left;align-items:center;padding:9px 12px}.zadania i{font-style:normal;grid-row:span 2;width:26px;height:26px;border:2px solid currentColor;border-radius:5px;display:grid;place-content:center;line-height:1;opacity:.8}.zadania span{font-weight:500;font-size:16px;line-height:1.25}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:9px}.album button{padding:10px 6px;display:grid;justify-items:center;align-content:start;gap:6px;font-size:16px}.album svg{width:62px;height:62px;background:#d9ccb8;border-radius:8px;padding:5px}.album b{font-size:38px;line-height:62px}
+.toast svg{background:#d9ccb8;border-radius:6px;padding:4px}
+#tyt{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,6vw,72px);background:linear-gradient(0deg,#0c0807d8,#0c080700 62%)}#tyt h1{font-size:clamp(52px,10vw,118px);line-height:.88;letter-spacing:-.02em}#tyt p{font-size:22px;color:var(--s)}#tyt .rzad{margin:0}
+#czern{position:fixed;inset:0;z-index:6;background:#0a0706;opacity:0;pointer-events:none;transition:opacity .5s}#czern.w{opacity:1}
+#joy{position:fixed;z-index:3;width:124px;height:124px;margin:-62px;border:2px solid #fff9;border-radius:50%;background:#0003;pointer-events:none;display:grid;place-items:center}#joy i{width:52px;height:52px;border-radius:50%;background:#fffb}
+@media(max-width:620px){#hud{flex-wrap:wrap;justify-content:flex-end}#zad{order:3;flex:0 0 100%}#toasty{top:150px}#mini{top:150px}#zad b{font-size:19px}#zad span{font-size:16px}#hud button{padding:8px 11px;font-size:16px}body.dot #napisy{bottom:150px}}
+@media(max-height:480px){#mini{top:64px}body.dot #napisy{max-width:calc(100% - 330px)}#ped{bottom:auto;top:70px}#toasty{top:70px}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+</style>
+</head>
+<body>
+<div id="sala"></div>
+<div id="hud" hidden><div id="zad"><b id="zn"></b><span id="zo"></span></div><button id="bz">Zadania <span id="zl">0/10</span></button><button id="bm">Przerwa</button></div><span id="ile" hidden></span>
+<div id="cel" hidden></div><div id="wsk" hidden><i></i><span></span></div><div id="mini" hidden></div><div id="pas" hidden><i></i></div><div id="ped" hidden><div><b id="pv">0</b>km/h</div><div><b id="pm">0</b>m</div></div>
+<div id="kol_" hidden><div class="tr_"><div class="tor"></div></div><p id="kpod"></p></div><div id="czas" hidden><h2>30 grudnia 1995</h2><p>Sobota, wieczór. Sypie od rana.</p></div>
+<div id="toasty"></div><div id="napisy" hidden><span id="nk"></span><span id="nt"></span></div>
+<div id="joy" hidden><i></i></div><button id="bieg" hidden aria-pressed="false">Bieg</button><button id="akc" hidden tabindex="-1"><b></b><span></span></button>
+<div id="tyt"><h1>Symulator<br>Polski</h1><p>Zimowe osiedle, 30 grudnia 1995</p><div class="rzad"><button class="gl" id="b0">Zacznij grę</button><button id="b0b" hidden>Zacznij od nowa</button><button id="b2">Sterowanie</button></div></div>
+<div id="czern"></div><div id="laduj">Pada śnieg…</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="glosy.js"></script>
+<script src="cialo.js"></script>
+<script src="gra.js"></script>
+</body>
+</html>
