@@ -1,0 +1,11 @@
+// ==== granie razem: przeglądarki rozmawiają przez publiczny przekaźnik MQTT ====
+// Każdy może to podsłuchać, dlatego idą tylko: losowy numer, pozycja, wygląd, numery z listy ksywek i stan stacji. Żadnych tekstów od graczy.
+const SIEC=(()=>{const T0='ostatni-peron-9d27c4/v1/',ADR=window.PERON_WS||'wss://broker.emqx.io:8084/mqtt',te=new TextEncoder(),td=new TextDecoder(),los=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+ const nap=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},pak=(t,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);return new Uint8Array([t,...l,...b])};
+ let ws=null,ok=false,pr=0,buf=new Uint8Array(0),zyw,pok='',nr=1,ID=los(6);const S_={ID,ok:()=>ok,msg:null,ost:0,los,
+ start(){if(ws)return;try{ws=new WebSocket(ADR,'mqtt')}catch{return}ws.binaryType='arraybuffer';buf=new Uint8Array(0);ws.onopen=()=>ws.send(pak(0x10,[...nap('MQTT'),4,2,0,30,...nap('op'+los(8))]));
+  ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;for(;;){let i=1,n=0,m=1,d;do{if(i>=buf.length)return;d=buf[i++];n+=(d&127)*m;m*=128}while(d&128&&i<5);if(buf.length<i+n)return;const p=buf[0]>>4,c=buf.subarray(i,i+n);buf=buf.slice(i+n);if(p===2){if(c[1])return ws.close();ok=true;pr=0;clearInterval(zyw);zyw=setInterval(()=>ws?.readyState===1&&ws.send(pak(0xc0,[])),20000);if(pok)S_.sub(pok)}else if(p===3){if(n>3000)continue;const l=c[0]<<8|c[1],t=td.decode(c.subarray(2,2+l));if(!t.startsWith(T0+pok+'/'))continue;const id=t.slice((T0+pok+'/').length);if(id===ID||!/^[0-9a-f]{12}$/.test(id))continue;try{S_.msg?.(id,JSON.parse(td.decode(c.subarray(2+l))))}catch{}}}};
+  ws.onclose=()=>{ok=false;ws=null;clearInterval(zyw);setTimeout(()=>S_.start(),min(30000,1500*2**pr++))}},
+ sub(p){if(ok)ws.send(pak(0x82,[nr>>8&255,nr++&255,...nap(T0+p+'/+'),0]))},
+ pokoj(p){if(pok&&ok){S_.wyslij({x:1});ws.send(pak(0xa2,[nr>>8&255,nr++&255,...nap(T0+pok+'/+')]))}pok=p;if(p){S_.start();S_.sub(p)}},
+ wyslij(o){if(!ok||!pok||ws.readyState!==1||ws.bufferedAmount>60000)return;const s=JSON.stringify(o);if(s.length>2600)return;S_.ost=performance.now();ws.send(pak(0x30,[...nap(T0+pok+'/'+ID),...te.encode(s)]))}};addEventListener('pagehide',()=>S_.wyslij({x:1}));return S_})();

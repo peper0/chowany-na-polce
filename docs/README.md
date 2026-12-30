@@ -18,7 +18,7 @@ Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki pięciu gier: `spakuj-to/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki sześciu gier: `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
@@ -30,4 +30,5 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
   - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Nicku ani hasła nie wysyłamy. Hasła nie da się odzyskać.
   - Serwery są darmowe i mogą zgubić zapisy. Dlatego kopia jest zawsze na urządzeniu i zalogowana przeglądarka sama wysyła brakujące zapisy ponownie.
   - Nowa gra albo nowy klucz w `localStorage` wymaga wpisu w `GRY`. Nie zmieniaj liczby powtórzeń PBKDF2, soli ani nazw tematów, bo stare konta przestaną działać.
+- `gratki/ostatni-peron/` („The Last Platform”) łączy graczy przez `broker.emqx.io`, tematy od `ostatni-peron-9d27c4/v1/`. Osobny dworzec to pokój z czterocyfrowym kodem, a każdy odjazd pociągu ma własny pokój. Idą tylko liczby: pozycja, wygląd, numery ksywki z listy i stan stacji. Potwory liczy jedna przeglądarka. W testach ustaw `window.PERON_WS`.
 - Do testów służą `window.GRATKI_KONTO_WS` (lista serwerów kont), `window.GRATKI_WS` (inny serwer) i `window.GRATKI_T` (osobny temat).
