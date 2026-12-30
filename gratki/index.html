@@ -23,7 +23,7 @@ h2{font-size:clamp(26px,2.6vw,34px)}.gra:first-child h2{font-size:clamp(34px,4.6
 .ost{background:#fff;color:#28145a;border-radius:8px;padding:1px 10px;font-size:17px}
 a.gra:focus-visible{outline:5px solid var(--zol);outline-offset:4px}
 @media(hover:hover){a.gra:hover{transform:translateY(-4px);box-shadow:0 0 0 3px var(--fio),0 8px 0 3px #0a0420}}
-footer{margin-top:44px;font-size:20px;text-align:center}footer p{margin:6px 0}footer .ai{max-width:52ch;margin:12px auto;text-wrap:balance}
+footer{margin-top:44px;font-size:20px;text-align:center}footer p{margin:6px 0}footer .moje{font:400 clamp(24px,3vw,34px)/1.15 'Titan One','Arial Black',sans-serif}footer .ai{max-width:52ch;margin:12px auto;text-wrap:balance}
 .pod{font:400 clamp(24px,3vw,36px)/1.3 'Cambria Math','STIX Two Math','Noto Sans Math',Georgia,serif;color:#e6d8ff;margin-top:8px;white-space:nowrap}
 /* zima: czapy śniegu na kafelkach i padające śnieżynki */
 #snieg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.op{position:relative;z-index:3;background:var(--kar)}header>div,footer{position:relative;z-index:3}
@@ -41,7 +41,7 @@ footer{margin-top:44px;font-size:20px;text-align:center}footer p{margin:6px 0}fo
 <a class="gra" href="symulator-polski/"><img src="zdjecia/symulator-polski.jpg" alt="" width="960" height="540"><div class="op"><h2>Symulator Polski</h2><p>Zima 1995 na osiedlu: sanki, śnieżki i sąsiedzi.</p><small>1 osoba</small><b>Graj</b></div></a>
 <a class="gra" href="ostatni-klient/"><img src="zdjecia/ostatni-klient.jpg" alt="" width="960" height="540"><div class="op"><h2>Ostatni Klient</h2><p>Siedem nocnych zmian w dziwnej restauracji.</p><small>1 osoba, trochę straszna</small><b>Graj</b></div></a>
 </main>
-<footer><p>To moja strona i moje gry.</p><div class="pod">~ 𝑁𝑎𝑡𝑢$𝑖𝑎 ❄️🏔️</div><p class="ai">Pomysły są moje, a gry, grafika i głosy powstały z pomocą sztucznej inteligencji (AI). „Chowany na półce” to nieoficjalna gra fanowska, niezwiązana z marką Fluff.</p><p>Gry zapisują się same na tym urządzeniu, na którym grasz.</p></footer>
+<footer><p class="moje">Wszystkie gry to moje pomysły!</p><div class="pod">~ 𝑁𝑎𝑡𝑢$𝑖𝑎 ❄️🏔️</div><p class="ai">Ja wymyślam gry, a sztuczna inteligencja (AI) robi je według moich pomysłów: programuje, rysuje i nagrywa głosy.</p><p class="ai">„Chowany na półce” to nieoficjalna gra fanowska, niezwiązana z marką Fluff.</p><p>Gry zapisują się same na tym urządzeniu, na którym grasz.</p></footer>
 <script>
 {const K='gratki-ostatnia';let o=null;try{o=localStorage.getItem(K)}catch{}
 for(const a of document.querySelectorAll('.gra')){const h=a.getAttribute('href');if(h===o){const s=document.createElement('span');s.className='ost';s.textContent='Ostatnio grane';a.querySelector('.op').prepend(s)}a.addEventListener('click',()=>{try{localStorage.setItem(K,h)}catch{}})}}
