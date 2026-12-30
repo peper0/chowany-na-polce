@@ -18,11 +18,11 @@ Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki czterech gier: `spakuj-to/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki pięciu gier: `spakuj-to/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
-- Strona może się pokazywać w wyszukiwarkach. Cztery gry w jej podkatalogach mają znacznik `noindex`.
+- Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach mają znacznik `noindex`.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
