@@ -22,4 +22,5 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
-- Strona i te cztery gry mają znacznik `noindex`, więc nie pokazują się w wyszukiwarkach. Wejdzie każdy, kto zna adres.
+- Strona może się pokazywać w wyszukiwarkach. Cztery gry w jej podkatalogach mają znacznik `noindex`.
+- Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.

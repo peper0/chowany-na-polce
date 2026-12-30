@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><title>Gratki</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#12082b">
-<meta name="description" content="Gratki: gry do grania od razu, na telefonie i komputerze, za darmo.">
+<html lang="pl"><head><meta charset="utf-8"><title>gratki.pl – gry za darmo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://peper0.github.io/chowany-na-polce/gratki/"><meta property="og:title" content="gratki.pl – gry za darmo"><meta property="og:image" content="https://peper0.github.io/chowany-na-polce/gratki/ikona.png"><meta name="theme-color" content="#12082b">
+<meta name="description" content="gratki.pl, czyli Gratki: gry do grania od razu, na telefonie i komputerze, za darmo. Spakuj to!, Epidemia Kupy, Chowany na półce i inne.">
 <link rel="icon" href="ikona.png"><link rel="apple-touch-icon" href="ikona.png"><link rel="manifest" href="gratki.webmanifest"><link rel="stylesheet" href="litery.css">
 <style>
 :root{color-scheme:dark;--tlo:#12082b;--kar:#28145a;--fio:#a35cff;--zol:#ffc531}
@@ -23,12 +23,16 @@ h2{font-size:clamp(26px,2.6vw,34px)}.gra:first-child h2{font-size:clamp(34px,4.6
 .ost{background:#fff;color:#28145a;border-radius:8px;padding:1px 10px;font-size:17px}
 a.gra:focus-visible{outline:5px solid var(--zol);outline-offset:4px}
 @media(hover:hover){a.gra:hover{transform:translateY(-4px);box-shadow:0 0 0 3px var(--fio),0 8px 0 3px #0a0420}}
-footer{margin-top:30px;font-size:18px}
+footer{margin-top:44px;font-size:20px;text-align:center}footer p{margin:6px 0}
+.pod{font:400 clamp(24px,3vw,36px)/1.3 'Cambria Math','STIX Two Math','Noto Sans Math',Georgia,serif;color:#e6d8ff;margin-top:8px;white-space:nowrap}
+/* zima: czapy śniegu na kafelkach i padające śnieżynki */
+#snieg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.op{position:relative;z-index:3;background:var(--kar)}header>div,footer{position:relative;z-index:3}
+.zima a.gra{position:relative}.zima a.gra::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 30'%3E%3Cpath d='M0 0H260V13C248 13 246 24 234 24S220 12 206 13 190 29 176 28 162 12 148 12 134 20 122 20 108 11 94 12 80 27 64 26 50 12 36 12 18 20 0 13Z' fill='%23bcd0f5'/%3E%3Cpath d='M0 0H260V9C248 9 246 20 234 20S220 8 206 9 190 25 176 24 162 8 148 8 134 16 122 16 108 7 94 8 80 23 64 22 50 8 36 8 18 16 0 9Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/260px 30px repeat-x}
 @media(max-width:900px){a.gra,a.gra:nth-child(n){grid-column:span 3}a.gra:first-child{grid-column:span 6}a.gra:last-child:nth-child(even){grid-column:span 6}}
 @media(max-width:620px){a.gra:nth-child(n){grid-column:span 6}a.gra:first-child{flex-direction:column}.gra:first-child img{width:100%}.gra:first-child .op{padding:16px 20px 20px}.gra:first-child b{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){a.gra{transition:none}}
 </style></head><body>
-<header><h1><img src="logo.webp" alt="gratki.pl" width="720" height="720"></h1><p>Wybierz grę i graj za darmo!</p></header>
+<header><h1><img src="logo.webp" alt="gratki.pl" width="720" height="720"></h1><div><p>Wybierz grę i graj za darmo!</p><div class="pod">~ 𝑁𝑎𝑡𝑢$𝑖𝑎 ❄️🏔️</div></div></header>
 <main>
 <a class="gra" href="spakuj-to/"><img src="zdjecia/spakuj-to.jpg" alt="" width="1280" height="720"><div class="op"><h2>Spakuj to!</h2><p>Dziadek zakłada w garażu firmę, a cała rodzina pakuje paczki. Kurier trąbi, a kot siedzi w kartonie.</p><small>Od 1 do 6 osób na jednym ekranie</small><b>Graj</b></div></a>
 <a class="gra" href="../epidemia-kupy/"><img src="zdjecia/epidemia-kupy.jpg" alt="" width="960" height="540"><div class="op"><h2>Epidemia Kupy</h2><p>Kupy opanowały świat! Wielka przygoda z minigrami.</p><small>Solo, na jednym ekranie albo przez internet</small><b>Graj</b></div></a>
@@ -37,8 +41,14 @@ footer{margin-top:30px;font-size:18px}
 <a class="gra" href="symulator-polski/"><img src="zdjecia/symulator-polski.jpg" alt="" width="960" height="540"><div class="op"><h2>Symulator Polski</h2><p>Zima 1995 na osiedlu: sanki, śnieżki i sąsiedzi.</p><small>1 osoba</small><b>Graj</b></div></a>
 <a class="gra" href="ostatni-klient/"><img src="zdjecia/ostatni-klient.jpg" alt="" width="960" height="540"><div class="op"><h2>Ostatni Klient</h2><p>Siedem nocnych zmian w dziwnej restauracji.</p><small>1 osoba, trochę straszna</small><b>Graj</b></div></a>
 </main>
-<footer>Gry zapisują się same na tym urządzeniu, na którym grasz.</footer>
+<footer><p>To moja strona i moje gry.</p><div class="pod">~ 𝑁𝑎𝑡𝑢$𝑖𝑎 ❄️🏔️</div><p>Gry zapisują się same na tym urządzeniu, na którym grasz.</p></footer>
 <script>
 {const K='gratki-ostatnia';let o=null;try{o=localStorage.getItem(K)}catch{}
 for(const a of document.querySelectorAll('.gra')){const h=a.getAttribute('href');if(h===o){const s=document.createElement('span');s.className='ost';s.textContent='Ostatnio grane';a.querySelector('.op').prepend(s)}a.addEventListener('click',()=>{try{localStorage.setItem(K,h)}catch{}})}}
+// od grudnia do połowy marca pada śnieg, potem znika sam
+{const t=new Date(),m=t.getMonth();if(m===11||m<2||m===2&&t.getDate()<16){document.body.classList.add('zima');const c=document.createElement('canvas'),x=c.getContext('2d');c.id='snieg';document.body.append(c);
+const wzor=(r,b)=>{const q=document.createElement('canvas'),g=q.getContext('2d');q.width=q.height=96;g.translate(48,48);g.lineCap='round';for(const[w,k]of[[9,'#7fa4e8'],[5,'#fff']]){g.strokeStyle=k;g.lineWidth=w;for(let i=0;i<6;i++){g.beginPath();g.moveTo(0,0);g.lineTo(0,-40);for(const y of b){const d=r*(1-y/60);g.moveTo(-d,-y-d*.7);g.lineTo(0,-y);g.lineTo(d,-y-d*.7)}g.stroke();g.rotate(Math.PI/3)}}return q},W=[wzor(15,[16,28]),wzor(20,[20]),wzor(13,[12,21,30])];
+let w,h,P=[];const los=n=>Math.random()*n,nowa=y=>({x:los(1),y,s:9+los(17),v:22+los(30),f:los(7),o:los(6),k:los(3)|0}),roz=()=>{const d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(70,10+w*h/22000));while(P.length<n)P.push(nowa(los(1)));P.length=n;rys(0)};
+let cz=0;const rys=d=>{cz+=d;x.clearRect(0,0,w,h);for(const p of P){p.y+=p.v*d/h;if(p.y*h>h+20)Object.assign(p,nowa(-20/h));const X=p.x*w+Math.sin(cz*.7+p.f)*16;x.globalAlpha=.45+p.s/52;x.translate(X,p.y*h);x.rotate(p.o+cz*.3);x.drawImage(W[p.k],-p.s/2,-p.s/2,p.s,p.s);x.rotate(-p.o-cz*.3);x.translate(-X,-p.y*h)}};
+addEventListener('resize',roz);roz();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let o=0;const kr=t=>{rys(Math.min(.05,(t-o)/1000||0));o=t;requestAnimationFrame(kr)};requestAnimationFrame(kr)}}}
 </script></body></html>
