@@ -26,4 +26,8 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
-- Do testów służą `window.GRATKI_WS` (inny serwer) i `window.GRATKI_T` (osobny temat).
+- `gratki/konto.js` to konta: nick i hasło, bez e-maila. Są nieobowiązkowe, bez nich wszystko działa jak dawniej. W grach ładuje go `licznik.js`, tylko gdy ktoś jest zalogowany.
+  - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Nicku ani hasła nie wysyłamy. Hasła nie da się odzyskać.
+  - Serwery są darmowe i mogą zgubić zapisy. Dlatego kopia jest zawsze na urządzeniu i zalogowana przeglądarka sama wysyła brakujące zapisy ponownie.
+  - Nowa gra albo nowy klucz w `localStorage` wymaga wpisu w `GRY`. Nie zmieniaj liczby powtórzeń PBKDF2, soli ani nazw tematów, bo stare konta przestaną działać.
+- Do testów służą `window.GRATKI_KONTO_WS` (lista serwerów kont), `window.GRATKI_WS` (inny serwer) i `window.GRATKI_T` (osobny temat).

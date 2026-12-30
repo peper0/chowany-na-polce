@@ -67,7 +67,7 @@ W kodzie została też obsługa `window.claude` z pierwszej wersji gry. Na GitHu
 
 ## Zapis u gracza
 
-`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-wersje` (wersje wspomnień 0–2), `chowany-final` (1 po części trzeciej), `chowany-sklep` (monety, zakupy, cele). Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
+`localStorage`: `chowany-imie`, `chowany-smak`, `chowany-cisza`, `chowany-opowiesc` (0–6), `chowany-zagadki` (bity 8 sprawców), `chowany-wersje` (wersje wspomnień 0–2), `chowany-final` (1 po części trzeciej), `chowany-sklep` (monety, zakupy, cele). Nowy klucz dopisz też w `GRY` w `gratki/konto.js`. Gracze mają tam prawdziwy postęp: nie zmieniaj nazw ani znaczenia i zawsze wczytuj z walidacją. Rzeczy ze sklepu są zapisane jako `dział.numer`, dlatego nowe dopisuj na końcu list.
 
 ## Przepisy
 

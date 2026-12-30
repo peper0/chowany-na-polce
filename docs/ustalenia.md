@@ -3,7 +3,7 @@
 ## Wymagania autora
 
 - **Jeden stały link.** Znajomi mają zapisany https://peper0.github.io/chowany-na-polce/ . Każda zmiana trafia pod ten sam adres.
-- **Wejście bez przeszkód.** Gracz wpisuje imię i gra. Bez kont, logowania i instalacji. Imię można podać w linku: `#Ala`.
+- **Wejście bez przeszkód.** Gracz wpisuje imię i gra. Bez obowiązkowego konta i instalacji (konto na stronie Gratki jest dla chętnych, żeby mieć te same zapisy na różnych urządzeniach). Imię można podać w linku: `#Ala`.
 - **Wszyscy razem.** Kto otworzy zwykły link, trafia do tej samej rundy co reszta. Można też tylko oglądać.
 - **Gra działa bez komputera autora.** Wszystko leży na GitHub Pages.
 - **Gracze nie mogą zmieniać gry ani poznać danych autora.** W grze, dokumentacji, testach i commitach nie może być imienia, nazwiska, e-maila ani ścieżek z prywatnego komputera. Autor zgodził się tylko na widoczną nazwę konta GitHub.
