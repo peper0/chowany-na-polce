@@ -1,4 +1,4 @@
-// ==== Goldenki – obraz: silnik, światło, materiały, sklejanie brył ====
+// ==== Merdacze – obraz: silnik, światło, materiały, sklejanie brył ====
 const {sin,cos,PI,abs,min,max,hypot,floor,ceil,round,random,exp,sqrt,atan2,pow,sign}=Math,T=THREE,TAU=PI*2;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,k)=>a+(b-a)*k,gl=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),kat=a=>atan2(sin(a),cos(a)),los=a=>a[floor(random()*a.length)],$=i=>document.getElementById(i);
 const HT=Float32Array.from({length:65536},(_,i)=>{const s=sin(i*127.1+1.7)*43758.5453;return s-floor(s)}),hs=(i,j=0)=>HT[((i&255)<<8)|(j&255)];

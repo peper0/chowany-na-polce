@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Goldenki</title>
+<title>Merdacze</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -33,6 +33,7 @@ button:focus{outline:0}button.fo{outline:5px solid var(--fi);outline-offset:3px}
 #lic{position:absolute;left:14px;top:12px;display:flex;gap:10px;align-items:center;background:var(--kr);border-radius:18px;padding:5px 16px;font-size:24px;font-weight:800}
 #lic .la svg{width:30px;height:30px}#lic>svg{width:36px;height:22px;fill:#d99a3a}
 #pau{position:absolute;right:14px;top:12px;pointer-events:auto;width:54px;padding:0;display:grid;place-items:center}#pau svg{width:24px;fill:var(--ink)}
+#dziel i{position:absolute;border:3px solid var(--kr)}#dziel b{position:absolute;display:flex;gap:8px;align-items:center;background:var(--kr);border-radius:14px;padding:2px 14px;border-left:14px solid var(--c);font-size:22px}#dziel svg{width:30px;height:19px;fill:#d99a3a}#dziel svg.ma{width:22px;height:22px;fill:var(--cz)}
 #nap{position:absolute;left:50%;top:16%;transform:translateX(-50%);background:var(--kr);border-radius:18px;padding:8px 24px;font-size:clamp(20px,3.6vh,30px);font-weight:800;text-align:center;width:max-content;max-width:calc(100% - 28px);opacity:0;transition:opacity .3s}#nap.w{opacity:1}
 .dot{position:absolute;bottom:18px;pointer-events:none}.dot i{position:absolute;border-radius:50%;background:#fff6e466;border:3px solid #fff6e4cc}
 .dot .gal{width:124px;height:124px;left:0;bottom:0}.dot .gal i{width:54px;height:54px;left:32px;top:32px;background:#fff6e4cc}
@@ -46,10 +47,11 @@ button:focus{outline:0}button.fo{outline:5px solid var(--fi);outline-offset:3px}
 </head>
 <body>
 <canvas id="plansza"></canvas>
-<div id="hud" hidden><div id="lic"></div><button id="pau" aria-label="Przerwa"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><div id="nap"></div><div id="dotyk"></div></div>
+<div id="hud" hidden><div id="dziel"></div><div id="lic"></div><button id="pau" aria-label="Przerwa"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><div id="nap"></div><div id="dotyk"></div></div>
 <div id="okno"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script src="pies.js"></script>
+<script src="rasy.js"></script>
 <script src="1-obraz.js"></script>
 <script src="2-psy.js"></script>
 <script src="3-plansze.js"></script>

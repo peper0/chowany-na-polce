@@ -14,7 +14,7 @@ Gdy zmieniasz zasady albo budowę gry, popraw w tym samym commicie odpowiedni do
 
 ## Druga gra w tym repozytorium
 
-Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper0.github.io/chowany-na-polce/epidemia-kupy/ . To jeden gotowy plik, w którym jest wszystko: silnik, litery i łączenie graczy. Nie ma wspólnego kodu z „Chowanym na półce”. Nową wersję wgrywa się, podmieniając cały plik `epidemia-kupy/index.html`.
+Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper0.github.io/chowany-na-polce/epidemia-kupy/ . To jeden gotowy plik, w którym jest wszystko: silnik, litery i łączenie graczy. Nie ma wspólnego kodu z „Chowanym na półce”. Przy podzielonym ekranie każdy może być dowolnie daleko od reszty. Przyciąganie działa tylko po wybraniu w przerwie „Ekran: jeden wspólny”. Nową wersję wgrywa się, podmieniając cały plik `epidemia-kupy/index.html`.
 
 ## Strona z grami „Gratki”
 
@@ -25,6 +25,8 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach mają znacznik `noindex`.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
+- `licznik.js` dokłada też w każdej grze krzyżyk w prawym górnym rogu, który wraca do listy gier. Przyciski gry, które stoją w tym miejscu, przesuwa styl z listy `OB`. Nowa gra z przyciskami u góry po prawej potrzebuje tam wpisu. Pliki na komputer nie ładują `licznik.js`, więc krzyżyka nie mają.
+- `gratki/goldenki/` to gra „Merdacze” (dawniej „Goldenki”). Katalog, `data-gra` i klucz zapisu zostają po staremu, żeby działały stare linki, oceny i zapisy. `rasy.js` trzyma modele dziewięciu ras, golden jest w `pies.js`. Kilka osób na komputerze ma podzielony ekran i nikt nikogo nie przyciąga, na telefonie jest jeden wspólny obraz.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
 - `gratki/konto.js` to konta: nick i hasło, bez e-maila. Są nieobowiązkowe, bez nich wszystko działa jak dawniej. W grach ładuje go `licznik.js`, tylko gdy ktoś jest zalogowany.
   - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Nicku ani hasła nie wysyłamy. Hasła nie da się odzyskać.
