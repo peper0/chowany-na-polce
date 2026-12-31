@@ -8,7 +8,8 @@ const okno=(id,tyt)=>{const d=el('dialog');d.id=id;const h=el('h2',tyt);h.id=id+
 let tT;const dymek=s=>{const d=E('dymek');d.textContent=s;d.hidePopover?.();d.showPopover?.();clearTimeout(tT);tT=setTimeout(()=>d.hidePopover?.(),4500)};
 
 // ---- nowości: najnowsze na górze. Po każdej wielkiej aktualizacji dopisz wpis (NG = nowa data przy przycisku) ----
-const NOWE=[['31 grudnia 2026','mydelka','Nowa gra: Mydełka w chowanego','Zabawa w chowanego i pokój ucieczek w jednym. Uciekaj przed Wielkim Mydłem i rozwiązuj zagadki.'],
+const NOWE=[['31 grudnia 2026','epidemia-kupy','Epidemia Kupy: pokoje','Przez internet można założyć pokój publiczny, który widać na liście, albo prywatny z kodem. Grę zaczyna osoba, która założyła pokój.'],
+['31 grudnia 2026','mydelka','Nowa gra: Mydełka w chowanego','Zabawa w chowanego i pokój ucieczek w jednym. Uciekaj przed Wielkim Mydłem i rozwiązuj zagadki.'],
 ['31 grudnia 2026','goldenki','Wielka aktualizacja: Merdacze','Do wyboru jest 10 ras psów. Na komputerze każdy ma swoją część ekranu, a po rundzie można od razu wejść do menu.'],
 ['31 grudnia 2026','','Nowa strona główna','Gra tygodnia, rekordy, odznaki, głosowanie, pomysły na nowe gry i przycisk „Udostępnij”.'],
 ['31 grudnia 2026','epidemia-kupy','Epidemia Kupy','Na podzielonym ekranie każdy może iść, gdzie chce. Nikt już nikogo nie przyciąga.'],

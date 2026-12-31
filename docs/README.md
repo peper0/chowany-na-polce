@@ -16,26 +16,29 @@ Gdy zmieniasz zasady albo budowę gry, popraw w tym samym commicie odpowiedni do
 
 Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper0.github.io/chowany-na-polce/epidemia-kupy/ . To jeden gotowy plik, w którym jest wszystko: silnik, litery i łączenie graczy. Nie ma wspólnego kodu z „Chowanym na półce”. Przy podzielonym ekranie każdy może być dowolnie daleko od reszty. Przyciąganie działa tylko po wybraniu w przerwie „Ekran: jeden wspólny”. Nową wersję wgrywa się, podmieniając cały plik `epidemia-kupy/index.html`.
 
+Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy się z internetem. „Graj przez internet” pokazuje listę publicznych pokoi i pole na kod. Kod to 6 losowych liter i cyfr. Prywatnego pokoju nie ma na liście. Start klika właściciel, a gdy zniknie, pokój przejmuje ktoś inny. Lista idzie przez temat `gra-epidemia-kupy-9c2e41/v14/lista/<kod>` co 1,5 s i nie jest trwała. Kto dołącza do cudzego pokoju, nie traci swojego zapisu. Nazwy pokoi i imiona w „Mydełkach” przechodzą przez ten sam filtr `zlaNazwa`, także gdy przychodzą od innych.
+
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki siedmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki siedmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
 - Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach też.
+- Na dole strony jest rozwijane „Dla rodziców”. Gdy zmieni się to, co strona zapisuje albo wysyła, popraw ten tekst.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
 - `licznik.js` dokłada też w każdej grze krzyżyk w prawym górnym rogu, który wraca do listy gier. Przyciski gry, które stoją w tym miejscu, przesuwa styl z listy `OB`. Nowa gra z przyciskami u góry po prawej potrzebuje tam wpisu. Pliki na komputer nie ładują `licznik.js`, więc krzyżyka nie mają.
 - `gratki/goldenki/` to gra „Merdacze” (dawniej „Goldenki”). Katalog, `data-gra` i klucz zapisu zostają po staremu, żeby działały stare linki, oceny i zapisy. `rasy.js` trzyma modele dziewięciu ras, golden jest w `pies.js`. Kilka osób na komputerze ma podzielony ekran i nikt nikogo nie przyciąga, na telefonie jest jeden wspólny obraz.
 - `gratki/mydelka/` to „Mydełka w chowanego”: ta sama zabawa co „Chowany na półce”, ale z własnymi postaciami, opakowaniami, obrazkami i nazwami, bez niczego z prawdziwej marki. **Nie przenoś tam nic z logo, kształtem butelki, nazwami ani opakowaniami marki.** Plik powstaje skryptem z głównego `index.html`, a skrypt i obrazki są poza repozytorium. Ma własne zapisy `mydelka-*` i własne pokoje. Przy pierwszym wejściu przepisuje postęp z „Chowanego na półce”. Testy: `GRA=gratki/mydelka/index.html node tests/boty.mjs` i tak samo pozostałe.
-- „Chowany na półce” zostaje na stronie, ale nie bierze udziału w grze tygodnia ani w głosowaniu.
+- „Chowanego na półce” nie ma na liście gier i ma `noindex`, żeby nie pokazywał się w wyszukiwarce. **Nie usuwaj samej gry**, autor gra w nią ze swojego linku. Nie dodawaj jej z powrotem do listy ani do promocji.
 - `gratki/strona.js` to przyciski u góry strony: nowości, gra tygodnia, rekordy, odznaki, pomysły i udostępnianie.
   - **Nowości:** po każdej wielkiej aktualizacji dopisz wpis na początku `NOWE` i zmień datę `NG`. Plan jest taki, że co tydzień jedna gra dostaje wielką aktualizację.
   - **Gra tygodnia** zmienia się w poniedziałek. Wygrywa gra z największą liczbą głosów z poprzedniego tygodnia, a bez głosów następna z `KOL`. Nie zmieniaj kolejności w `ROD`, bo głosy to numery z tej listy.
   - **Odznaki** (`OD`) liczą się z zapisów gier w `Z()`. Zdobyte zostają na zawsze w `gratki-odznaki`. Gdy zmienisz kształt zapisu gry, popraw `Z()`. „Merdacze” liczą rundy, szczeniaki, kości i wywrotki w `ZAP.st`.
   - **Rekordy** pokazują nick z konta tylko wtedy, gdy ktoś sam to włączy. Zakresy i nicki od innych są sprawdzane (`REK`, `nickOk`). Przekaźnik jest publiczny, więc wynik da się podrobić.
   - **Pomysły** to jedyny własny tekst od graczy. Są zaszyfrowane i nie pokazują się na stronie. Czyta je `gratki/pomysly/` po otwarciu tajnego linku z kodem. Kodu nie ma i nie może być w repozytorium.
-- `node gratki/naglowki.mjs` wpisuje do gier opis i obrazek do wyszukiwarki i podglądu linku. Uruchom po każdej podmianie pliku gry. `index.html` „Chowanego na półce” pomija.
+- `node gratki/naglowki.mjs` wpisuje do gier opis i obrazek do wyszukiwarki i podglądu linku oraz robi `sitemap.xml`. Uruchom po każdej podmianie pliku gry i po dodaniu nowej.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
 - `gratki/konto.js` to konta: nick i hasło, bez e-maila. Są nieobowiązkowe, bez nich wszystko działa jak dawniej. W grach ładuje go `licznik.js`, tylko gdy ktoś jest zalogowany.
   - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Hasła nigdy nie wysyłamy, a nick tylko wtedy, gdy ktoś włączy go w rekordach. Hasła nie da się odzyskać.

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mydełka w chowanego</title><!--gratki--><meta name="description" content="Mydełka uciekają ze sklepu, rozwiązują zagadki i chowają się przed Wielkim Mydłem. Darmowa gra w przeglądarce."><link rel="canonical" href="https://peper0.github.io/chowany-na-polce/gratki/mydelka/"><meta property="og:type" content="website"><meta property="og:title" content="Mydełka w chowanego"><meta property="og:description" content="Mydełka uciekają ze sklepu, rozwiązują zagadki i chowają się przed Wielkim Mydłem."><meta property="og:url" content="https://peper0.github.io/chowany-na-polce/gratki/mydelka/"><meta property="og:image" content="https://peper0.github.io/chowany-na-polce/gratki/zdjecia/mydelka.jpg"><meta name="twitter:card" content="summary_large_image"><!--/gratki-->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +151,8 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
   <div id="join"><form id="jf">
     <h2>Którym mydełkiem jesteś?</h2>
     <fieldset id="fl" aria-label="Zapach mydełka"></fieldset>
-    <input id="nm" maxlength="16" autocomplete="nickname" aria-label="Imię" placeholder="Twoje imię" required>
+    <input id="nm" maxlength="16" autocomplete="nickname" aria-label="Imię" placeholder="Imię albo ksywka" aria-describedby="nmz" required>
+    <p id="nmz" role="alert" style="margin:0;color:#b3261e;font-weight:700" hidden></p>
     <button>Graj</button>
     <button type="button" id="celej" class="alt" hidden>🎁 Odbierz dzisiejszy prezent</button>
     <button type="button" id="sklepj" class="alt">Sklep i przebieralnia</button>
@@ -1709,7 +1711,18 @@ function portraits(){ // podgląd postaci do wyboru
 }
 function cards(){const im=portraits(),sel=me.f;$('fl').replaceChildren(...FL.map((f,i)=>{const l=document.createElement('label'),r=document.createElement('input'),g=document.createElement('img');
   r.type='radio';r.name='smak';r.id='smak'+i;r.checked=i===sel;r.onchange=()=>{me.f=i};g.src=im[i];g.alt='';l.style.background=['#7d4a2c','#b8741a','#388da5','#246d86','#8a7d16','#4b8434','#b5651a','#6a55a0'][i];l.append(r,g,f.id);return l}))}
-function join(n){n=String(n).trim().slice(0,16);if(!n)return;me.n=n;joined=true;spec=false;audio();obs=null;$('join').hidden=true;$('nm').blur();try{localStorage.setItem('mydelka-imie',n);localStorage.setItem('mydelka-smak',me.f)}catch(e){}pub({...full(),w:null})}
+// Filtr imion i nazw: oddaje '' gdy wszystko dobrze, a inaczej krótkie wyjaśnienie dla gracza.
+const zlaNazwa=(()=>{const B=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l'),L={0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a',$:'s','!':'i','|':'i','€':'e'},Z=s=>s.replace(/(.)\1+/g,'$1');
+ const W='kurw kurew qrwa skurw chuj huj jeban jebac jebak jebie jebi jebn jebl zjeb ujeb pojeb wyjeb ojeb pierdol pierdal pierdz spierd wpierd pizd cipk cipsk cwel kutas kutafon fiut dziwk dziwko szmata suczk sukinsyn gowno gowni dupek dupsk dupcz zdup debil idiot kretyn imbecyl zjebany pedof pedal ciota pojebus zboczen zboczek seks sex porn penis wagin pochw cyck cycek sperm masturb onanis orgazm burdel prostytut hitler nazis swastyk fuck fuk shit bitch cunt nigg niger niga czarnuch faggot whore slut retard asshole motherf pussy boobs dildo gwalc gwalt samobo zabijsie zabicsie zdechnij wyruchaj ruchac ruchan ruchaj narkot kokain marihuan heroin amfetam'.split(' '),
+ S=new Set('dupa dupy dupe dupo suka suki suko suke cipa cipy cipe cipo nazi anal anus dick cock cum ass rape gay jeb hwd hwdp chwdp jp jpjp kkk wtf stfu kys tit tits sexy zoo69 69 420 88 szmato lesba lesby pedal pedaly fag cpun cpac trawka wodka wodki'.split(' '));
+ const D=/@|https?|www\.|\S\.(pl|com|net|eu|org|io|gg|tv|me)\b/i,P=/\b(ulica|ulicy|ul|adres|szkola|szkole|szkoly|sp ?\d+|klasa ?\d|\d ?klasa|haslo|pesel|telefon|tel|numer|insta|instagram|ig|snap|snapchat|tiktok|discord|dc|whatsapp|messenger|facebook|fb|mail|email|gmail|mieszkam)\b/,N=/[^aeiouyąęós]sk[iaą]$|(?:[iyea]c|dz)k[iaą]$|wicz(?:owa|ówna)?$|(?:ar|szcz|aw|ow|al)czyk$/i;
+ return s=>{s=String(s??'').trim();if(!s)return'Najpierw coś wpisz.';if(/[\p{Cc}\p{Cf}\p{Co}\p{Zl}\p{Zp}]/u.test(s.replace(/\u200d|\ufe0f/g,'')))return'Tu są dziwne znaki. Wpisz coś innego.';
+  const b=B(s),le=b.replace(/[013457@$!|€]/g,c=>L[c]),slo=x=>x.split(/[^a-z0-9]+/).filter(Boolean),zb=x=>x.replace(/[^a-z]/g,'');
+  for(const x of[zb(b),zb(le),Z(zb(b)),Z(zb(le))])if(W.some(w=>x.includes(w)||x.includes(Z(w))&&Z(w).length>3)||S.has(x))return'Bez brzydkich słów. Wpisz coś innego.';
+  for(const x of[...slo(b),...slo(le),...slo(Z(b)),...slo(Z(le))])if(S.has(x))return'Bez brzydkich słów. Wpisz coś innego.';
+  if(D.test(s)||P.test(b)||(s.match(/\d/g)||[]).length>4)return'Bez adresów, telefonów, szkół i kont. To widzą obcy ludzie.';
+  if(s.split(/\s+/).some(w=>w.length>5&&N.test(w)))return'To wygląda na nazwisko. Wpisz samo imię albo ksywkę.';return''}})();
+function join(n){n=String(n).trim().slice(0,16);const zl=zlaNazwa(n);$('nmz').textContent=zl;$('nmz').hidden=!zl;if(zl){$('join').hidden=false;$('nm').focus();return}me.n=n;joined=true;spec=false;audio();obs=null;$('join').hidden=true;$('nm').blur();try{localStorage.setItem('mydelka-imie',n);localStorage.setItem('mydelka-smak',me.f)}catch(e){}pub({...full(),w:null})}
 $('patrz').onclick=()=>{audio();spec=true;$('join').hidden=true;pub(watch())};
 $('wejdz').onclick=()=>{spec=false;$('obs').hidden=true;$('join').hidden=false;pub({w:null})};
 $('poprz').onclick=()=>next(-1);$('nast').onclick=()=>next(1);
@@ -1767,7 +1780,7 @@ function publicRoom(){
     c.on('message',(topic,data)=>{let k=topic.slice(base.length);const isM=k.endsWith('/m');if(isM)k=k.slice(0,-2);if(k===id)echo=performance.now();if(k===id||!/^[0-9a-f]{16}$/.test(k)||data.length>8192)return;
       if(isM){const o=others.get(k);if(o){o.m=data.toString();o.p.m=o.m}return}
       if(!data.length){others.delete(k);return}if(!others.has(k)&&others.size>=40)return;
-      try{const p=JSON.parse(data.toString());if(p&&typeof p==='object'&&!Array.isArray(p)){const o=others.get(k);delete p.m;if(o&&o.m)p.m=o.m;others.set(k,{p,m:o&&o.m,t:performance.now()})}}catch(e){}});
+      try{const p=JSON.parse(data.toString());if(p&&typeof p==='object'&&!Array.isArray(p)){const o=others.get(k);delete p.m;if('n'in p)p.n=typeof p.n==='string'?o&&o.n0===p.n?o.n1:zlaNazwa(p.n)?'Gracz':p.n.slice(0,16):'';const n0=JSON.parse(data.toString()).n;if(o&&o.m)p.m=o.m;others.set(k,{p,n0,n1:p.n,m:o&&o.m,t:performance.now()})}}catch(e){}});
   };
   document.head.append(lib);
 }
