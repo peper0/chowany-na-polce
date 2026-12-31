@@ -8,7 +8,7 @@ import path from 'node:path';
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const kodGry = () => {
-  const s = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const s = fs.readFileSync(path.join(ROOT, process.env.GRA || 'index.html'), 'utf8');
   return {s, js: s.slice(s.indexOf('<script>\n{') + 8, s.lastIndexOf('</script>'))};
 };
 

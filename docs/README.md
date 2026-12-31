@@ -18,7 +18,7 @@ Katalog `epidemia-kupy/` zawiera osobną grę „Epidemia Kupy”: https://peper
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki sześciu gier: `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki siedmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Chowany na półce” i „Epidemia Kupy” zostają pod swoimi adresami, a strona tylko do nich prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
@@ -27,6 +27,8 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
 - `licznik.js` dokłada też w każdej grze krzyżyk w prawym górnym rogu, który wraca do listy gier. Przyciski gry, które stoją w tym miejscu, przesuwa styl z listy `OB`. Nowa gra z przyciskami u góry po prawej potrzebuje tam wpisu. Pliki na komputer nie ładują `licznik.js`, więc krzyżyka nie mają.
 - `gratki/goldenki/` to gra „Merdacze” (dawniej „Goldenki”). Katalog, `data-gra` i klucz zapisu zostają po staremu, żeby działały stare linki, oceny i zapisy. `rasy.js` trzyma modele dziewięciu ras, golden jest w `pies.js`. Kilka osób na komputerze ma podzielony ekran i nikt nikogo nie przyciąga, na telefonie jest jeden wspólny obraz.
+- `gratki/mydelka/` to „Mydełka w chowanego”: ta sama zabawa co „Chowany na półce”, ale z własnymi postaciami, opakowaniami, obrazkami i nazwami, bez niczego z prawdziwej marki. **Nie przenoś tam nic z logo, kształtem butelki, nazwami ani opakowaniami marki.** Plik powstaje skryptem z głównego `index.html`, a skrypt i obrazki są poza repozytorium. Ma własne zapisy `mydelka-*` i własne pokoje. Przy pierwszym wejściu przepisuje postęp z „Chowanego na półce”. Testy: `GRA=gratki/mydelka/index.html node tests/boty.mjs` i tak samo pozostałe.
+- „Chowany na półce” zostaje na stronie, ale nie bierze udziału w grze tygodnia ani w głosowaniu.
 - `gratki/strona.js` to przyciski u góry strony: nowości, gra tygodnia, rekordy, odznaki, pomysły i udostępnianie.
   - **Nowości:** po każdej wielkiej aktualizacji dopisz wpis na początku `NOWE` i zmień datę `NG`. Plan jest taki, że co tydzień jedna gra dostaje wielką aktualizację.
   - **Gra tygodnia** zmienia się w poniedziałek. Wygrywa gra z największą liczbą głosów z poprzedniego tygodnia, a bez głosów następna z `KOL`. Nie zmieniaj kolejności w `ROD`, bo głosy to numery z tej listy.
