@@ -78,6 +78,7 @@ button{background:var(--acc);color:#fff;font-weight:700;border:0;cursor:pointer}
 @media(hover:hover) and (pointer:fine){#cicho{display:none}}
 #obs span{min-width:120px;text-align:center;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #obs button{width:auto;min-width:48px;flex:none}#obs #wejdz{font-size:16px}
+#nowap:not([hidden]){display:grid}
 button.alt{background:transparent;color:var(--ink);border:2px solid var(--acc)}
 footer{font-size:13px;padding:5px 16px;text-align:center}
 .kom.jeden{grid-template-columns:minmax(0,1fr);width:min(100%,520px,max(230px,calc((100dvh - 390px)*1.33)));margin:0 auto}.kom.jeden li{rotate:0deg}
@@ -157,6 +158,8 @@ footer{font-size:13px;padding:5px 16px;text-align:center}
     <button type="button" id="celej" class="alt" hidden>🎁 Odbierz dzisiejszy prezent</button>
     <button type="button" id="sklepj" class="alt">Sklep i przebieralnia</button>
     <button type="button" id="patrz" class="alt">Tylko oglądaj</button>
+    <button type="button" id="nowag" class="alt" hidden>Nowa gra</button>
+    <div id="nowap" hidden style="gap:10px"><p>Zacząć całkiem od nowa? Znikną monety, zakupy, poziom i opowieść. Tego nie da się cofnąć.</p><button type="button" id="nowan">Nie, wróć</button><button type="button" id="nowat" class="alt">Tak, nowa gra</button></div>
     <p>To pokój ucieczek! Na planszy są trzy kłódki 🔐. Przy każdej wpisz odpowiedź na zagadkę, a dostaniesz cyfrę kodu do drzwi 🚪. Dobre odpowiedzi prowadzą do dobrego zakończenia 🥳, złe do złego 😱, a gdy jest prawie po równo, wychodzi takie sobie 😐. Uważaj na Wielkie Mleczko: kogo złapie dwa razy, ten lata jako duszek i może wrócić do gry.</p>
   </form></div>
   <div id="wst" hidden><div id="wste"></div><b id="wstt"></b></div>
@@ -1649,6 +1652,8 @@ function opowiesc(g,ago){
 const MORAL='Czasem ten, kto wygląda groźnie, jest po prostu samotny. Nikt nie powinien zostać zapomniany.';let ksiegaT=-1;
 const zamknij=()=>{if(ksiega)ksiega=false;else{const g=G||best;if(g)opZam=g.seed}};
 $('ksiega').onclick=()=>{sklepOtworz(false);if(celeOn)celeOtworz(false);ksiega=!ksiega;$('ksiega').blur()};$('opz').onclick=()=>{zamknij();$('opz').blur()};
+// nowa gra: kasuje postęp na tym urządzeniu; imię, postać i dźwięk zostają
+$('nowag').hidden=!(moje||zag||fin3||skl.x||skl.dn||skl.k.length||skl.m!==50||wers.some(q=>q>=0));$('nowag').onclick=()=>{$('nowag').hidden=true;$('nowap').hidden=false;$('nowan').focus();$('nowap').scrollIntoView({block:'nearest'})};$('nowan').onclick=()=>{$('nowap').hidden=true;$('nowag').hidden=false};$('nowat').onclick=()=>{try{for(const k of['chowany-sklep','chowany-opowiesc','chowany-zagadki','chowany-final','chowany-wersje'])localStorage.removeItem(k);Storage.prototype.setItem=()=>{}}catch(e){}location.reload()};
 $('odnowa').onclick=()=>{zapisz(0);ksiega=false;if(joined)pub({ws:0})};
 $('kpom').onclick=()=>{$('kpom').blur();if(kinoLok){kinoLok=null;return}const g=G||best;if(g){pominK=g.seed+'k';pub({sk:pominK})}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&kinoLok){kinoLok=null;return}if(e.key==='Escape'&&!$('opow').hidden)zamknij()});

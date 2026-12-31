@@ -9,6 +9,8 @@ $('bGraj').onclick=()=>{dzwON();zapisz();$('menu').hidden=true;OKNO=null;POD.g?.
 $('bRaz').onclick=()=>pokaz('razem');$('bMen').onclick=()=>location.reload();const rysPau=()=>{$('pauT').textContent=WSP?'Gra czeka na wszystkich.':'Potwory nie robią sobie przerwy, gdy gracie razem.'};
 $('bPost').onclick=()=>pokaz('wPost');$('bZnaj').onclick=()=>pokaz('znaj');$('bOpc').onclick=$('bOpc2').onclick=()=>pokaz('opcje');$('bPom').onclick=()=>pokaz('pomoc');$('bAtlas').onclick=()=>pokaz('atlas');$('bAtl2').onclick=()=>pokaz('atlas');$('bPauza').onclick=()=>pokaz('pauza');$('bAkcja').onclick=()=>dziala();
 $('bWyj').onclick=()=>{$('pauza').hidden=true;OKNO=null;STOS.length=0;czern(1,.4);setTimeout(()=>{FI?.kon();FI=null;naDworzec()},450)};$('bGry').onclick=()=>{location.href='../'};$('bJesz').onclick=()=>{$('koniec').hidden=true;OKNO=null;naDworzec();blokuj()};
+// nowa gra: zostają tylko postacie, kod znajomych i ustawienia
+$('bNowa').hidden=!(ZAP.od||ZAP.dw||[ZAP.at,ZAP.ob,ZAP.kr].some(q=>Object.keys(q||{}).length));$('bNowa').onclick=()=>pokaz('nowaG');$('bNowaT').onclick=()=>{for(const k in ZAP)if(!['o','w','ku','kl','ks','gw','kod'].includes(k))delete ZAP[k];Object.assign(ZAP,{at:{},kr:{},od:0});zapisz();location.reload()};
 $('bPomin').onclick=()=>{if(FI&&!FI.sk){FI.sk=1;koniecFilmu();blokuj()}};
 // ---- postać ----
 const prz=(e,t,w,f)=>{const b=document.createElement('button');if(typeof t==='string')b.textContent=t;else b.append(...t);if(w)b.className='wyb';b.onclick=()=>{DZW.klik();f()};e.append(b);return b};
