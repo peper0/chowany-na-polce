@@ -25,6 +25,7 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
 - Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach też.
+- Nazwa „gratki” to połączenie słów „gra” i „Natka”. Autor chce, żeby ta historia była na dole strony.
 - Na dole strony jest rozwijane „Dla rodziców”. Gdy zmieni się to, co strona zapisuje albo wysyła, popraw ten tekst.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
@@ -32,11 +33,11 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - `gratki/goldenki/` to gra „Merdacze” (dawniej „Goldenki”). Katalog, `data-gra` i klucz zapisu zostają po staremu, żeby działały stare linki, oceny i zapisy. `rasy.js` trzyma modele dziewięciu ras, golden jest w `pies.js`. Kilka osób na komputerze ma podzielony ekran i nikt nikogo nie przyciąga, na telefonie jest jeden wspólny obraz.
 - `gratki/mydelka/` to „Mydełka w chowanego”: ta sama zabawa co „Chowany na półce”, ale z własnymi postaciami, opakowaniami, obrazkami i nazwami, bez niczego z prawdziwej marki. **Nie przenoś tam nic z logo, kształtem butelki, nazwami ani opakowaniami marki.** Plik powstaje skryptem z głównego `index.html`, a skrypt i obrazki są poza repozytorium. Ma własne zapisy `mydelka-*` i własne pokoje. Przy pierwszym wejściu przepisuje postęp z „Chowanego na półce”. Testy: `GRA=gratki/mydelka/index.html node tests/boty.mjs` i tak samo pozostałe.
 - „Chowanego na półce” nie ma na liście gier i ma `noindex`, żeby nie pokazywał się w wyszukiwarce. **Nie usuwaj samej gry**, autor gra w nią ze swojego linku. Nie dodawaj jej z powrotem do listy ani do promocji.
-- `gratki/strona.js` to przyciski u góry strony: nowości, gra tygodnia, rekordy, odznaki, pomysły i udostępnianie.
+- `gratki/strona.js` to przyciski u góry strony: rankingi, nowości, gra tygodnia, odznaki, pomysły i udostępnianie.
   - **Nowości:** po każdej wielkiej aktualizacji dopisz wpis na początku `NOWE` i zmień datę `NG`. Plan jest taki, że co tydzień jedna gra dostaje wielką aktualizację.
   - **Gra tygodnia** zmienia się w poniedziałek. Wygrywa gra z największą liczbą głosów z poprzedniego tygodnia, a bez głosów następna z `KOL`. Nie zmieniaj kolejności w `ROD`, bo głosy to numery z tej listy.
   - **Odznaki** (`OD`) liczą się z zapisów gier w `Z()`. Zdobyte zostają na zawsze w `gratki-odznaki`. Gdy zmienisz kształt zapisu gry, popraw `Z()`. „Merdacze” liczą rundy, szczeniaki, kości i wywrotki w `ZAP.st`.
-  - **Rekordy** pokazują nick z konta tylko wtedy, gdy ktoś sam to włączy. Zakresy i nicki od innych są sprawdzane (`REK`, `nickOk`). Przekaźnik jest publiczny, więc wynik da się podrobić.
+  - **Rankingi** (`REK`, okno `reko`) mają dla każdej gry listę 10 miejsc. Nowa gra potrzebuje wpisu w `REK` i pola w `Z()`. Ostatnia wartość 1 znaczy, że lepszy jest mniejszy wynik, np. czas. Rankingi pokazują nick z konta tylko wtedy, gdy ktoś sam to włączy. Zakresy i nicki od innych są sprawdzane (`REK`, `nickOk`). Przekaźnik jest publiczny, więc wynik da się podrobić.
   - **Pomysły** to jedyny własny tekst od graczy. Są zaszyfrowane i nie pokazują się na stronie. Czyta je `gratki/pomysly/` po otwarciu tajnego linku z kodem. Kodu nie ma i nie może być w repozytorium.
 - `node gratki/naglowki.mjs` wpisuje do gier opis i obrazek do wyszukiwarki i podglądu linku oraz robi `sitemap.xml`. Uruchom po każdej podmianie pliku gry i po dodaniu nowej.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
@@ -45,4 +46,6 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
   - Serwery są darmowe i mogą zgubić zapisy. Dlatego kopia jest zawsze na urządzeniu i zalogowana przeglądarka sama wysyła brakujące zapisy ponownie.
   - Nowa gra albo nowy klucz w `localStorage` wymaga wpisu w `GRY`. Nie zmieniaj liczby powtórzeń PBKDF2, soli ani nazw tematów, bo stare konta przestaną działać.
 - `gratki/ostatni-peron/` („The Last Platform”) łączy graczy przez `broker.emqx.io`, tematy od `ostatni-peron-9d27c4/v1/`. Osobny dworzec to pokój z czterocyfrowym kodem, a każdy odjazd pociągu ma własny pokój. Idą tylko liczby: pozycja, wygląd, numery ksywki z listy i stan stacji. Potwory liczy jedna przeglądarka. W testach ustaw `window.PERON_WS`.
+  - `12-razem.js` to granie w 2–6 osób na jednym ekranie: klawiatura (WASD z myszą i strzałki), pady i dwie osoby dotykiem. Świat i potwory liczą się raz, a kamera, latarka, rzeczy i napisy są osobne. `zGr(J, …)` przełącza grę na gracza `J`, więc wszystko, co dotyczy jednej osoby, trzymaj w `ja`, a nie w zmiennej wspólnej. `tost` poza `zGr` pokazuje się wszystkim. Ten tryb nie łączy się z internetem.
+  - Najkrótszy czas podróży jest w `ZAP.cz` (sekundy) i trafia do rankingu.
 - Do testów służą `window.GRATKI_KONTO_WS` (lista serwerów kont), `window.GRATKI_WS` (inny serwer) i `window.GRATKI_T` (osobny temat).

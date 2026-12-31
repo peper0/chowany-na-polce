@@ -1,5 +1,5 @@
 // ==== The Last Platform – silnik: obraz, światło zapisane w siatce, materiały, sklejanie brył ====
-const {sin,cos,PI,abs,min,max,hypot,floor,ceil,round,random,exp,sqrt,atan2,pow,sign}=Math,T=THREE,TAU=PI*2,$=i=>document.getElementById(i);
+const {sin,cos,PI,abs,min,max,hypot,floor,ceil,round,random,exp,sqrt,atan2,pow,sign}=Math,T=THREE,TAU=PI*2,$=i=>HUDG?.[i]||document.getElementById(i);let HUDG=null;// HUDG: napisy gracza, dla którego teraz liczymy (podzielony ekran)
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,k)=>a+(b-a)*k,gl=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),K=c=>new T.Color(c),kat=a=>atan2(sin(a),cos(a)),los=a=>a[floor(random()*a.length)];
 const HT=Float32Array.from({length:65536},(_,i)=>{const s=sin(i*127.1+1.7)*43758.5453;return s-floor(s)}),hs=(i,j=0)=>HT[((i&255)<<8)|(j&255)];
 const vn=(x,y)=>{const i=floor(x),j=floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return lp(lp(hs(i,j),hs(i+1,j),u),lp(hs(i,j+1),hs(i+1,j+1),u),v)},fbm=(x,y,n=4)=>{let s=0,a=.5,t=0;for(let i=0;i<n;i++){s+=a*vn(x,y);t+=a;a*=.5;x=x*2.03+5.1;y=y*2.03+1.7}return s/t};
