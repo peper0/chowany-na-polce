@@ -26,6 +26,8 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
 - Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach też.
 - Nazwa „gratki” to połączenie słów „gra” i „Natka”. Autor chce, żeby ta historia była na dole strony.
+- **Oznaczenia przy nicku** („Właściciel”, „Pomysł na Merdacze”) są w `gratki/konto.js` (`WLA`, `MERD`) i widać je przy koncie i w rankingach. To ozdoba, a nie zabezpieczenie: serwer jest publiczny, więc od nich nie może zależeć nic tajnego.
+- **Ile osób grało łącznie:** każda przeglądarka zostawia trwałą wiadomość `bylo/<gra>/<gratki-numer>`. Strona wysyła ją ponownie dla gier, które mają zapis. Sumę przy grach pokazuje `strona.js` tylko właścicielowi.
 - Na dole strony jest rozwijane „Dla rodziców”. Gdy zmieni się to, co strona zapisuje albo wysyła, popraw ten tekst.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
