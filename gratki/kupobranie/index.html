@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kupobranie</title><!--gratki--><meta name="description" content="Łap spadające kupy do sedesu i spłukuj, zanim zasmrodzą cały świat! Darmowa gra w przeglądarce."><link rel="canonical" href="https://peper0.github.io/chowany-na-polce/gratki/kupobranie/"><meta property="og:type" content="website"><meta property="og:title" content="Kupobranie"><meta property="og:description" content="Łap spadające kupy do sedesu i spłukuj, zanim zasmrodzą cały świat!"><meta property="og:url" content="https://peper0.github.io/chowany-na-polce/gratki/kupobranie/"><meta property="og:image" content="https://peper0.github.io/chowany-na-polce/gratki/zdjecia/kupobranie.jpg"><meta name="twitter:card" content="summary_large_image"><!--/gratki-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--b:#4a2412;--z:#ffd23e;--n:#19a7c9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#7fd6e8;color:var(--b);font:600 18px/1.35 'Baloo 2','Trebuchet MS',sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:800 20px/1.1 'Baloo 2','Trebuchet MS',sans-serif;color:var(--b);background:#fff;border:4px solid var(--b);border-radius:18px;min-height:52px;padding:8px 20px;cursor:pointer;box-shadow:0 5px 0 var(--b);touch-action:manipulation}
+button:active{translate:0 4px;box-shadow:0 1px 0 var(--b)}
+button.gl{background:var(--z)}:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#hud{position:fixed;top:0;left:0;right:0;padding:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud>div{background:#fff;border:4px solid var(--b);border-radius:16px;padding:3px 12px;font-weight:800;white-space:nowrap}
+#hud .s{flex:1;max-width:300px;margin-left:auto}
+#hud i{display:block;height:9px;border-radius:9px;background:#e8dccb;overflow:hidden;margin:0 0 4px}#hud i b{display:block;height:100%;background:#7cae2d;width:0}
+#hud button{pointer-events:auto;min-height:48px;padding:4px 12px;font-size:16px}
+#spl{position:fixed;right:16px;bottom:18px;background:var(--n);color:#fff;font-size:22px;min-height:68px}
+#spl.pe{background:#e5322d}
+#o{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:#4a241266}
+#o>div{width:min(480px,100%);background:#fff6e2;border:5px solid var(--b);border-radius:30px;padding:22px;text-align:center;box-shadow:0 9px 0 var(--b)}
+h1,h2{font-weight:800;line-height:1.02;margin:0 0 8px}h1{font-size:clamp(42px,12vw,62px)}h2{font-size:36px}p{margin:0 0 12px}
+#o canvas{position:static;width:150px;height:130px;margin:0 auto;display:block}
+ul{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:7px}li{background:#ffe8b0;border-radius:12px;padding:6px 12px}
+#o button{width:100%}
+@media(max-width:560px){#hud{flex-wrap:wrap}#hud .s{order:9;flex:1 0 100%;max-width:none;margin:0}#hud button{margin-left:auto}}
+@media(max-height:480px){#o{padding:6px}#o>div{width:min(660px,calc(100% - 130px));padding:10px 18px;border-radius:22px}#o canvas{display:none}h1{font-size:36px;margin:0}h2{font-size:28px}p{margin:0 0 6px}ul{grid-template-columns:1fr 1fr;margin:0 0 9px;gap:6px}li{font-size:15px;line-height:1.25;padding:4px 10px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Pole gry: sedes na dole łapie spadające kupy"></canvas>
+<div id="hud" hidden><div id="pk">0</div><div id="po"></div><div class="s">Smród<i><b id="sm"></b></i></div><button id="dz">Cisza</button></div>
+<button id="spl" hidden>Spłucz!</button>
+<div id="o"></div>
+<script>
+{
+const $=i=>document.getElementById(i),C=$('c'),X=C.getContext('2d'),B='#4a2412',H=700,TAU=Math.PI*2;let W=1000,sk=1,OY=0; // OY: dodatkowe niebo nad polem gry na wąskich ekranach
+const los=(a,b)=>a+Math.random()*(b-a),wyb=a=>a[Math.random()*a.length|0];
+let rek=0,cicho=false;try{rek=+localStorage.getItem('kupobranie-rekord')||0}catch{}
+function rozm(){const d=Math.min(devicePixelRatio||1,2);C.width=innerWidth*d;C.height=innerHeight*d;sk=Math.min(C.height/H,C.width/480);W=C.width/sk;OY=C.height/sk-H}addEventListener('resize',rozm);rozm();
+// dźwięki
+let ac;const start=()=>{try{ac??=new AudioContext();ac.resume()}catch{}};
+function ton(a,b,t,v=.15,typ='sine',op=0){if(!ac||cicho)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+op;o.type=typ;o.frequency.setValueAtTime(a,s);o.frequency.exponentialRampToValueAtTime(b,s+t);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)}
+const plum=()=>ton(260+Math.random()*120,620,.13,.2),pierd=()=>{const f=los(70,130);for(let i=0;i<7;i++)ton(f*los(.8,1.3),f*.7,.07,.13,'sawtooth',i*.05)},woda=()=>{for(let i=0;i<16;i++)ton(los(300,900),los(120,300),.16,.07,'triangle',i*.05)};
+// rysowanie
+const ell=(x,y,a,b,f,s=B,w=5)=>{X.beginPath();X.ellipse(x,y,a,b,0,0,TAU);X.fillStyle=f;X.fill();if(s){X.strokeStyle=s;X.lineWidth=w;X.stroke()}};
+const sc=(d,f,s=B,w=5)=>{const p=new Path2D(d);if(f){X.fillStyle=f;X.fill(p)}if(s){X.strokeStyle=s;X.lineWidth=w;X.lineJoin=X.lineCap='round';X.stroke(p)}};
+const KUPA='M-40 34C-58 34-58 6-38 4-44-14-28-22-20-22-24-40-6-42 4-56 14-46 22-36 18-24 34-22 40-10 34 4 56 6 58 34 40 34z';
+function kupa(k='#8b4a22',m=0){sc(KUPA,k);sc('M-34 6Q0 20 34 4M-18-21Q2-10 18-23',null,'#0003',5);sc('M-40 14q2-5 7-5M-24-10q2-5 6-6',null,'#fff8',5);
+ ell(-14,4,10,12,'#fff',B,3);ell(14,4,10,12,'#fff',B,3);ell(-12+m*3,6,4.5,5.5,B,null);ell(16+m*3,6,4.5,5.5,B,null);sc('M-12 21Q0 32 12 21z','#c8324a',B,3)}
+const RYS={
+ kupa:()=>kupa(),mala:()=>{X.scale(.68,.68);kupa('#a8622f')},duza:()=>{X.scale(1.5,1.5);kupa('#6b3517')},zlota(){kupa('#ffc928');sc('M34-46l4 10 10 4-10 4-4 10-4-10-10-4 10-4z','#fff',null)},
+ tecza(){const g=X.createLinearGradient(-45,-50,45,35);['#ff5a6e','#ffb02e','#ffe94a','#5fd068','#4aa8ff','#b06bff'].forEach((c,i)=>g.addColorStop(i/5,c));kupa(g)},
+ papier(){sc('M-26-26H26V24H-26z','#fff');sc('M10-22H40V40l-8-7-8 7-7-7-7 7z','#f3f3f3');ell(-26,0,13,26,'#fff');ell(-26,0,5,10,'#c99a66')},
+ kaczka(){sc('M-44 8C-20 14-14-4-16-14-20-46 24-50 24-18 24-6 40-2 42 12 42 34-38 42-44 8z','#ffd92e');sc('M22-24l22 5-20 9z','#ff8a1f',B,4);ell(8,-24,4.5,5.5,B,null);sc('M-8 12q16 14 30 0',null,'#d59b10',5)},
+ telefon(){X.rotate(.25);sc('M-22-40H22Q26-40 26-36V36Q26 40 22 40H-22Q-26 40-26 36V-36Q-26-40-22-40z','#3b3f58');sc('M-18-30H18V26H-18z','#7fe3ff',B,3);sc('M-8-6h.1M8-6h.1M-8 10q8-8 16 0',null,B,5)},
+ skarpeta(){sc('M-18-42H16V2Q42 6 42 22 40 36 20 34-22 34-18 8z','#e5487c');sc('M-18-30H16M-17-12H16',null,'#fff',8);sc('M30 14l9 10M39 14l-9 10',null,B,4)}};
+const PK={kupa:1,mala:1,duza:3,zlota:5,tecza:2};
+// sedes ma tył (zbiornik, klapka, woda) i przód muszli. Między nimi rysują się spadające rzeczy, więc widać je cały czas, aż wpadną do środka
+const MUSZLA='M-78-10C-78 46-40 56 0 56S78 46 78-10z',PRZOD=new Path2D('M-95-10H-64A64 14 0 0 0 64-10H95V75H-95z');
+function przod(x,y,s){X.save();X.translate(x,y);X.rotate(s.pr||0);X.save();X.clip(PRZOD);sc(MUSZLA.slice(0,-1),'#fff');ell(0,-12,82,22,'#fff');X.restore();X.beginPath();X.ellipse(0,-10,64,14,0,0,Math.PI);X.strokeStyle=B;X.lineWidth=4;X.stroke();
+ ell(-22,26,8,10,B,null);ell(22,26,8,10,B,null);ell(-20,23,3,3,'#fff',null);ell(24,23,3,3,'#fff',null);sc(s.zat>0?'M-12 45q12-9 24 0':'M-13 38q13 13 26 0',null,B,5);X.restore()}
+function sedes(x,y,s){X.save();X.translate(x,y);X.rotate(s.pr||0);
+ sc('M-56-118H56Q64-118 62-108L56-28H-56L-62-108Q-64-118-56-118z','#fff');sc('M-66-128H66V-110H-66z','#eaf6fa');ell(38,-82,9,9,'#ffd23e',B,4);
+ sc('M-44 42L-36 84H36L44 42z','#e3f0f5');sc(MUSZLA,'#fff');
+ ell(0,-12,82,22,'#fff');ell(0,-10,64,14,'#58c8ea',B,4);
+ const n=Math.min(8,Math.ceil(s.n/MAX*8));for(let i=0;i<n;i++){X.save();X.translate((i%4-1.5)*27+(i>3?12:0),-14-(i>3?17:0));X.scale(.42,.42);kupa(i%3?'#8b4a22':'#a8622f');X.restore()}
+ X.restore()}
+const chm=(x,y,s,c='#fff')=>{for(const[a,b,r]of[[-38,6,24],[0,-8,34],[38,6,26],[0,14,30]]){ell(x+a*s,y+b*s,r*s,r*s*.8,c,null)}};
+const drz=(x,y,s)=>{X.save();X.translate(x,y);X.scale(s,s);sc('M-14 0L-9-90H9L14 0z','#a4683a');for(const[a,b,r]of[[-42,-110,44],[42,-110,44],[0,-158,54]])ell(a,b,r,r,'#4fae45');X.restore()};
+const T0=['Łazienka','Park','Zoo','Kosmos'];
+function tlo(n,t){const p=560,g=(a,b)=>{const q=X.createLinearGradient(0,0,0,p);q.addColorStop(0,a);q.addColorStop(1,b);X.fillStyle=q;X.fillRect(0,-OY,W,p+OY)};
+ if(n===0){g('#8fdff0','#c8f3f5');X.strokeStyle='#ffffff99';X.lineWidth=4;X.beginPath();for(let x=0;x<W;x+=70){X.moveTo(x,-OY);X.lineTo(x,p)}for(let y=-Math.floor(OY/70)*70;y<p;y+=70){X.moveTo(0,y);X.lineTo(W,y)}X.stroke();
+  X.save();X.translate(W*.24,250);sc('M-85-95H85V95H-85z','#d9f7ff',B,9);sc('M-55 40L30-70M-15 65L60-30',null,'#fff',11);X.restore();
+  X.save();X.translate(W*.8,p);sc('M-150-120H150Q150 0 90 0H-90Q-150 0-150-120z','#ff9db8');sc('M-165-136H165V-112H-165z','#fff');for(const[a,b,r]of[[-90,-146,26],[-50,-158,34],[0,-150,30],[46,-162,34],[92,-146,24]])ell(a,b,r,r,'#fff',B,4);X.restore();
+  X.fillStyle='#ffb35c';X.fillRect(0,p,W,H);X.fillStyle='#ff9b3d';for(let i=0;i*110<W;i+=2)X.fillRect(i*110,p,110,H)}
+ if(n===1){g('#6fc8f5','#d8f3ff');ell(W*.86,130,52,52,'#ffe04a',null);chm((W*.2+t*12)%(W+200)-100,130,1.3);chm((W*.65+t*8)%(W+200)-100,215,1);ell(W*.3,p+90,W*.5,190,'#9bdc74',null);ell(W*.85,p+80,W*.4,160,'#86cf62',null);drz(W*.12,p+8,1.25);drz(W*.9,p+8,1);X.fillStyle='#6cbb48';X.fillRect(0,p,W,H);X.save();X.translate(W*.62,p);sc('M-90-55H90V-38H-90zM-90-90H90V-73H-90zM-70-90V8M70-90V8','#c47a3c');X.restore()}
+ if(n===2){g('#ffc46b','#ffecb8');ell(W*.5,170,75,75,'#fff2a8',null);ell(W*.2,p+60,W*.35,130,'#e6a84a',null);X.save();X.translate(W*.76,p+4);sc('M-95 0V-120Q-90-190 0-190 70-190 78-120V0H40V-55H-50V0z','#9fb0c6');ell(80,-165,56,52,'#9fb0c6');ell(48,-165,30,42,'#c0ccdc');sc('M118-150q46 30 20 118',null,B,30);sc('M118-150q46 30 20 118',null,'#9fb0c6',20);ell(98,-175,5,7,B,null);X.restore();
+  X.save();X.translate(W*.16,p+4);sc('M-50 0V-90H30V-250Q30-275 55-275H88V-252H62V-60 0H44V-45H-32V0z','#ffcf4a');for(const[a,b]of[[-25,-70],[8,-62],[45,-120],[45,-170],[46,-215]])ell(a,b,9,8,'#c9762a',null);ell(72,-264,4,5,B,null);X.restore();X.fillStyle='#d99238';X.fillRect(0,p,W,H);X.strokeStyle=B;X.lineWidth=7;X.beginPath();for(let x=20;x<W;x+=58){X.moveTo(x,p-50);X.lineTo(x,p+4)}X.moveTo(0,p-38);X.lineTo(W,p-38);X.stroke()}
+ if(n===3){g('#1c1250','#6a2f9c');for(let i=0;i<60;i++)ell((i*197)%W,(i*83)%(p+OY)-OY,1.5+i%3,1.5+i%3,i%7?'#fff':'#ffe04a',null);ell(W*.8,150,72,72,'#ff8a4a');X.save();X.translate(W*.8,150);X.rotate(-.3);X.beginPath();X.ellipse(0,0,120,24,0,.1,Math.PI-.1);X.strokeStyle='#ffd23e';X.lineWidth=12;X.stroke();X.restore();ell(W*.16,240,46,46,'#5fd3c4');ell(W*.15,230,10,8,'#3ba899',null);X.fillStyle='#c9c4dc';X.fillRect(0,p,W,H);for(let i=0;i*150<W;i++)ell(i*150+60,p+40+(i%2)*40,38,11,'#a9a2c4',null)}
+ X.fillStyle=B;X.fillRect(0,p-3,W,6)}
+// gra
+const MAX=12;let S=null;
+const nowa=()=>({x:W/2,cel:W/2,n:0,pkt:0,sm:0,poz:0,zeb:0,t:0,nast:.6,zat:0,spl:0,rz:[],cz:[],tx:[],pr:0,klaw:0,graj:true});
+const celP=()=>12+S.poz*6,napis=(x,y,t,c='#fff')=>S.tx.push({x,y,t,c,z:1.2});
+const rozbryzg=(x,y,c,n=12)=>{for(let i=0;i<n;i++)S.cz.push({x,y,vx:los(-230,230),vy:los(-420,-80),r:los(4,11),c,z:los(.4,.9)})};
+function rzut(){const r=Math.random(),l=S.poz;let k=r<.055?'papier':r<.09?'zlota':r<.12?'tecza':r<.12+Math.min(.3,.13+l*.025)?wyb(['kaczka','telefon','skarpeta']):wyb(['kupa','kupa','kupa','mala','duza']);
+ S.rz.push({k,x:los(60,W-60),y:-60-OY,v:los(150,200)+Math.min(230,l*24)+(k==='mala'?70:0),o:los(-.3,.3),vo:los(-1.4,1.4),f:los(0,6),a:l%4===3?70:l%4===1?25:0})}
+function splucz(){if(!S?.graj||S.spl>0||S.zat>0||!S.n)return;const p=S.n*S.n*5;S.pkt+=p;S.zeb+=S.n;napis(S.x,430,(S.n>=MAX-2?'Mega spłuczka! ':'Chlup! ')+'+'+p,'#ffe04a');rozbryzg(S.x,520,'#58c8ea',26);S.n=0;S.spl=.75;woda();
+ if(S.zeb>=celP()){S.zeb=0;S.poz++;S.rz=[];S.sm=Math.max(0,S.sm-30);S.nast=1.6;napis(W/2,270,`Poziom ${S.poz+1}: ${T0[S.poz%4]}!`,'#fff')}}
+function krok(d){S.t+=d;if(S.klaw)S.cel=S.x+S.klaw*900*d;S.cel=Math.max(70,Math.min(W-70,S.cel));const dx=(S.cel-S.x)*Math.min(1,d*16);S.x+=dx;S.pr=Math.max(-.2,Math.min(.2,dx*.008));S.zat-=d;S.spl-=d;S.nast-=d;
+ if(S.nast<=0){rzut();S.nast=Math.max(.36,1.05-S.poz*.09)*los(.75,1.25)}
+ for(const r of S.rz){if(r.w){r.w+=d*4.2;r.od*=1-Math.min(1,d*7);r.xx=S.x+r.od;r.y+=230*d;if(r.w>=2)r.nie=1;continue}const py=r.y;r.y+=r.v*d;r.o+=r.vo*d;r.xx=Math.max(40,Math.min(W-40,r.x+Math.sin(S.t*2+r.f)*r.a));
+  const zly=!PK[r.k]&&r.k!=='papier';
+  if(S.spl<=0&&S.zat<=0&&py<530&&r.y>=505&&Math.abs(r.xx-S.x)<80){r.w=1;r.od=r.xx-S.x;
+   if(r.k==='papier'){S.sm=Math.max(0,S.sm-22);napis(r.xx,460,'Papier! Mniej smrodu','#fff');plum()}
+   else if(zly){S.zat=1.4;S.sm+=8;napis(r.xx,460,'Zatkało się!','#ff8a8a');pierd()}
+   else if(S.n>=MAX){S.sm+=12;napis(r.xx,460,'Pełny! Spłucz!','#ff8a8a');rozbryzg(r.xx,500,'#8b4a22');pierd()}
+   else{const w=PK[r.k];S.n=Math.min(MAX,S.n+w);S.pkt+=w*10;if(r.k==='tecza')S.sm=Math.max(0,S.sm-12);napis(r.xx,470,'+'+w*10,r.k==='zlota'?'#ffe04a':'#fff');rozbryzg(r.xx,505,'#58c8ea',7);plum()}}
+  else if(r.y>600){r.nie=1;if(PK[r.k]){S.sm+=r.k==='duza'?14:9;rozbryzg(r.xx,600,'#8b4a22');napis(r.xx,560,wyb(['Fuj!','Plask!','Ups!','Ble!']),'#fff');pierd()}}}
+ S.rz=S.rz.filter(r=>!r.nie);for(const c of S.cz){c.vy+=1100*d;c.x+=c.vx*d;c.y+=c.vy*d;c.z-=d}S.cz=S.cz.filter(c=>c.z>0);for(const c of S.tx){c.y-=55*d;c.z-=d}S.tx=S.tx.filter(c=>c.z>0);
+ if(S.sm>=100)koniec()}
+function rys(){X.setTransform(sk,0,0,sk,0,OY*sk);const t=performance.now()/1000;tlo(S?S.poz%4:0,t);
+ if(!S)return;sedes(S.x,540,S);for(const r of S.rz){X.save();X.translate(r.xx??r.x,r.y);X.rotate(r.o);if(r.w){const q=1-.5*(r.w-1);X.scale(q,q)}RYS[r.k]();X.restore()}
+ przod(S.x,540,S);if(S.spl>0)for(let i=0;i<5;i++)ell(S.x+Math.sin(t*18+i)*44,520-i*9,13,8,'#58c8ea',null);
+ for(const c of S.cz)ell(c.x,c.y,c.r,c.r,c.c,null);
+ if(S.sm>45){X.globalAlpha=(S.sm-45)/170;X.fillStyle='#8fc02a';X.fillRect(0,-OY,W,H+OY);X.globalAlpha=1}
+ X.textAlign='center';X.lineJoin='round';for(const c of S.tx){let f=30;X.font=`800 ${f}px "Baloo 2",sans-serif`;const w=X.measureText(c.t).width;if(w>W-24){f*=(W-24)/w;X.font=`800 ${f}px "Baloo 2",sans-serif`}const h=Math.min(w,W-24)/2+12,x=Math.max(h,Math.min(W-h,c.x));X.globalAlpha=Math.min(1,c.z*2);X.lineWidth=9;X.strokeStyle=B;X.strokeText(c.t,x,c.y);X.fillStyle=c.c;X.fillText(c.t,x,c.y);X.globalAlpha=1}
+ $('pk').textContent=S.pkt;$('po').textContent=`${T0[S.poz%4]} ${S.zeb}/${celP()}`;$('sm').style.width=Math.min(100,S.sm)+'%';$('spl').textContent=S.n>=MAX?'Pełny! Spłucz!':`Spłucz ${S.n}/${MAX}`;$('spl').className=S.n>=MAX?'pe':''}
+let ost=performance.now();function petla(n){const d=Math.min(.04,(n-ost)/1000);ost=n;if(S?.graj)krok(d);rys();requestAnimationFrame(petla)}
+function okno(h,g){$('o').innerHTML=`<div><canvas id="m" width="300" height="260"></canvas>${h}<button class="gl" id="go">${g}</button></div>`;$('o').hidden=false;$('hud').hidden=$('spl').hidden=true;const m=$('m').getContext('2d');m.translate(150,150);m.scale(2.1,2.1);mal(m);
+ $('go').onclick=()=>{start();S=nowa();$('o').hidden=true;$('hud').hidden=$('spl').hidden=false;$('go').blur()}}
+function mal(m){const p=new Path2D(KUPA);m.lineJoin='round';m.fillStyle='#8b4a22';m.fill(p);m.strokeStyle=B;m.lineWidth=5;m.stroke(p);const e=(x,y,a,b,f)=>{m.beginPath();m.ellipse(x,y,a,b,0,0,TAU);m.fillStyle=f;m.fill();if(a>6)m.lineWidth=3,m.stroke()};e(-14,4,10,12,'#fff');e(14,4,10,12,'#fff');e(-12,6,4.5,5.5,B);e(16,6,4.5,5.5,B);const u=new Path2D('M-12 21Q0 32 12 21z');m.fillStyle='#c8324a';m.fill(u);m.stroke(u)}
+function koniec(){S.graj=false;const r=S.pkt>rek;if(r){rek=S.pkt;try{localStorage.setItem('kupobranie-rekord',rek)}catch{}}for(let i=0;i<4;i++)setTimeout(pierd,i*330);
+ okno(`<h2>Za bardzo śmierdzi!</h2><p>Wszyscy uciekli. Twój wynik: <b>${S.pkt}</b><br>${r?'To nowy rekord!':'Rekord: '+rek} Poziom: ${S.poz+1}</p>`,'Jeszcze raz')}
+okno(`<h1>Kupobranie</h1><p>Łap kupy do sedesu, zanim zasmrodzą cały świat!</p><ul><li><b>Ruch:</b> palec, mysz, strzałki albo pad</li><li><b>Spłucz:</b> przycisk, spacja albo A na padzie. Im pełniejszy sedes, tym więcej punktów</li><li><b>Nie łap</b> kaczuszek, telefonów i skarpetek, bo zatkają sedes</li><li><b>Papier</b> zmniejsza smród</li></ul>${rek?`<p>Rekord: ${rek}</p>`:''}`,'Gramy!');
+C.addEventListener('pointermove',e=>{if(S)S.cel=e.clientX/innerWidth*W});C.addEventListener('pointerdown',e=>{if(S)S.cel=e.clientX/innerWidth*W});
+$('spl').onclick=splucz;$('dz').onclick=()=>{cicho=!cicho;$('dz').textContent=cicho?'Dźwięk':'Cisza';$('dz').blur()};
+addEventListener('keydown',e=>{if(!S?.graj)return;if(e.key==='ArrowLeft'||e.key==='a')S.klaw=-1;if(e.key==='ArrowRight'||e.key==='d')S.klaw=1;if(e.key===' '){e.preventDefault();if(!e.repeat)splucz()}});
+addEventListener('keyup',e=>{if(S&&/^(Arrow(Left|Right)|a|d)$/.test(e.key))S.klaw=0});
+// pad: gałka albo krzyżak rusza sedesem, A zaczyna grę i spłukuje
+let pA=false,pR=false;setInterval(()=>{const p=[...(navigator.getGamepads?.()||[])].find(p=>p?.connected);if(!p)return;const b=i=>p.buttons[i]?.pressed,o=p.axes[0]||0,x=b(14)?-1:b(15)?1:Math.abs(o)>.2?o:0,a=!!(b(0)||b(9));if(a&&!pA){if(S?.graj)splucz();else $('go')?.click()}pA=a;if(S?.graj&&(x||pR))S.klaw=x;pR=!!x},16);
+requestAnimationFrame(petla);
+}
+</script>
+<script async src="../licznik.js" data-gra="kupobranie"></script>
+</body>
+</html>

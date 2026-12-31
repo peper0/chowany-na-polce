@@ -20,7 +20,7 @@ Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy s
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki siedmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/` i `ostatni-klient/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki ośmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/` i `kupobranie/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.

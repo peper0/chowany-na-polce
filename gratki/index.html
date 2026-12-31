@@ -63,6 +63,7 @@ textarea{width:100%;font:600 21px/1.35 'Barlow Condensed','Arial Narrow',Arial,s
 <article class="gra" data-g="symulator-polski"><img src="zdjecia/symulator-polski.jpg" alt="" width="960" height="540"><div class="op"><h2><a href="symulator-polski/">Symulator Polski</a></h2><p>Zima 1995 na osiedlu: sanki, śnieżki i sąsiedzi.</p><small>1 osoba</small><div class="ile" hidden></div><div class="dol"><b>Graj</b><button type="button">Oceń</button></div></div></article>
 <article class="gra" data-g="ostatni-klient"><img src="zdjecia/ostatni-klient.jpg" alt="" width="960" height="540"><div class="op"><h2><a href="ostatni-klient/">Ostatni Klient</a></h2><p>Siedem nocnych zmian w dziwnej restauracji.</p><small>1 osoba, trochę straszna</small><div class="ile" hidden></div><div class="dol"><b>Graj</b><button type="button">Oceń</button></div></div></article>
 <article class="gra" data-g="piesn-wieloryba"><img src="zdjecia/piesn-wieloryba.jpg" alt="" width="960" height="540"><div class="op"><h2><a href="piesn-wieloryba/">Pieśń Wieloryba</a></h2><p>Lot nad morzem chmur w poszukiwaniu zagubionej pieśni.</p><small>Solo albo razem na jednym ekranie</small><div class="ile" hidden></div><div class="dol"><b>Graj</b><button type="button">Oceń</button></div></div></article>
+<article class="gra" data-g="kupobranie"><img src="zdjecia/kupobranie.jpg" alt="" width="1280" height="720"><div class="op"><h2><a href="kupobranie/">Kupobranie</a></h2><p>Łap spadające kupy do sedesu i spłukuj, zanim zasmrodzą cały świat!</p><small>1 osoba</small><div class="ile" hidden></div><div class="dol"><b>Graj</b><button type="button">Oceń</button></div></div></article>
 </main>
 <footer><p class="moje">Gry to moje pomysły!</p><div class="pod">~ 𝑁𝑎𝑡𝑢$𝑖𝑎 ❄️🏔️</div><p class="ai">Ja wymyślam gry, a sztuczna inteligencja (AI) robi je według moich pomysłów: programuje, rysuje i nagrywa głosy.</p><p class="ai">„Merdacze” wymyśliła Całusia.</p><p class="ai">Skąd nazwa? Gry wymyśla Natka, więc <strong>gra + Natka = gratki</strong>. Tę nazwę też wymyśliłam ja.</p><p>Nick w rankingach widać tylko wtedy, gdy ktoś sam to włączy. Gry zapisują się same na tym urządzeniu, na którym grasz, a po zalogowaniu także na koncie.</p><details id="rodz"><summary>Dla rodziców</summary><ul>
 <li>Wszystkie gry są darmowe. Nie ma reklam ani płacenia, a monety w grach są na niby.</li>
@@ -76,8 +77,8 @@ textarea{width:100%;font:600 21px/1.35 'Barlow Condensed','Arial Narrow',Arial,s
 <dialog id="oce" aria-labelledby="oN"><h2 id="oN"></h2><p>Ile gwiazdek?</p><div class="gwz" id="oG"></div><p>Jaka jest? Możesz wybrać do 3 słów.</p><div class="sl" id="oS"></div><div class="dol"><button type="button" id="oZ">Zapisz ocenę</button><button type="button" id="oW">Wróć</button></div></dialog>
 <dialog id="log" aria-labelledby="lN"><form id="lF"><h2 id="lN">Twoje konto</h2><p>Zaloguj się na każdym urządzeniu, a gry będą tam, gdzie skończyło się granie.</p><p>Nie masz konta? Wymyśl nick bez nazwiska i hasło, którego nie używasz nigdzie indziej.</p><label for="lK">Nick</label><input id="lK" name="username" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false"><label for="lH">Hasło</label><input id="lH" name="password" type="password" autocomplete="current-password" maxlength="60"><label class="po"><input type="checkbox" id="lP"> Pokaż hasło</label><p id="lE" role="alert"></p><div class="dol"><button id="lZ">Zaloguj się</button><button type="button" id="lN2">Załóż konto</button><button type="button" id="lW">Wróć</button></div></form></dialog>
 <dialog id="zap" aria-labelledby="zN"><h2 id="zN"></h2><p id="zO"></p><div id="zL"></div><div class="dol"><button type="button" id="zG">Gotowe</button></div></dialog>
-<script src="licznik.js?v=20261231g"></script>
-<script src="konto.js?v=20261231g"></script>
+<script src="licznik.js?v=20261231h"></script>
+<script src="konto.js?v=20261231h"></script>
 <script>
 // krzyżyk w każdym okienku, na końcu, żeby po otwarciu nie był wybrany jako pierwszy
 GRATKI.iks=d=>{const b=document.createElement('button');b.type='button';b.className='iks';b.setAttribute('aria-label','Zamknij');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg>';b.onclick=()=>d.close();return b};for(const d of document.querySelectorAll('dialog'))d.append(GRATKI.iks(d));
@@ -116,4 +117,4 @@ for(const g in KR)KR[g].querySelector('button').onclick=()=>{G=g;const j=czyt(mo
 E('oW').onclick=()=>E('oce').close();E('oce').onclick=e=>{if(e.target===E('oce'))E('oce').close()};
 E('oZ').onclick=()=>{try{moje={...moje,...JSON.parse(localStorage.getItem('gratki-oceny'))}}catch{}moje[G]=pis({n:ile,s:[...sl].sort()});try{localStorage.setItem('gratki-oceny',JSON.stringify(moje))}catch{}wys(T+'oceny/'+G+'/'+id,moje[G],1);E('oce').close();rys()}}
 </script>
-<script src="strona.js?v=20261231g"></script></body></html>
+<script src="strona.js?v=20261231h"></script></body></html>
