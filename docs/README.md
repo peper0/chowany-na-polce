@@ -38,7 +38,9 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
   - Większość plansz losuje układ przy każdym wejściu (`trasa`, `wyspy`, `kryjowki`, `pastwisko`, `labirynt`). Ręcznie ułożona plansza jest po staremu, dopóki gracz nie znajdzie na niej trzech szczeniaków, potem też się losuje.
   - Kto wpadnie do wody 4 razy w tym samym miejscu, trafia na drugą stronę (`pomoc` w `5-gra.js`).
   - Nowe miejsce to wpis w `TEM` i wygląd rzeczy w `4-wyglad.js` (`WYG`). Czego tam nie ma, wygląda jak w ogrodzie.
-  - `st.sz` liczy każdego znalezionego szczeniaka, także przy powtórkach, i z tego są odznaki na 100 i 1000. Ubranka dostaje się za łapki na różnych planszach (`ileSz`).
+  - `st.sz` liczy każdego znalezionego szczeniaka, także przy powtórkach, i z tego są odznaki na 100 i 1000. Z niego są też ubranka (`ileU`).
+  - `2-ubrania.js` to ubranka. `UBR` ma ich progi (od 3 do 200 szczeniaków), `STR` wygląd kostiumów, a `mia(rasa)` wymiary psa, więc strój pasuje na każdą rasę.
+  - `4-pianino.js` to klawisze w miejscu „Muzyka”. Wierzch białych jest na wysokości 0, a podłoga wokół leży niżej (`S.gy`), więc fizyka się nie zmienia. `CDUR` i `CZAR` dają dźwięki jak na prawdziwym pianinie.
 - `gratki/mydelka/` to „Mydełka w chowanego”: ta sama zabawa co „Chowany na półce”, ale z własnymi postaciami, opakowaniami, obrazkami i nazwami, bez niczego z prawdziwej marki. **Nie przenoś tam nic z logo, kształtem butelki, nazwami ani opakowaniami marki.** Plik powstaje skryptem z głównego `index.html`, a skrypt i obrazki są poza repozytorium. Ma własne zapisy `mydelka-*` i własne pokoje. Przy pierwszym wejściu przepisuje postęp z „Chowanego na półce”. Testy: `GRA=gratki/mydelka/index.html node tests/boty.mjs` i tak samo pozostałe.
 - „Chowanego na półce” nie ma na liście gier i ma `noindex`, żeby nie pokazywał się w wyszukiwarce. **Nie usuwaj samej gry**, autor gra w nią ze swojego linku. Nie dodawaj jej z powrotem do listy ani do promocji.
 - `gratki/strona.js` to przyciski u góry strony: rankingi, nowości, gra tygodnia, odznaki, pomysły i udostępnianie.
