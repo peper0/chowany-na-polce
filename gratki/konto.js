@@ -44,6 +44,6 @@ GRATKI.konto={GRY,K,numer:async()=>{const k=K();return k?(await sha('rekord|'+k.
  async wyloguj(){await pilnuj(true);await czekaj(()=>GRATKI.konto.zapisane(),2500);const k=K();if(k){pisz('gratki-stan-'+k.id,{s:k.s,d:gosc()});const d=czyt('gratki-gosc')||{};for(const g in GRY)wstaw(g,d[g]);LS.removeItem('gratki-konto');LS.removeItem('gratki-gosc')}P?.stop();P=null;ID=null;kon={}},
  wybierz(g,zKonta){const o=kon[g];if(!o)return;if(zKonta)wez(g,o);else{const k=K();k.s[g]={b:o.t,h:''};pisz('gratki-konto',k);delete kon[g];ost[g]=0}pilnuj(true);zmiana()}};
 // oznaczenia przy nicku: właściciel musi mieć nick dokładnie taki jak w podpisie, razem z falką (odstępy i warianty emoji nie mają znaczenia). Nową osobę dopisz tutaj
-const zwin=n=>norm(String(n)).replace(/[\s\ufe0e\ufe0f]/g,'').replace(/^[∼˜]/,'~').replace(/[⛰🗻]/gu,'🏔'),WLA=['~𝑁𝑎𝑡𝑢$𝑖𝑎❄️🏔️'].map(zwin),MERD=['całusia','całuś','calusia','calus'];
+const zwin=n=>norm(String(n)).replace(/^\s*[∼〜⁓\u0303]/,'~').replace(/[\s\p{M}\p{Cf}]/gu,'').replace(/[⛰🗻]/gu,'🏔'),WLA=['~𝑁𝑎𝑡𝑢$𝑖𝑎❄️🏔️'].map(zwin),MERD=['całusia','całuś','calusia','calus'];
 GRATKI.wlasciciel=n=>!!n&&WLA.includes(zwin(n));GRATKI.rola=n=>!n?'':GRATKI.wlasciciel(n)?'Właściciel':MERD.includes(zwin(n).replace(/[^\p{L}\p{N}$]/gu,''))?'Pomysł na Merdacze':'';
 wlacz()}
