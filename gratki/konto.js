@@ -1,6 +1,6 @@
 // Gratki: konto z nickiem i hasłem, bez e-maila. Zapisy gier są te same na każdym urządzeniu.
-// Z nicku i hasła powstaje numer konta i klucz. Na serwer idą tylko zaszyfrowane zapisy, nigdy nick ani hasło.
-{const{T,lacz}=GRATKI,LS=localStorage,GRY={'spakuj-to':['spakuj-to','spakuj-to-poprzednia'],goldenki:['goldenki'],'ostatni-peron':['ostatni-peron'],'epidemia-kupy':['epidemia-kupy-2'],'chowany-na-polce':['chowany-sklep','chowany-opowiesc','chowany-zagadki','chowany-wersje','chowany-final','chowany-imie','chowany-smak'],'symulator-polski':['symulator-polski'],'ostatni-klient':['ostatni-klient'],'piesn-wieloryba':['piesn-wieloryba-1'],strona:['gratki-oceny','gratki-numer']},
+// Z nicku i hasła powstaje numer konta i klucz. Na serwer kont idą tylko zaszyfrowane zapisy, nigdy nick ani hasło (nick w rekordach włącza się osobno, patrz strona.js).
+{const{T,lacz}=GRATKI,LS=localStorage,GRY={'spakuj-to':['spakuj-to','spakuj-to-poprzednia'],goldenki:['goldenki'],'ostatni-peron':['ostatni-peron'],'epidemia-kupy':['epidemia-kupy-2'],'chowany-na-polce':['chowany-sklep','chowany-opowiesc','chowany-zagadki','chowany-wersje','chowany-final','chowany-imie','chowany-smak'],'symulator-polski':['symulator-polski'],'ostatni-klient':['ostatni-klient'],'piesn-wieloryba':['piesn-wieloryba-1'],strona:['gratki-oceny','gratki-numer','gratki-odznaki','gratki-glos','gratki-rekordy']},
  SER=window.GRATKI_KONTO_WS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],te=new TextEncoder(),td=new TextDecoder(),
  czyt=k=>{try{return JSON.parse(LS.getItem(k))}catch{return null}},pisz=(k,v)=>{try{LS.setItem(k,JSON.stringify(v));return true}catch{return false}},
  b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hex=u=>Array.from(u,b=>b.toString(16).padStart(2,'0')).join(''),
@@ -32,7 +32,8 @@ setInterval(()=>pilnuj(),4000);document.addEventListener('visibilitychange',()=>
 const czekaj=(f,ms)=>new Promise(r=>{const t0=Date.now(),i=setInterval(()=>{if(f()||Date.now()-t0>ms){clearInterval(i);r(f())}},60)});
 async function sprawdz(n,h){const k=await klucz(n,h),a=await aes(k.key),nt=T+'nicki/'+await sha('gratki|'+norm(n)),R={},p=polacz(k.id,a,Object.keys(GRY),(g,o)=>{if(g&&(!R[g]||o.t>R[g].t))R[g]=o},[nt]);await czekaj(()=>p.wszystkie(),9000);const ok=p.gotowe(),nick=p.L.some(s=>s.inne[nt]);return{...k,a,R,p,ok,nick,jest:Object.keys(R).length>0,nh:nt.split('/').pop()}}
 const gosc=()=>Object.fromEntries(Object.keys(GRY).map(g=>[g,bierz(g)])),stan=(n,k,s)=>({n:n.trim(),id:k.id,key:k.key,s});
-GRATKI.konto={GRY,K,na:f=>{zmiana=f},kon:()=>kon,gotowe:()=>!!P?.gotowe(),
+// osobny numer do rekordów: nie da się z niego odgadnąć numeru konta
+GRATKI.konto={GRY,K,numer:async()=>{const k=K();return k?(await sha('rekord|'+k.key)).slice(0,16):null},na:f=>{zmiana=f},kon:()=>kon,gotowe:()=>!!P?.gotowe(),
  zapisane(){const k=K();if(!k||!P)return false;return Object.keys(GRY).every(g=>{if(brud(k,g))return false;const b=k.s[g]?.b;return!b||P.L.some(s=>(s.t[g]||0)>=b)})},
  async zaloz(n,h){const x=await sprawdz(n,h);if(!x.ok){x.p.stop();return'siec'}if(x.nick||x.jest){x.p.stop();return'zajety'}const d=gosc();pisz('gratki-gosc',d);x.p.nick(x.nh);const s={},t=Date.now();if(!pelne(d.strona))d.strona={'gratki-oceny':'{}'};wstaw('strona',d.strona);for(const g in GRY)if(pelne(bierz(g))){s[g]={b:t,h:skrot(bierz(g))};await x.p.wyslij(g,{t,k:bierz(g)})}
   const jest=await czekaj(()=>x.p.L.some(q=>q.t.strona>=t),6000);x.p.stop();if(!jest)return'siec';pisz('gratki-konto',stan(n,x,s));await wlacz();return'ok'},

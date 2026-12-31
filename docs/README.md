@@ -22,14 +22,21 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
-- Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach mają znacznik `noindex`.
+- Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach też.
 - Od grudnia do połowy marca na stronie pada śnieg. Włącza się i wyłącza sam, według daty.
 - `gratki/licznik.js` liczy, ile osób teraz gra, i przenosi oceny. Korzysta z publicznego przekaźnika MQTT `broker.emqx.io`, tematy zaczynają się od `gratki-pl-5c81e4/v1/`. Każda gra, także `index.html` i `epidemia-kupy/index.html`, ma jedną linię `<script async … licznik.js data-gra="…">`. Po podmianie pliku gry trzeba ją dopisać z powrotem.
 - `licznik.js` dokłada też w każdej grze krzyżyk w prawym górnym rogu, który wraca do listy gier. Przyciski gry, które stoją w tym miejscu, przesuwa styl z listy `OB`. Nowa gra z przyciskami u góry po prawej potrzebuje tam wpisu. Pliki na komputer nie ładują `licznik.js`, więc krzyżyka nie mają.
 - `gratki/goldenki/` to gra „Merdacze” (dawniej „Goldenki”). Katalog, `data-gra` i klucz zapisu zostają po staremu, żeby działały stare linki, oceny i zapisy. `rasy.js` trzyma modele dziewięciu ras, golden jest w `pies.js`. Kilka osób na komputerze ma podzielony ekran i nikt nikogo nie przyciąga, na telefonie jest jeden wspólny obraz.
+- `gratki/strona.js` to przyciski u góry strony: nowości, gra tygodnia, rekordy, odznaki, pomysły i udostępnianie.
+  - **Nowości:** po każdej wielkiej aktualizacji dopisz wpis na początku `NOWE` i zmień datę `NG`. Plan jest taki, że co tydzień jedna gra dostaje wielką aktualizację.
+  - **Gra tygodnia** zmienia się w poniedziałek. Wygrywa gra z największą liczbą głosów z poprzedniego tygodnia, a bez głosów następna z `KOL`. Nie zmieniaj kolejności w `ROD`, bo głosy to numery z tej listy.
+  - **Odznaki** (`OD`) liczą się z zapisów gier w `Z()`. Zdobyte zostają na zawsze w `gratki-odznaki`. Gdy zmienisz kształt zapisu gry, popraw `Z()`. „Merdacze” liczą rundy, szczeniaki, kości i wywrotki w `ZAP.st`.
+  - **Rekordy** pokazują nick z konta tylko wtedy, gdy ktoś sam to włączy. Zakresy i nicki od innych są sprawdzane (`REK`, `nickOk`). Przekaźnik jest publiczny, więc wynik da się podrobić.
+  - **Pomysły** to jedyny własny tekst od graczy. Są zaszyfrowane i nie pokazują się na stronie. Czyta je `gratki/pomysly/` po otwarciu tajnego linku z kodem. Kodu nie ma i nie może być w repozytorium.
+- `node gratki/naglowki.mjs` wpisuje do gier opis i obrazek do wyszukiwarki i podglądu linku. Uruchom po każdej podmianie pliku gry. `index.html` „Chowanego na półce” pomija.
 - Oceny to gwiazdki i gotowe słowa z listy, bez własnych tekstów, żeby nikt nie mógł nic brzydkiego napisać. Kolejność słów w `SLO` musi zostać taka sama. Serwer jest darmowy i może kiedyś zgubić oceny, dlatego każda przeglądarka wysyła swoją ocenę ponownie przy wejściu na stronę.
 - `gratki/konto.js` to konta: nick i hasło, bez e-maila. Są nieobowiązkowe, bez nich wszystko działa jak dawniej. W grach ładuje go `licznik.js`, tylko gdy ktoś jest zalogowany.
-  - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Nicku ani hasła nie wysyłamy. Hasła nie da się odzyskać.
+  - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Hasła nigdy nie wysyłamy, a nick tylko wtedy, gdy ktoś włączy go w rekordach. Hasła nie da się odzyskać.
   - Serwery są darmowe i mogą zgubić zapisy. Dlatego kopia jest zawsze na urządzeniu i zalogowana przeglądarka sama wysyła brakujące zapisy ponownie.
   - Nowa gra albo nowy klucz w `localStorage` wymaga wpisu w `GRY`. Nie zmieniaj liczby powtórzeń PBKDF2, soli ani nazw tematów, bo stare konta przestaną działać.
 - `gratki/ostatni-peron/` („The Last Platform”) łączy graczy przez `broker.emqx.io`, tematy od `ostatni-peron-9d27c4/v1/`. Osobny dworzec to pokój z czterocyfrowym kodem, a każdy odjazd pociągu ma własny pokój. Idą tylko liczby: pozycja, wygląd, numery ksywki z listy i stan stacji. Potwory liczy jedna przeglądarka. W testach ustaw `window.PERON_WS`.
