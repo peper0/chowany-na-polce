@@ -23,7 +23,7 @@ Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy s
 Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki dziewięciu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/`, `kupobranie/` i `echoes-of-tomorrow/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
-- Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
+- Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`. Na kafelku, pod opisem, są: wiek (`wiek`, nasza podpowiedź), rodzaje gry (`met`) i „Podobna gra” (`pod2`). Uzupełnij je także dla nowej gry.
 - Każda gra ma w menu przycisk „Nowa gra” (w Symulatorze „Zacznij od nowa”), który po pytaniu „na pewno” kasuje postęp. Widać go, gdy jest co kasować. Ustawienia zostają, a pusty zapis przechodzi też na konto. Dodając nowy klucz zapisu w `index.html`, dopisz go przy `nowat`.
 - Strona może się pokazywać w wyszukiwarkach. Gry w jej podkatalogach też.
 - Nazwa „gratki” to połączenie słów „gra” i „Natka”. Autor chce, żeby ta historia była na dole strony.
