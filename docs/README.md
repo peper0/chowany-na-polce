@@ -20,7 +20,7 @@ Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy s
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki ośmiu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/` i `kupobranie/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki dziewięciu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/`, `kupobranie/` i `echoes-of-tomorrow/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`.
@@ -56,6 +56,11 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
   - Z nicku i hasła powstaje numer konta i klucz (PBKDF2), a zapisy idą zaszyfrowane (AES-GCM) jako wiadomości trwałe na dwa publiczne serwery MQTT: `broker.emqx.io` i `broker.hivemq.com`. Hasła nigdy nie wysyłamy, a nick tylko wtedy, gdy ktoś włączy go w rekordach. Hasła nie da się odzyskać.
   - Serwery są darmowe i mogą zgubić zapisy. Dlatego kopia jest zawsze na urządzeniu i zalogowana przeglądarka sama wysyła brakujące zapisy ponownie.
   - Nowa gra albo nowy klucz w `localStorage` wymaga wpisu w `GRY`. Nie zmieniaj liczby powtórzeń PBKDF2, soli ani nazw tematów, bo stare konta przestaną działać.
+- `gratki/echoes-of-tomorrow/` („Echoes of Tomorrow”, miasto Aurelia) to gra dla jednej osoby, bez łączenia z internetem. Jest gotowa wersja 1.0: Stare Miasto i Dworzec. Plan autora: 1.1 dodatki na dworcu, 1.2 Zielona Dzielnica, 2.0 przyszłość i zakończenia.
+  - `gra.js` jest sklejony z kolejnych części (nagłówki `// ====`): silnik, ludzie, miasto, rynek, dworzec, wnętrza, historia, dźwięk, menu, gra. Historia to `KROKI`, `CELE` (19 zdjęć), `LISTY` i `WSPOM` (zagubione wspomnienia). Nie zmieniaj istniejących identyfikatorów, bo są w zapisach.
+  - Trzy czasy to warstwy obrazu: 1 teraźniejszość, 2 przeszłość, 3 przyszłość, 4 ukryte ślady, 0 wspólne. Inny czas widać tylko w kadrze aparatu.
+  - Zapis: `echoes-jutra` (jest też na koncie) i `echoes-foto` (obrazki zdjęć, tylko na urządzeniu, bo są duże).
+  - `glosy.mp3` to jedno nagranie ze wszystkimi kwestiami (Piper), a `glosy.js` mówi, gdzie która się zaczyna. Po zmianie tekstu listu trzeba nagrać go ponownie.
 - `gratki/ostatni-peron/` („The Last Platform”) łączy graczy przez `broker.emqx.io`, tematy od `ostatni-peron-9d27c4/v1/`. Osobny dworzec to pokój z czterocyfrowym kodem, a każdy odjazd pociągu ma własny pokój. Idą tylko liczby: pozycja, wygląd, numery ksywki z listy i stan stacji. Potwory liczy jedna przeglądarka. W testach ustaw `window.PERON_WS`.
   - `12-razem.js` to granie w 2–6 osób na jednym ekranie: klawiatura (WASD z myszą i strzałki), pady i dwie osoby dotykiem. Świat i potwory liczą się raz, a kamera, latarka, rzeczy i napisy są osobne. `zGr(J, …)` przełącza grę na gracza `J`, więc wszystko, co dotyczy jednej osoby, trzymaj w `ja`, a nie w zmiennej wspólnej. `tost` poza `zGr` pokazuje się wszystkim. Ten tryb nie łączy się z internetem.
   - Najkrótszy czas podróży jest w `ZAP.cz` (sekundy) i trafia do rankingu.
