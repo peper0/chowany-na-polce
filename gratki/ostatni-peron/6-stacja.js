@@ -1,6 +1,6 @@
 // ==== stara stacja, której nie ma na mapie ====
 // rzeczy do zebrania
-const PRZ={bez:{n:'Bezpiecznik'},bil:{n:'Bilet',o:'Pokaż go Konduktorowi, a zostawi cię w spokoju.'},dzw:{n:'Dzwonek',o:'Rzuć go daleko. Potwory pójdą sprawdzić, co dzwoni.'},apa:{n:'Aparat',o:'Błysk zatrzyma na chwilę wszystkie potwory przed tobą.'},her:{n:'Termos z herbatą',o:'Od razu odzyskujesz siły do biegania.'},kar:{n:'Kartka z dziennika'},klu:{n:'Klucz do nastawni'}};
+const PRZ={bez:{n:'Bezpiecznik'},bil:{n:'Bilet',o:'Pokaż go Konduktorowi, a zostawi cię w spokoju.'},dzw:{n:'Dzwonek',o:'Rzuć go daleko. Potwory pójdą sprawdzić, co dzwoni.'},apa:{n:'Aparat',o:'Błysk zatrzyma na chwilę wszystkie potwory przed tobą.'},her:{n:'Termos z herbatą',o:'Oddaje jedno serce i siły do biegania.'},kar:{n:'Kartka z dziennika'},klu:{n:'Klucz do nastawni'}};
 const przedm=t=>{const k=new Kup();if(t==='bez'){k.d(M.bia,wal(1,1,14),0,.07,0,.03,.1,.03);for(const y of[.015,.125])k.d(M.mos,wal(1,1,14),0,y,0,.034,.03,.034);k.d(M.czw,wal(1,1,14),0,.07,0,.0315,.025,.0315)}
  else if(t==='bil'){k.d(zap('bilM',()=>SK('#fff',{roughness:.8,map:napT('BILET\nW JEDNĄ STRONĘ',{w:384,h:192,f:52,bg:'#d9b98a',k:'#4a1c14',ram:'#7a3020'})})),plk(),0,.012,0,.17,.085,1,-PI/2,0,.3)}
  else if(t==='dzw'){k.d(M.mos,toc([[.065,0],[.07,.008],[.058,.03],[.045,.06],[.03,.075],[.01,.082],[0,.083]],22));k.d(M.dre,toc([[.012,.08],[.018,.1],[.014,.15],[.02,.165],[0,.175]],14))}
