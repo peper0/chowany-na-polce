@@ -8,7 +8,8 @@ const okno=(id,tyt)=>{const d=el('dialog');d.id=id;const h=el('h2',tyt);h.id=id+
 let tT;const dymek=s=>{const d=E('dymek');d.textContent=s;d.hidePopover?.();d.showPopover?.();clearTimeout(tT);tT=setTimeout(()=>d.hidePopover?.(),4500)};
 
 // ---- nowości: najnowsze na górze. Po każdej wielkiej aktualizacji dopisz wpis (NG = nowa data przy przycisku) ----
-const NOWE=[['1 stycznia 2027','ostatni-peron','The Last Platform: powrót do gry','Kto straci wszystkie serca, nie pomaga już w tym zadaniu. Gdy drużyna je skończy, można wrócić: trzeba zatrzymać nocny pociąg przy peronie.'],
+const NOWE=[['1 stycznia 2027','symulator-polski','Symulator Polski: sklep, do którego da się wejść','Sklep i kiosk mają prawdziwe wnętrza, a bloki nowe okna, balkony i klatki. Twoja postać mówi. Można mieć kilka zadań naraz i przełączać je strzałkami.'],
+ ['1 stycznia 2027','ostatni-peron','The Last Platform: powrót do gry','Kto straci wszystkie serca, nie pomaga już w tym zadaniu. Gdy drużyna je skończy, można wrócić: trzeba zatrzymać nocny pociąg przy peronie.'],
  ['1 stycznia 2027','ostatni-peron','The Last Platform: trzy serca','Potwór zabiera teraz serce, a skrytka ma prawdziwy zamek. Herbata oddaje jedno serce.'],
  ['1 stycznia 2027','','Więcej o każdej grze','Przy każdej grze widać, od ilu lat jest, jaki to rodzaj i która gra jest do niej podobna.'],
 ['1 stycznia 2027','echoes-of-tomorrow','Echoes of Tomorrow 1.1: nocny pociąg','Na dworcu zadzwonił dzwonek. Jest biuro rzeczy znalezionych, nastawnia i kotka Minuta, 7 nowych zdjęć, 6 wspomnień i tajna skrytka. Zapis gry zostaje.'],
@@ -25,7 +26,7 @@ const NOWE=[['1 stycznia 2027','ostatni-peron','The Last Platform: powrót do gr
 ['31 grudnia 2026','','Nowa strona główna','Gra tygodnia, rekordy, odznaki, głosowanie, pomysły na nowe gry i przycisk „Udostępnij”.'],
 ['31 grudnia 2026','epidemia-kupy','Epidemia Kupy','Na podzielonym ekranie każdy może iść, gdzie chce. Nikt już nikogo nie przyciąga.'],
 ['30 grudnia 2026','ostatni-peron','Nowa gra: The Last Platform','Nocny pociąg, stara stacja i potwory do odkrycia. Można grać razem przez internet.'],
-['30 grudnia 2026','','Konta','Wystarczy nick i hasło, a zapisy gier są te same na każdym urządzeniu.']],NG='2027-01-01e';
+['30 grudnia 2026','','Konta','Wystarczy nick i hasło, a zapisy gier są te same na każdym urządzeniu.']],NG='2027-01-01f';
 {const o=okno('nowo','Nowości');o.w.append(el('p','Co tydzień jedna gra dostaje wielką aktualizację.'));for(const[d,g,t,s]of NOWE){const a=el('article','','wpis');a.append(el('small',d),el('strong',t),el('p',s));if(g){const l=el('a','Graj','graj');l.href=LINK(g);a.append(l)}o.w.append(a)}}
 
 // ---- gra tygodnia: zmienia się w poniedziałek. Wygrywa ta z największą liczbą głosów z poprzedniego tygodnia, a gdy nikt nie głosował, następna z kolejki ----
