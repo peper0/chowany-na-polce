@@ -80,8 +80,8 @@ textarea{width:100%;font:600 21px/1.35 'Barlow Condensed','Arial Narrow',Arial,s
 <dialog id="oce" aria-labelledby="oN"><h2 id="oN"></h2><p>Ile gwiazdek?</p><div class="gwz" id="oG"></div><p>Jaka jest? Możesz wybrać do 3 słów.</p><div class="sl" id="oS"></div><div class="dol"><button type="button" id="oZ">Zapisz ocenę</button><button type="button" id="oW">Wróć</button></div></dialog>
 <dialog id="log" aria-labelledby="lN"><form id="lF"><h2 id="lN">Twoje konto</h2><p>Zaloguj się na każdym urządzeniu, a gry będą tam, gdzie skończyło się granie.</p><p>Nie masz konta? Wymyśl nick bez nazwiska i hasło, którego nie używasz nigdzie indziej.</p><label for="lK">Nick</label><input id="lK" name="username" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false"><label for="lH">Hasło</label><input id="lH" name="password" type="password" autocomplete="current-password" maxlength="60"><label class="po"><input type="checkbox" id="lP"> Pokaż hasło</label><p id="lE" role="alert"></p><div class="dol"><button id="lZ">Zaloguj się</button><button type="button" id="lN2">Załóż konto</button><button type="button" id="lW">Wróć</button></div></form></dialog>
 <dialog id="zap" aria-labelledby="zN"><h2 id="zN"></h2><p id="zO"></p><div id="zL"></div><div class="dol"><button type="button" id="zG">Gotowe</button></div></dialog>
-<script src="licznik.js?v=20270102b"></script>
-<script src="konto.js?v=20270102b"></script>
+<script src="licznik.js?v=20270102c"></script>
+<script src="konto.js?v=20270102c"></script>
 <script>
 // krzyżyk w każdym okienku, na końcu, żeby po otwarciu nie był wybrany jako pierwszy
 GRATKI.iks=d=>{const b=document.createElement('button');b.type='button';b.className='iks';b.setAttribute('aria-label','Zamknij');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg>';b.onclick=()=>d.close();return b};for(const d of document.querySelectorAll('dialog'))d.append(GRATKI.iks(d));
@@ -120,4 +120,4 @@ for(const g in KR)KR[g].querySelector('button').onclick=()=>{G=g;const j=czyt(mo
 E('oW').onclick=()=>E('oce').close();E('oce').onclick=e=>{if(e.target===E('oce'))E('oce').close()};
 E('oZ').onclick=()=>{try{moje={...moje,...JSON.parse(localStorage.getItem('gratki-oceny'))}}catch{}moje[G]=pis({n:ile,s:[...sl].sort()});try{localStorage.setItem('gratki-oceny',JSON.stringify(moje))}catch{}wys(T+'oceny/'+G+'/'+id,moje[G],1);E('oce').close();rys()}}
 </script>
-<script src="strona.js?v=20270102b"></script></body></html>
+<script src="strona.js?v=20270102c"></script></body></html>
