@@ -16,7 +16,7 @@ function maszP(d){const t=G.t;for(const c of G.cele){const m=c.ma;if(!m)continue
 const DYMM=new T.MeshStandardMaterial({color:'#5b5560',transparent:true,opacity:.6,roughness:1,depthWrite:false}),dymK=s=>{const m=new T.Mesh(kul(14),DYMM);m.userData.s=s;return m};
 const dymA=(g,t)=>g.children.forEach((m,i)=>{const q=(t*.8+i/g.children.length)%1;m.userData.y??=m.position.y;m.position.y=m.userData.y+q*.42;m.scale.setScalar(m.userData.s*(.35+q)*(1-q*q))});
 // ==== reklamacje: czasem trafi się rzecz z małą usterką. Można ją naprawić na zielonym stole albo wyrzucić ====
-const szansaW=()=>G.ix<3||G.nau?0:(G.P.wad??.14)*[1,.65,.4,.2][LV('jak')];
+const szansaW=()=>G.ix<D(6)||G.nau?0:(G.P.wad??.14)*[1,.65,.4,.2][LV('jak')];
 const RTYT={pom:'Nie wysuwa się',myd:'Wcale nie myje',kre:'Nie da się odkręcić',sza:'Pompka nie działa',per:'Nie psika',kula:'Nie robi bąbelków',lak:'Nie schnie',szc:'Wypada włosie',kac:'Nie pływa',tub:'Nie wychodzi z tubki',swi:'Nie chce się palić'};
 function zPudla(k,p,e=0){const r=nowa(k,e);if(p&&!p.npc&&random()<szansaW()){r.wad=1;odrys(r);if((G.wadN=(G.wadN||0)+1)<4)zd('wada',p)}return r}
 function dymR(r){if(!(r.wad||r.wz?.length&&r.e===1))return;const g=new T.Group();for(let i=0;i<4;i++){const m=dymK(.115);m.position.set((i-1.5)*.07,r.t==='kar'?.4:.3,.02*(i%2));g.add(m)}r.o.add(g);r.dym=g}
@@ -44,7 +44,7 @@ Object.assign(MIEJ,{
  f7:fabryka({k:['#5f7f8a','#7696a2','#c39a68'],snieg:'#d8d0bc',oz(a,g,w,h,z){const x=-w/2-1.1,y=1.1,q=3.2;a.d(M.stc,wal(1,1,20),x,.5,q,.1,1,.1);a.d(M.stc,tor(.05,TAU,50),x,y+.4,q,.75,.75,.75,0,PI/2);for(let i=0;i<4;i++)a.d(M.mal,pudR(.05,.66,.24,.02),x,y+.4+cos(i*PI/2)*.34,q+sin(i*PI/2)*.34,1,1,1,i*PI/2,.35);a.d(M.zlo,kul(18),x+.05,y+.4,q,.12)}}),
  f8:fabryka({k:['#7a4a8a','#9362a3','#d0b48c'],oz(a,g,w,h,z){kameraTV(a,-w/2-1.2,3.3,.9)}}),
  f9:fabryka({k:['#2a2a30','#3a3a42','#caa36c'],sl:['#fff0dc',2.9],oz(a,g,w,h,z){for(let i=0;i<18;i++){const x=-8.8+i*1.03,y=2.45+.12*sin(i*2);a.d(zap('bal'+i%3,()=>LAK(['#d8305c','#f0c020','#2f9fa8'][i%3],{roughness:.12})),zmien(kul(20,16),v=>{v.y*=1.18;if(v.y<0){v.x*=1+.18*v.y;v.z*=1+.18*v.y}}),x,y,z+.42,.17)}}})});
-const ROZ2=POZ.length;// od tego dnia jest fabryka
+let ROZ2=POZ.length;// od tego dnia jest fabryka
 POZ.push(
  {n:'Nasza fabryka',dz:'2 miliardy',m:'f0',cz:200,zam:['p','m','pm','pp','mm','pmm'],co:13,g:[90,190,300],nowe:['pom1','myd1'],op:'Tu kosmetyki robią maszyny! Uruchom maszynę, chwilę poczekaj i weź gotowe rzeczy z tacy.',map:['-1-2--k-k-WW---','-.............-','-.............O','2..-TT-.-WT-..O','-..-WW-.-T--..-','1.............-','-.............X','-.............-','---k--W--T--k--']},
  {n:'Krem z kranu',dz:'3 miliardy',m:'f1',cz:205,zam:['k','km','kp','pm','kk','K*'],co:13,g:[90,190,300],nowe:['kre1','kar3'],op:'Nowa maszyna robi krem. A taśmociąg zawiezie każdą rzecz prosto do kuriera.',map:['-3-1-k-k-WW-2--','-.............-','-..>>>>>>>v...O','3..-.....-v...O','-..-TT.WT-v...-','2.............-','-.............X','-.............-','-G--W--T--k-1--']},

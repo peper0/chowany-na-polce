@@ -27,7 +27,7 @@ const PLANY={
   const s=szyld('DZIADEX',3.5,.86,{bg:'#d8305c',f:190});s.position.set(0,7,1.84);gr.add(s);G.szy=s;G.szC=0;G.szV=0},
  // ten sam garaż na koniec: ciężarówki pod drzwiami i góry paczek
  final(){PLANY.garaz0();const gr=G.gr,a=new Kup();G.dr=G.drC=1;G.szy.position.y=3.2;for(const e of[-1,1])for(let i=0;i<2;i++){const t=tir();t.position.set(e*(5.7+i*2.6),0,4.4-i*.8);t.rotation.y=-PI/2+e*.12;gr.add(t)}for(const e of[-1,1]){paleta(a,e*3.4,2.75,.2*e,3)}for(let i=0;i<16;i++){const x=(i<8?-1:1)*(2.05+(i%8)*.3+(hs(i,3)-.5)*.2),y=2.75+hs(i,4)*.5,z=2.05+hs(i,6)*.2;a.d(zap('fbal'+i%3,()=>LAK(['#d8305c','#f0c020','#2f9fa8'][i%3],{roughness:.12})),zmien(kul(20,16),v=>{v.y*=1.18;if(v.y<0){v.x*=1+.18*v.y;v.z*=1+.18*v.y}}),x,y,z,.17)}gr.add(a.g())}};
-const naSc=(ix)=>()=>{zbuduj(ix,0);G.stan='scena';G.zs=G.h/2+1.55};
+const naSc=st=>()=>{zbuduj(st<0?-1-st:D(st),0);G.stan='scena';G.zs=G.h/2+1.55};
 // ujęcia: szeroko [x, ile osób] albo zbliżenie na mówiącego
 const SCENY=[
  {pl:PLANY.garaz0,os:{babcia:[-1.5,3.0],dziadek:[.35,-.3],jas:[-5.6,4.6],krysia:[6.6,4.8],bozena:[7.4,4.2]},wej:{babcia:2.5},
@@ -49,11 +49,11 @@ Object.assign(SCENY,{
  16:{pl:naSc(16),os:{jas:[-.45,.1],dziadek:[.5,0],zuza:[-1.35,.1],krysia:[1.5,0]},k:[{id:'y1',cam:'w'},{id:'y2',cam:'b'},{id:'y3',cam:'b',st:'wiwat'},{id:'y4',cam:'b'},{id:'y5',cam:'b'},{id:'y6',cam:'w'}]},
  18:{pl:naSc(18),os:{bozena:[-.55,0],babcia:[1.35,.1],dziadek:[.4,0],darek:[2.3,0],jas:[-1.45,.1]},k:[{id:'bb1',cam:'w'},{id:'bb2',cam:'b'},{id:'bb3',cam:'b'},{id:'bb4',cam:'b'},{id:'bb5',cam:'b'},{id:'bb6',cam:'b'},{id:'bb7',cam:'w'}]},
  20:{pl:PLANY.final,os:{dziadek:[.4,3.6],babcia:[-.4,3.6],jas:[-1.15,3.95],bozena:[1.15,3.6],krysia:[-1.85,3.5],darek:[1.9,3.45],zuza:[2.55,3.8],mirek:[-2.6,3.4]},k:[{cam:[-3,4.6,19,0,2.4,1],cz:.1},{cam:[0,2.2,12.8,0,1.9,1],cz:3,pl:1,dzw:'klakson',wsz:'wiwat'},{id:'dd1',cam:'b',konf:1},{id:'dd2',cam:'b'},{id:'dd3',cam:'b'},{id:'dd4',cam:'b'},{id:'dd5',cam:'b'},{id:'dd6',cam:'b'},{id:'dd7',cam:[0,1.6,10.6,0,1.3,2]},{id:'dd8',cam:'b',st:'glowa'},{id:'dd9',cam:'b',f:()=>kwiaty(SN.A.dziadek)},{cam:[0,3.2,17,0,2.4,1],pl:1,cz:5,wsz:'wiwat',konf:1,kar:'Brawo!<br>Cały świat ma paczki od dziadka.'}]},
- kie:{pl:()=>naSc(dniO())(),os:{dziadek:[.3,0],krysia:[1.25,.1],jas:[-.6,.15],babcia:[-1.5,0]},k:[{id:'ee1',cam:'w'},{id:'ee2',cam:'b'},{id:'ee3',cam:'b',lap:'jas',st:'laptop'},{id:'ee4',cam:'b'},{id:'ee5',cam:'b'}]},
+ kie:{pl:()=>naSc(-1-dniO())(),os:{dziadek:[.3,0],krysia:[1.25,.1],jas:[-.6,.15],babcia:[-1.5,0]},k:[{id:'ee1',cam:'w'},{id:'ee2',cam:'b'},{id:'ee3',cam:'b',lap:'jas',st:'laptop'},{id:'ee4',cam:'b'},{id:'ee5',cam:'b'}]},
  mag:{pl:()=>PLANY.garaz0(),os:{dziadek:[.45,2.9],babcia:[-.55,2.9]},k:[{id:'ff1',cam:[1.3,1.4,8,0,.85,1.8]},{f:()=>{G.drC=1;dzw('brama')},cam:[1.1,1.35,8.4,.1,1.2,0],cz:1.9},{id:'ff2',cam:'b'},{id:'ff3',cam:'b'},{id:'ff4',cam:'b'}]},
- pra:{pl:()=>naSc(dniO())(),os:{bozena:[-.55,0],dziadek:[.45,0],jas:[-1.45,.15],babcia:[1.4,.05]},k:[{id:'gg1',cam:'w'},{id:'gg2',cam:'b'},{id:'gg3',cam:'b'},{id:'gg4',cam:'b'},{id:'gg5',cam:'b'},{id:'gg6',cam:'b'}]}});
+ pra:{pl:()=>naSc(-1-dniO())(),os:{bozena:[-.55,0],dziadek:[.45,0],jas:[-1.45,.15],babcia:[1.4,.05]},k:[{id:'gg1',cam:'w'},{id:'gg2',cam:'b'},{id:'gg3',cam:'b'},{id:'gg4',cam:'b'},{id:'gg5',cam:'b'},{id:'gg6',cam:'b'}]}});
 Object.assign(SCENY,{
- rk:{pl:()=>naSc(min(dniO(),19))(),os:{jas:[-.5,.15],dziadek:[.4,0],babcia:[1.35,.05]},lap:'jas',k:[{id:'ra1',cam:'w',st:'laptop',dzw:'zam'},{id:'ra2',cam:'b'},{id:'ra3',cam:'b',st:'laptop'},{id:'ra4',cam:'b'},{id:'ra5',cam:'b',st:'glowa'}]},
+ rk:{pl:()=>naSc(-1-min(dniO(),ROZ2-1))(),os:{jas:[-.5,.15],dziadek:[.4,0],babcia:[1.35,.05]},lap:'jas',k:[{id:'ra1',cam:'w',st:'laptop',dzw:'zam'},{id:'ra2',cam:'b'},{id:'ra3',cam:'b',st:'laptop'},{id:'ra4',cam:'b'},{id:'ra5',cam:'b',st:'glowa'}]},
  r2:{pl:naSc(19),os:{bozena:[-.6,.1],dziadek:[.35,0],babcia:[1.3,.1],mirek:[-1.6,0],zuza:[2.2,.2]},k:[{id:'fa1',cam:'w'},{id:'fa2',cam:'b'},{id:'fa3',cam:'b'},{id:'fa4',cam:'b'}]},
  r2b:{pl:naSc(20),os:{dziadek:[.4,0],babcia:[1.35,.1],zuza:[-1.35,.15],jas:[-.5,.2],krysia:[2.3,0]},k:[{cam:[0,3.2,17,0,.9,0],cz:.1,dzw:'brama'},{cam:[0,2.4,14.6,0,.9,1],pl:1,cz:3.2,wsz:'wiwat',konf:1,kar:'Rozdział 2<br>Fabryka'},{id:'fb1',cam:'b'},{id:'fb2',cam:'b'},{id:'fb3',cam:'b'},{id:'fb4',cam:'b',st:'wiwat'},{id:'fb5',cam:'b'},{id:'fb6',cam:'b'},{id:'fb7',cam:'b'}]},
  maj:{pl:naSc(22),os:{darek:[-.5,.1],babcia:[.45,0],dziadek:[1.4,.05]},k:[{id:'fc1',cam:'w',st:'wiwat'},{id:'fc2',cam:'b'},{id:'fc3',cam:'b'},{id:'fc4',cam:'b'}]},

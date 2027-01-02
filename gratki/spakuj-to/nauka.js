@@ -1,10 +1,10 @@
 // ==== nauka krok po kroku: strzałka pokazuje, dokąd iść, a babcia mówi, co zrobić. Czas wtedy stoi ====
-const NAU={0:'p',1:'km',3:'S*',6:'b',20:'p'};// dni z czymś nowym i pierwsze zamówienie, na którym się tego uczymy
+const NAU={0:'p',1:'m',2:'k',[D(1)+1]:'P*',[D(1)+2]:'s',[D(3)+1]:'f',[D(5)+1]:'b',[ROZ2]:'p'};// dni z czymś nowym i pierwsze zamówienie, na którym się tego uczymy
 const NTX={nu1:'Cześć! Pokażę ci, co robić.',nu2:'Weź karton.',nu3:'Połóż karton na zielonym stole.',nu4:'Rozłóż karton.',nu5:'Otwórz zaklejone pudło.',nu7:'Włóż to do kartonu.',nu8:'Zanieś paczkę na taśmę.',nu9:'Zaklej paczkę.',nu10:'Oddaj paczkę kurierowi.',nu12:'Mydło trzeba najpierw pokroić.',nu13:'Postaw to pod dużą butlą.',nu14:'Poczekaj chwilę, zaraz będzie gotowe.',nu15:'To jest prezent. Zawiąż kokardę.',nu16:'Włóż to do prasy.',nu17:'Uruchom maszynę.',nu18:'To jest zepsute. Napraw to na zielonym stole.'};
 // tematy: kar = karton, taśma i kurier; litera = towar; kok = kokarda; mas = maszyny w fabryce; zam = domawianie; zak = nowe kartony.
 // uczymy tylko tego, czego jeszcze nie było. Reszta to krótka tabliczka bez strzałki
 Object.assign(NTX,{nz1:'Zamów towar w komputerze.',nz2:'Weź pudło od kuriera.',nz3:'Postaw je na pustym miejscu.',nz4:'Rozpakuj pudło.',nz5:'Brak kartonów! Zamów nowe.',nz6:'Połóż kartony tam, gdzie leżały.',nz7:'Poczekaj, kurier już jedzie.'});
-const nauLit=z=>[...new Set(z.replace('*','').toLowerCase())].map(q=>LIT[q]),nauTem=(z,ix)=>[...(ix>=20?['mas']:[]),...nauLit(z).filter(k=>k!=='pom'),...(z.endsWith('*')?['kok']:[])];
+const nauLit=z=>[...new Set(z.replace('*','').toLowerCase())].map(q=>LIT[q]),nauTem=(z,ix)=>[...(ix>=ROZ2?['mas']:[]),...nauLit(z).filter(k=>k!=='pom'),...(z.endsWith('*')?['kok']:[])];
 const nauDom=ix=>!G?.brak||G.ix!==ix?[]:[...(ix>=BRT?['zam']:[]),...(G.brKa?['zak']:[])];
 function nauPlan(ix,all){const um=ZAP.um,L=NAU[ix]?[NAU[ix],...POZ[ix].zam]:POZ[ix].zam,kar=all||ix===0||!um.kar;let b=null,w=0;for(const z of L){const n=nauTem(z,ix).filter(t=>all||!um[t]).length,q=n-z.length*.1;if(n&&(!b||q>w)){b=z;w=q}}if(all&&NAU[ix]||ix===0)b=NAU[ix];if(!b&&kar)b=L.find(z=>!z.includes('*'))||L[0];
  return{z:b,N:[...(kar?['kar']:[]),...(b?nauTem(b,ix).filter(t=>all||ix===0||!um[t]):[])],D:nauDom(ix).filter(t=>all?ix===(t==='zam'?BRT:BRK):!um[t])}}

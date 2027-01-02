@@ -22,6 +22,8 @@ Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy s
 
 Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki dziesięciu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/`, `kupobranie/`, `echoes-of-tomorrow/` i `survival/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
+W „Spakuj to!” dni mają dwa numery: miejsce na liście `POZ` i dawny numer `st`, którego trzymają się scenki i rozmowy. Spokojne dni dokłada `nowe-dni.js`. Ten sam plik ustala kolejność, cierpliwość klientów i przenosi stare zapisy (pole `dn` w zapisie). Progi typu „od którego dnia” pisz przez `D(st)`, nie liczbą. Przy zmianie plików gry podbij `?v=` w `gratki/spakuj-to/index.html`.
+
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Symulator Polski: kilka zadań może być zaczętych naraz. Rozmowa z kimś nie zmienia wybranego zadania, robi to gracz strzałkami przy nazwie, Q, LB/RB albo listą. Kwestie gracza mają nagrania w dwóch wersjach (końcówki `_m` i `_k`), wybierane po postaci. Po zmianie plików gry podbij `?v=` w jej `index.html` i przy `glosy.mp3` w `gra.js`.
 - Nowa gra na stronie to nowy katalog, obrazek 16:9 w `gratki/zdjecia/` i kafelek w `gratki/index.html`. Na kafelku, pod opisem, są: wiek (`wiek`, nasza podpowiedź), rodzaje gry (`met`) i „Podobna gra” (`pod2`). Uzupełnij je także dla nowej gry.

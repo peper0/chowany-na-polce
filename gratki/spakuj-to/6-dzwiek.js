@@ -1,10 +1,10 @@
 // ==== dźwięki, muzyka i głosy ====
 const czyt=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},ZAP=czyt('spakuj-to')||{};
-const uzup=()=>{ZAP.g??={};ZAP.nr??=1;ZAP.o??={muz:true,dzw:true,pod:true};ZAP.post??=[];ZAP.sc??={};const s=ZAP.sk??={p:[],u:[]};s.k??=['kos'];s.m??='kos';s.c??=1;s.r??=0;s.l??={};s.w??={};window.rozwU_?.();ZAP.kasa??=Object.values(ZAP.g).reduce((s,q)=>s+(q.r||0),0)};uzup();if(!ZAP.o.sc2){ZAP.o.sc2=1;ZAP.o.bezsc=false}
+const uzup=()=>{dniZapis(ZAP);ZAP.g??={};ZAP.nr??=1;ZAP.o??={muz:true,dzw:true,pod:true};ZAP.post??=[];ZAP.sc??={};const s=ZAP.sk??={p:[],u:[]};s.k??=['kos'];s.m??='kos';s.c??=1;s.r??=0;s.l??={};s.w??={};window.rozwU_?.();ZAP.kasa??=Object.values(ZAP.g).reduce((s,q)=>s+(q.r||0),0)};uzup();if(!ZAP.o.sc2){ZAP.o.sc2=1;ZAP.o.bezsc=false}
 const zapisz=()=>{try{localStorage.setItem('spakuj-to',JSON.stringify(ZAP))}catch{}};
 // nowa gra i jeden poprzedni zapis, do którego można wrócić
 // dwie gry: ta, w którą gramy, i ta druga. ZAP.nr mówi, która jest która
-const POPRZ='spakuj-to-poprzednia',cosJest=q=>!!q&&(Object.keys(q.g||{}).length>0||q.kasa>0),poprz=()=>{const q=czyt(POPRZ);return cosJest(q)?q:null};
+const POPRZ='spakuj-to-poprzednia',cosJest=q=>!!q&&(Object.keys(q.g||{}).length>0||q.kasa>0),poprz=()=>{const q=dniZapis(czyt(POPRZ));return cosJest(q)?q:null};
 function podmienZapis(n,wTej){const o=ZAP.o,nr=wTej?ZAP.nr:3-ZAP.nr,stary=JSON.stringify(ZAP),byl=cosJest(ZAP);if(!wTej)try{if(byl)localStorage.setItem(POPRZ,stary);else if(n)localStorage.removeItem(POPRZ)}catch{}for(const k in ZAP)delete ZAP[k];Object.assign(ZAP,n||{post:JSON.parse(stary).post,o:{...o,bezsc:false}});ZAP.o={...ZAP.o,muz:o.muz,dzw:o.dzw,spor:o.spor};ZAP.nr=nr;uzup();zapisz()}
 let AC=null,WY,MU,DZ,GB=null,SZ;
 function dzwON(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch{return}

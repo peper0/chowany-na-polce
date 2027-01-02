@@ -1,6 +1,6 @@
-// ==== towar się kończy: od 5. dnia zamawiamy nowy przy komputerze, od 10. dnia kończą się też kartony ====
+// ==== towar się kończy: od dnia „Puste pudła” zamawiamy nowy przy komputerze, od dnia „Ostatni karton” kończą się też kartony ====
 // nowe pudło wrzuca kurier. Trzeba je postawić na pustym miejscu i rozpakować
-const BRT=4,BRK=9,KOSZD=15;let KDYN=0;
+const BRT=D(2)+1,BRK=D(8)+1,KOSZD=15;let KDYN=0;
 STA.Y=(a,x,z,s)=>{szafka(a,x,z,s);const be=zap('mbez',()=>MA('#e6dcc4',{roughness:.55})),be2=zap('mbe2',()=>MA('#cfc3a6',{roughness:.6}));
  a.d(be2,pudR(.34,.04,.3,.012),x-.12,HB+.02,z-.2);a.d(be,pudR(.52,.42,.2,.035),x-.12,HB+.27,z-.14);a.d(be,pudR(.4,.33,.24,.05),x-.12,HB+.27,z-.32);a.d(M.cza,pudR(.42,.31,.012,.005),x-.12,HB+.285,z-.041);
  a.d(be,pudR(.5,.026,.17,.01),x-.12,HB+.016,z+.2,1,1,1,.05);for(let j=0;j<4;j++)for(let i=0;i<11;i++)a.d(be2,pudR(.034,.014,.03,.005),x-.33+i*.042,HB+.034-(j-1.5)*.002,z+.145+j*.036);

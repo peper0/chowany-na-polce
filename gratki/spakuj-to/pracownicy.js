@@ -1,11 +1,11 @@
 // ==== zatrudnieni pracownicy: każdy zna się na jednej rzeczy i co zmianę bierze wypłatę ====
 // p = ile dodatkowo zarabia każda dobrze zrobiona rzecz, k = koszt zatrudnienia, w = wypłata za zmianę, od = od którego dnia sklep naprawdę kogoś takiego potrzebuje (wcześniej ×2)
 const PRAC={
- mag:{post:8,n:'Lucjan',r:'magazynier',o:'Otwiera zaklejone pudła, a w fabryce uruchamia maszyny.',p:6,k:900,w:30,od:1},
- kot:{post:12,n:'Ala',r:'opiekunka kota',o:'Wyjmuje kota z paczek i niesie na legowisko.',p:12,k:1000,w:30,od:4,gdy:P=>P.kot},
- zlo:{post:9,n:'Zbyszek',r:'złota rączka',o:'Naprawia wszystko, co się zepsuje, i wyciera pianę.',p:12,k:1500,w:40,od:3},
- dos:{post:10,n:'Tadek',r:'dostawca',o:'Nosi gotowe paczki do kuriera.',p:9,k:1600,w:50,od:3},
- pak:{post:11,n:'Marysia',r:'pakowaczka',o:'Składa kartony i zakleja pełne paczki.',p:13,k:2000,w:70,od:4}};
+ mag:{post:8,n:'Lucjan',r:'magazynier',o:'Otwiera zaklejone pudła, a w fabryce uruchamia maszyny.',p:6,k:900,w:30,od:D(1)},
+ kot:{post:12,n:'Ala',r:'opiekunka kota',o:'Wyjmuje kota z paczek i niesie na legowisko.',p:12,k:1000,w:30,od:D(4),gdy:P=>P.kot},
+ zlo:{post:9,n:'Zbyszek',r:'złota rączka',o:'Naprawia wszystko, co się zepsuje, i wyciera pianę.',p:12,k:1500,w:40,od:D(4)},
+ dos:{post:10,n:'Tadek',r:'dostawca',o:'Nosi gotowe paczki do kuriera.',p:9,k:1600,w:50,od:D(3)},
+ pak:{post:11,n:'Marysia',r:'pakowaczka',o:'Składa kartony i zakleja pełne paczki.',p:13,k:2000,w:70,od:D(4)}};
 const cenaP=i=>PRAC[i].k*(otwarty(PRAC[i].od)?1:2),dzisP=P=>Object.keys(PRAC).filter(i=>ZAP.sk.w[i]&&(!PRAC[i].gdy||PRAC[i].gdy(P)));
 const PRK='#8b9098';
 function dodajPrac(){const g=G;for(const id of dzisP(g.P)){const q=PRAC[id],t={mag:'N',kot:'C',zlo:'D',dos:'O',pak:'T'}[id],D=g.cele.filter(c=>c.t===t||id==='zlo'&&c.t==='E')[0]||g.cele[0];let b=null,w=99;for(let j=1;j<g.h-1;j++)for(let i=1;i<g.w-1;i++){if(staly(g.P.map[j][i]))continue;const x=i-(g.w-1)/2,z=j-(g.h-1)/2,s=hypot(x-D.x,z-D.z)+(([...g.gracze,...g.prac].some(p=>hypot(p.x-x,p.z-z)<.9))?9:0);if(s<w){w=s;b=[x,z]}}

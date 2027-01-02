@@ -8,7 +8,8 @@ const okno=(id,tyt)=>{const d=el('dialog');d.id=id;const h=el('h2',tyt);h.id=id+
 let tT;const dymek=s=>{const d=E('dymek');d.textContent=s;d.hidePopover?.();d.showPopover?.();clearTimeout(tT);tT=setTimeout(()=>d.hidePopover?.(),4500)};
 
 // ---- nowości: najnowsze na górze. Po każdej wielkiej aktualizacji dopisz wpis (NG = nowa data przy przycisku) ----
-const NOWE=[['2 stycznia 2027','survival','Survival, część 2: Old Station','Tory za blokiem C prowadzą na północ, do starej stacji, na której mieszkają ludzie. Każdy ma swój dzień, pracę i swoje sprawy. Jest drezyna, ognisko, wymiana u Basi i zabawa w chowanego. Zapis gry zostaje.'],
+const NOWE=[['2 stycznia 2027','spakuj-to','Spakuj to!: spokojniejszy początek','Dni jest teraz 38, a nie 30. Każda nowa rzecz ma swój dzień: najpierw mydło, potem krem, potem prezenty. Na początku klienci są cierpliwsi i zamawiają rzadziej. Gwiazdki i pieniądze zostają.'],
+ ['2 stycznia 2027','survival','Survival, część 2: Old Station','Tory za blokiem C prowadzą na północ, do starej stacji, na której mieszkają ludzie. Każdy ma swój dzień, pracę i swoje sprawy. Jest drezyna, ognisko, wymiana u Basi i zabawa w chowanego. Zapis gry zostaje.'],
  ['2 stycznia 2027','survival','Survival: bez myszki i z ptakami','Strzałkami się rozglądasz, więc myszka nie jest już potrzebna. A na osiedlu śpiewają prawdziwe ptaki, w nocy grają świerszcze i pohukuje sowa.'],
  ['2 stycznia 2027','survival','Survival: prawdziwa łąka','Trawa rośnie teraz gęsto, źdźbło przy źdźble, i kołysze się na wietrze. Ładniejsze są też blok, chodniki i drzewa.'],
  ['2 stycznia 2027','survival','Nowa gra: Survival','Greyland, rok 2038. Od czterech lat panuje Cisza. Jest opuszczona stacja, osiedle i blok A z dziesięcioma mieszkaniami, zmienna pogoda, własna baza i pierwsze anomalie.'],
