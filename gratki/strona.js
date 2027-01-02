@@ -8,7 +8,8 @@ const okno=(id,tyt)=>{const d=el('dialog');d.id=id;const h=el('h2',tyt);h.id=id+
 let tT;const dymek=s=>{const d=E('dymek');d.textContent=s;d.hidePopover?.();d.showPopover?.();clearTimeout(tT);tT=setTimeout(()=>d.hidePopover?.(),4500)};
 
 // ---- nowości: najnowsze na górze. Po każdej wielkiej aktualizacji dopisz wpis (NG = nowa data przy przycisku) ----
-const NOWE=[['2 stycznia 2027','survival','Nowa gra: Survival','Greyland, rok 2038. Od czterech lat panuje Cisza. Jest opuszczona stacja, osiedle i blok A z dziesięcioma mieszkaniami, zmienna pogoda, własna baza i pierwsze anomalie.'],
+const NOWE=[['2 stycznia 2027','survival','Survival: prawdziwa łąka','Trawa rośnie teraz gęsto, źdźbło przy źdźble, i kołysze się na wietrze. Ładniejsze są też blok, chodniki i drzewa.'],
+ ['2 stycznia 2027','survival','Nowa gra: Survival','Greyland, rok 2038. Od czterech lat panuje Cisza. Jest opuszczona stacja, osiedle i blok A z dziesięcioma mieszkaniami, zmienna pogoda, własna baza i pierwsze anomalie.'],
  ['1 stycznia 2027','symulator-polski','Symulator Polski: uwaga, śnieżka!','Trafieni śnieżką zasłaniają się, otrzepują i coś mówią, a dzieci odrzucają. Wiadomo też, kto rozsypał rzeczy na bałwana.'],
  ['1 stycznia 2027','symulator-polski','Symulator Polski: sklep, do którego da się wejść','Sklep i kiosk mają prawdziwe wnętrza, a bloki nowe okna, balkony i klatki. Twoja postać mówi. Można mieć kilka zadań naraz i przełączać je strzałkami.'],
  ['1 stycznia 2027','ostatni-peron','The Last Platform: powrót do gry','Kto straci wszystkie serca, nie pomaga już w tym zadaniu. Gdy drużyna je skończy, można wrócić: trzeba zatrzymać nocny pociąg przy peronie.'],
