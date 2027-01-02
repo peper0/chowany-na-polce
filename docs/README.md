@@ -20,7 +20,7 @@ Pokoje w „Epidemii Kupy”: gra w pojedynkę i na jednym ekranie nie łączy s
 
 ## Strona z grami „Gratki”
 
-Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki dziewięciu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/`, `kupobranie/` i `echoes-of-tomorrow/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
+Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.github.io/chowany-na-polce/gratki/ . Leżą w nim też gotowe pliki dziesięciu gier: `mydelka/`, `spakuj-to/`, `ostatni-peron/`, `goldenki/`, `piesn-wieloryba/`, `symulator-polski/`, `ostatni-klient/`, `kupobranie/`, `echoes-of-tomorrow/` i `survival/`. „Epidemia Kupy” zostaje pod swoim adresem, a strona tylko do niej prowadzi.
 
 - Nową wersję gry wgrywa się, podmieniając pliki w jej katalogu.
 - Symulator Polski: kilka zadań może być zaczętych naraz. Rozmowa z kimś nie zmienia wybranego zadania, robi to gracz strzałkami przy nazwie, Q, LB/RB albo listą. Kwestie gracza mają nagrania w dwóch wersjach (końcówki `_m` i `_k`), wybierane po postaci. Po zmianie plików gry podbij `?v=` w jej `index.html` i przy `glosy.mp3` w `gra.js`.
@@ -62,6 +62,10 @@ Katalog `gratki/` to strona z odnośnikami do wszystkich gier: https://peper0.gi
   - Trzy czasy to warstwy obrazu: 1 teraźniejszość, 2 przeszłość, 3 przyszłość, 4 ukryte ślady, 0 wspólne. Inny czas widać tylko w kadrze aparatu.
   - Zapis: `echoes-jutra` (jest też na koncie) i `echoes-foto` (obrazki zdjęć, tylko na urządzeniu, bo są duże).
   - `glosy.mp3` to jedno nagranie ze wszystkimi kwestiami (Piper), a `glosy.js` mówi, gdzie która się zaczyna. Po zmianie tekstu listu trzeba nagrać go ponownie.
+- `gratki/survival/` („Survival”, kraina Greyland, rok 2038) to gra 3D dla jednej osoby, bez łączenia z internetem. Gotowa jest pierwsza część: stacja paliw, osiedle i blok A. Plan autora: kolejne regiony, osady i ludzie, gra w kilka osób, setny dzień. Bez walki i bez potworów.
+  - `gra.js` jest sklejony z kolejnych części (nagłówki `// ====`): silnik, materiały, meble, budowa, stacja, blok, mieszkania, okolica, dane, dźwięk, świat, okna, gra. W danych są rzeczy (`RZ`), przepisy (`PRZ`), kartki (`DOK`) i zadania (`ZADA`). Nie zmieniaj istniejących identyfikatorów, bo są w zapisach.
+  - Doba trwa 60 minut gry. Zapis: `survival-1` (`o` to ustawienia, `g` to gra), jest też na koncie.
+  - `ikony.js` to obrazki rzeczy zrobione z modeli 3D, a `glosy.mp3` i `glosy.js` to nagrania (Piper). Po zmianie modelu albo tekstu trzeba je zrobić ponownie.
 - `gratki/ostatni-peron/` („The Last Platform”) łączy graczy przez `broker.emqx.io`, tematy od `ostatni-peron-9d27c4/v1/`. Osobny dworzec to pokój z czterocyfrowym kodem, a każdy odjazd pociągu ma własny pokój. Idą tylko liczby: pozycja, wygląd, numery ksywki z listy i stan stacji. Potwory liczy jedna przeglądarka. W testach ustaw `window.PERON_WS`.
   - `12-razem.js` to granie w 2–6 osób na jednym ekranie: klawiatura (WASD z myszą i strzałki), pady i dwie osoby dotykiem. Świat i potwory liczą się raz, a kamera, latarka, rzeczy i napisy są osobne. `zGr(J, …)` przełącza grę na gracza `J`, więc wszystko, co dotyczy jednej osoby, trzymaj w `ja`, a nie w zmiennej wspólnej. `tost` poza `zGr` pokazuje się wszystkim. Ten tryb nie łączy się z internetem.
   - Każda osoba ma trzy serca (`ja.ser`). Złapanie zabiera jedno i zamyka w skrytce z zamkiem (`ja.zam`). Kto nie ma serc (`odpadl`), ogląda innych, a pociąg na tę osobę nie czeka. Gdy drużyna skończy obecne zadanie (`etap()`), ta osoba dostaje minigrę `ja.pow` (zahamuj pociąg przy peronie) i wraca z jednym sercem. Przegrana jest dopiero, gdy odpadną wszyscy; „Spróbuj jeszcze raz” liczy numer nowej podróży z poprzedniego, więc drużyna zostaje razem.
